@@ -168,7 +168,7 @@
             <div class="comic-panel h-full rounded-[2px] ${surfaceClass} p-6 sm:p-7 flex flex-col justify-between card-hover-effect">
               <div>
                 <div class="flex items-baseline justify-between border-b border-[#2B2933] pb-4">
-                  <span class="font-display text-3xl font-extrabold text-[var(--accent)]">${num}</span>
+                  <span class="font-arcade-score-lg text-xl sm:text-2xl text-[var(--accent)]">${num}</span>
                   <span class="font-mono text-[11px] uppercase tracking-widest text-[#A8A6AE]">Domain</span>
                 </div>
                 <h3 class="mt-5 font-display text-xl text-[#F2F0EB] font-bold">${escapeHtml(dom.title)}</h3>
@@ -195,7 +195,7 @@
         <div>
           <div class="mb-2 flex items-center justify-between text-sm">
             <span class="text-[#F2F0EB] font-medium">${name}</span>
-            <span class="font-arcade-score text-[10px] sm:text-[11px] text-[var(--accent)]">${percent}%</span>
+            <span class="font-arcade-score text-xs sm:text-sm text-[var(--accent)]">${percent}%</span>
           </div>
           <div class="eq-meter">
             <div class="eq-meter-fill" style="width: ${percent}%;"></div>
@@ -212,7 +212,7 @@
         <div class="rounded-[2px] border border-[#2B2933] bg-[#070709] p-4">
           <p class="font-semibold text-[#F2F0EB]">${escapeHtml(cert.title)}</p>
           <p class="mt-1 text-sm text-[#A8A6AE]">${escapeHtml(cert.issuer)}</p>
-          ${cert.score ? `<p class="mt-2 inline-flex rounded-[2px] border border-[var(--accent)] px-2.5 py-1 font-arcade-score text-[10px] sm:text-[11px] text-[var(--accent)]">${escapeHtml(cert.score)}</p>` : ''}
+          ${cert.score ? `<p class="mt-3 pixel-score-box is-hi-score inline-flex px-3 py-2 font-arcade-score text-[11px] sm:text-xs text-[var(--accent)]">${escapeHtml(cert.score)}</p>` : ''}
         </div>
       `).join('');
     }
@@ -263,7 +263,7 @@
               return `
                 <button type="button" role="option" aria-selected="${index === 0 ? 'true' : 'false'}" class="stage-slot ${index === 0 ? 'is-selected' : ''}" data-stage-id="${itemId}" data-comic-pop="SELECT!">
                   <div class="flex items-center justify-between gap-2 w-full">
-                    <span class="font-arcade-score text-[10px] text-[var(--accent)]">${stageCode}</span>
+                    <span class="font-arcade-score text-xs text-[var(--accent)]">${stageCode}</span>
                     <span class="stage-p1-cursor">P1</span>
                   </div>
                   <div>

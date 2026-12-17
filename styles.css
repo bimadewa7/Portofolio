@@ -122,8 +122,46 @@ pre {
 .font-arcade-score {
   font-family: 'Press Start 2P', 'JetBrains Mono', monospace !important;
   font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeSpeed;
+  text-shadow: 2px 2px 0 #070709;
+}
+
+.font-arcade-score-lg {
+  font-family: 'Press Start 2P', 'JetBrains Mono', monospace !important;
+  font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
-  line-height: 1.35;
+  line-height: 1.25;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeSpeed;
+  text-shadow: 3px 3px 0 #070709, 5px 5px 0 var(--accent-alt-solid);
+}
+
+/* 8-Bit Stepped Pixel Score Boxes (Bio Stats & Score Badges) */
+.pixel-score-box {
+  position: relative;
+  border-radius: 0;
+  border: 2px solid var(--border-interactive);
+  background-color: #070709;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.028) 0 2px,
+    transparent 2px 4px
+  );
+  box-shadow:
+    inset 0 0 0 2px #111114,
+    4px 4px 0 var(--accent-alt-solid);
+}
+
+.pixel-score-box.is-hi-score {
+  border-color: var(--accent);
+  box-shadow:
+    inset 0 0 0 2px #111114,
+    4px 4px 0 var(--accent-solid);
 }
 
 .eyebrow,
@@ -294,17 +332,19 @@ a.nav-link.is-active::after {
   position: fixed;
   z-index: 10050;
   pointer-events: none;
-  padding: 0.25rem 0.65rem;
+  padding: 0.35rem 0.7rem;
   border: 2px solid #070709;
-  border-radius: 2px;
-  font-family: 'Syne', sans-serif;
-  font-size: 0.78rem;
-  font-weight: 800;
+  border-radius: 0;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.65rem;
+  font-weight: 400;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  -webkit-font-smoothing: none;
+  text-shadow: 2px 2px 0 #070709;
   color: #FFFFFF;
   background: var(--accent-solid);
-  box-shadow: 3px 3px 0 #070709;
+  box-shadow: 4px 4px 0 #070709;
   will-change: transform, opacity;
   animation: comicPopBurst 0.55s var(--ease-editorial) forwards;
 }
@@ -416,16 +456,21 @@ a.nav-link.is-active::after {
 /* Arcade Fighting Game Stage Select (Achievements) */
 .stage-monitor {
   position: relative;
-  border: 1.5px solid var(--border-interactive);
+  border: 2px solid var(--border-interactive);
   box-shadow: 6px 6px 0 var(--accent-alt-solid);
-  border-radius: 2px;
+  border-radius: 0;
   background: var(--bg-surface);
   overflow: hidden;
 }
 
 .stage-monitor-topbar {
-  background: var(--bg-plum);
-  border-bottom: 1.5px solid var(--border-subtle);
+  background-color: var(--bg-plum);
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.03) 0 2px,
+    transparent 2px 4px
+  );
+  border-bottom: 2px solid var(--border-subtle);
 }
 
 .stage-swap-anim {
@@ -444,7 +489,8 @@ a.nav-link.is-active::after {
 }
 
 .stage-cleared-stamp {
-  border: 1.5px solid var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 0;
   background: #070709;
   color: var(--accent);
   box-shadow: 3px 3px 0 var(--accent-alt-solid);
@@ -459,8 +505,8 @@ a.nav-link.is-active::after {
   gap: 0.75rem;
   min-height: 124px;
   padding: 1rem;
-  border: 1.5px solid var(--border-subtle);
-  border-radius: 2px;
+  border: 2px solid var(--border-subtle);
+  border-radius: 0;
   background: var(--bg-surface);
   text-align: left;
   cursor: pointer;
@@ -484,16 +530,17 @@ a.nav-link.is-active::after {
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 3px 6px;
-  border-radius: 2px;
-  border: 1px solid #070709;
+  padding: 3px 7px;
+  border-radius: 0;
+  border: 2px solid #070709;
   background: var(--accent-solid);
   color: var(--accent-fg);
   font-family: 'Press Start 2P', 'JetBrains Mono', monospace;
-  font-size: 8px;
+  font-size: 9px;
   font-weight: 400;
   letter-spacing: 0.04em;
   line-height: 1.2;
+  -webkit-font-smoothing: none;
 }
 
 .stage-slot.is-selected .stage-p1-cursor {
@@ -501,8 +548,8 @@ a.nav-link.is-active::after {
 }
 
 .stage-challenger-card {
-  border: 1.5px dashed var(--accent-alt);
-  border-radius: 2px;
+  border: 2px dashed var(--accent-alt);
+  border-radius: 0;
   background: var(--bg-plum);
   box-shadow: 5px 5px 0 var(--accent-solid);
 }
@@ -640,19 +687,26 @@ a.nav-link.is-active::after {
   box-shadow: 3px 3px 0 var(--accent-alt-solid);
 }
 
-/* EQ Studio Meter Bar */
+/* Segmented 8-Bit Arcade Power Meter */
 .eq-meter {
-  height: 6px;
-  border-radius: 2px;
-  background: #23212A;
+  height: 12px;
+  border-radius: 0;
+  border: 2px solid var(--border-interactive);
+  background: #070709;
+  padding: 2px;
   overflow: hidden;
 }
 
 .eq-meter-fill {
   height: 100%;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--accent-solid) 0%, var(--accent) 60%, var(--accent-alt) 100%);
-  transition: width 0.8s var(--ease-editorial);
+  border-radius: 0;
+  background-color: var(--accent);
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--accent) 0 8px,
+    #070709 8px 11px
+  );
+  transition: width 0.7s steps(12, end);
 }
 
 /* Form Input */

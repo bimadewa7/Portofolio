@@ -1811,7 +1811,7 @@
             return `
               <button type="button" role="option" aria-selected="${isSelected ? 'true' : 'false'}" class="stage-slot ${isSelected ? 'is-selected' : ''}" data-stage-id="${safeId}" data-comic-pop="SELECT!">
                 <div class="flex items-center justify-between gap-2 w-full">
-                  <span class="font-arcade-score text-[10px] text-[var(--accent)]">${stageCode}</span>
+                  <span class="font-arcade-score text-xs text-[var(--accent)]">${stageCode}</span>
                   <span class="stage-p1-cursor">P1</span>
                 </div>
                 <div>
@@ -2503,7 +2503,7 @@
     const wipe = document.createElement('div');
     wipe.id = 'stageWipeOverlay';
     wipe.setAttribute('aria-hidden', 'true');
-    wipe.innerHTML = '<div class="text-center px-6"><p class="font-mono text-xs uppercase tracking-[0.25em] text-[var(--accent)] mb-2">LOADING TRACK</p><p id="stageWipeLabel" class="font-display text-3xl sm:text-5xl font-extrabold text-[#F2F0EB] duotone-title">STAGE 01 // BIO</p></div>';
+    wipe.innerHTML = '<div class="text-center px-6"><p class="font-arcade-score text-[10px] sm:text-xs uppercase text-[var(--accent)] mb-3">LOADING TRACK</p><p id="stageWipeLabel" class="font-display text-3xl sm:text-5xl font-extrabold text-[#F2F0EB] duotone-title">STAGE 01 // BIO</p></div>';
     document.body.appendChild(wipe);
   }
 
