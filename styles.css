@@ -425,7 +425,7 @@ a.nav-link.is-active::after {
 }
 
 /* Universal Interactive Button Hover Effects */
-button:not(.tekken-tile):not(.film-frame):not(#musicBoxRoot button):not(:disabled) {
+button:not(.poker-card):not(.rogue-direct-btn):not(.film-frame):not(#musicBoxRoot button):not(:disabled) {
   transition: transform 0.16s var(--ease-editorial), box-shadow 0.16s var(--ease-editorial), border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
 }
 
@@ -447,7 +447,7 @@ button:not(.tekken-tile):not(.film-frame):not(#musicBoxRoot button):not(:disable
     transform: translate3d(280%, 0, 0) skewX(-22deg);
   }
 
-  button:not(.tekken-tile):not(.film-frame):not(#musicBoxRoot button):not(:disabled):hover {
+  button:not(.poker-card):not(.rogue-direct-btn):not(.film-frame):not(#musicBoxRoot button):not(:disabled):hover {
     transform: translate3d(-1px, -2px, 0);
     border-color: #F2F0EB;
     box-shadow: 3px 3px 0 var(--accent-solid);
@@ -458,7 +458,7 @@ button:not(.tekken-tile):not(.film-frame):not(#musicBoxRoot button):not(:disable
     box-shadow: 4px 4px 0 var(--accent-alt-solid);
   }
 
-  button:not(.tekken-tile):not(.film-frame):not(#musicBoxRoot button):not(:disabled):active {
+  button:not(.poker-card):not(.rogue-direct-btn):not(.film-frame):not(#musicBoxRoot button):not(:disabled):active {
     transform: translate3d(1px, 1px, 0);
     box-shadow: 1px 1px 0 var(--accent-solid);
   }
@@ -655,130 +655,161 @@ button:not(.tekken-tile):not(.film-frame):not(#musicBoxRoot button):not(:disable
   transform: rotate(-2deg);
 }
 
-/* Tekken-Style Arcade Stage Select (Achievements) */
-.tekken-arena {
+/* Roguelike Power-Up Poker Card Draft & Inspector Modal (Achievements) */
+.rogue-table {
   position: relative;
   border: 2px solid var(--border-interactive);
   border-radius: 0;
-  background: #09090D;
+  background-color: #09090D;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 16px 16px;
   box-shadow: 6px 6px 0 var(--accent-alt-solid);
   overflow: hidden;
 }
 
-.tekken-blueprint {
-  border: 2px solid var(--border-subtle);
-  border-radius: 0;
-  background-color: #070709;
-  background-image: repeating-linear-gradient(
-    0deg,
-    rgba(255, 255, 255, 0.025) 0 2px,
-    transparent 2px 4px
-  );
-  padding: 0.85rem;
-}
-
-.tekken-attr-tile {
-  aspect-ratio: 1 / 1;
-  display: grid;
-  place-items: center;
-  border: 2px solid #2B2933;
-  border-radius: 0;
-  background: #0D0D12;
-  color: #5E5B66;
-  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.tekken-attr-tile.is-lit {
-  border-color: #F2F0EB;
-  background: var(--accent-solid);
-  color: #FFFFFF;
-  box-shadow: 2px 2px 0 #070709;
-}
-
-.tekken-attr-tile.is-lit-alt {
-  border-color: #F2F0EB;
-  background: var(--accent-alt-solid);
-  color: #FFFFFF;
-  box-shadow: 2px 2px 0 #070709;
-}
-
-.tekken-preview-frame {
+.poker-card {
   position: relative;
-  border: 3px solid #F2F0EB;
-  border-radius: 0;
-  background: #070709;
-  box-shadow: 0 0 0 2px #070709, 6px 6px 0 var(--accent-solid);
-  overflow: hidden;
-}
-
-.tekken-preview-title {
-  text-shadow:
-    0 2px 0 #070709,
-    2px 2px 0 #070709,
-    -2px -2px 0 #070709,
-    2px -2px 0 #070709,
-    -2px 2px 0 #070709,
-    4px 4px 0 rgba(7, 7, 9, 0.95);
-}
-
-.tekken-random-q {
-  font-family: 'Press Start 2P', monospace;
-  font-size: clamp(3.5rem, 8vw, 5.5rem);
-  line-height: 1;
-  color: #F59E0B;
-  text-shadow: 4px 4px 0 #B81D24, 7px 7px 0 #070709;
-  -webkit-font-smoothing: none;
-}
-
-.tekken-tile {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  min-height: 68px;
-  border: 2px solid #4A4854;
-  border-radius: 0;
-  background: #111114;
-  overflow: hidden;
+  width: 100%;
+  max-width: 276px;
+  aspect-ratio: 5 / 7;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.75rem;
+  border: 2px solid var(--border-interactive);
+  border-radius: 2px;
+  background: var(--bg-surface);
+  box-shadow: 6px 6px 0 var(--accent-alt-solid);
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.16s ease, transform 0.16s var(--ease-editorial), box-shadow 0.16s ease;
+  overflow: hidden;
+  transition: transform 0.24s var(--ease-editorial), box-shadow 0.24s var(--ease-editorial), border-color 0.2s ease;
 }
 
-.tekken-tile:hover {
-  border-color: #F2F0EB;
-  transform: translate3d(0, -2px, 0);
+.poker-card::before {
+  content: "";
+  position: absolute;
+  top: -15%;
+  left: 0;
+  width: 48%;
+  height: 130%;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+  transform: translate3d(-160%, 0, 0) skewX(-20deg);
+  transition: transform 0.52s var(--ease-editorial);
 }
 
-.tekken-tile.is-selected {
-  border: 2.5px solid #F2F0EB;
-  box-shadow: 0 0 0 2px var(--accent), 0 0 16px rgba(240, 82, 82, 0.45);
-  transform: translate3d(0, -2px, 0);
-  z-index: 5;
-}
-
-.tekken-tile.is-random {
-  background: linear-gradient(135deg, #B81D24 0%, #7F1218 100%);
+.poker-card[data-rarity="legendary"] {
   border-color: var(--accent);
+  box-shadow: 6px 6px 0 var(--accent-solid);
 }
 
-.tekken-tile.is-bonus {
-  background: var(--bg-plum);
+.poker-card[data-rarity="epic"] {
+  border-color: var(--accent-alt);
+  box-shadow: 6px 6px 0 var(--accent-alt-solid);
+}
+
+.poker-card[data-rarity="rare"] {
+  border-color: #F2F0EB;
+  box-shadow: 6px 6px 0 var(--accent-alt-solid);
+}
+
+.poker-card[data-rarity="bonus"] {
   border-style: dashed;
   border-color: var(--accent-alt);
+  background: var(--bg-plum);
+  box-shadow: 6px 6px 0 var(--accent-solid);
 }
 
-.stage-swap-anim {
-  animation: stageSwapIn 0.24s var(--ease-editorial) both;
+@media (hover: hover) {
+  .poker-card:hover {
+    transform: translate3d(0, -10px, 0) rotate(-1deg);
+    border-color: #F2F0EB;
+    box-shadow: 10px 12px 0 var(--accent-solid);
+    z-index: 10;
+  }
+
+  .poker-card:hover::before {
+    transform: translate3d(280%, 0, 0) skewX(-20deg);
+  }
 }
 
-@keyframes stageSwapIn {
+.poker-card:active {
+  transform: translate3d(1px, -2px, 0);
+}
+
+.poker-card.is-dealing {
+  animation: pokerDealIn 0.34s var(--ease-editorial) var(--deal-delay, 0ms) both;
+}
+
+@keyframes pokerDealIn {
   0% {
     opacity: 0;
-    transform: translate3d(10px, 0, 0);
+    transform: translate3d(0, 22px, 0) scale(0.94);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0) scale(1);
   }
+}
+
+.rogue-direct-btn {
+  min-height: 44px;
+  border: 2px solid #2B2933;
+  border-radius: 0;
+  background: #070709;
+  color: #A8A6AE;
+  padding: 0.4rem 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, transform 0.16s var(--ease-editorial), box-shadow 0.16s ease;
+}
+
+.rogue-direct-btn.is-in-hand {
+  border-color: var(--accent);
+  background: var(--bg-plum);
+  color: #F2F0EB;
+  box-shadow: 2px 2px 0 var(--accent-solid);
+}
+
+@media (hover: hover) {
+  .rogue-direct-btn:hover {
+    border-color: #F2F0EB;
+    color: #F2F0EB;
+    transform: translate3d(0, -2px, 0);
+    box-shadow: 3px 3px 0 var(--accent-alt-solid);
+  }
+}
+
+#achievementModal {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.24s var(--ease-editorial), visibility 0.24s var(--ease-editorial);
+}
+
+#achievementModal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.rogue-modal-panel {
+  border: 2px solid #F2F0EB;
+  border-radius: 0;
+  background: #111114;
+  box-shadow: 8px 8px 0 var(--accent-alt-solid);
+  transform: translate3d(0, 12px, 0) scale(0.97);
+  transition: transform 0.26s var(--ease-editorial);
+}
+
+#achievementModal.is-open .rogue-modal-panel {
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 .stage-cleared-stamp {
@@ -788,27 +819,6 @@ button:not(.tekken-tile):not(.film-frame):not(#musicBoxRoot button):not(:disable
   color: var(--accent);
   box-shadow: 3px 3px 0 var(--accent-alt-solid);
   transform: rotate(-2deg);
-}
-
-.stage-p1-cursor {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 3px 7px;
-  border-radius: 0;
-  border: 2px solid #070709;
-  background: var(--accent-solid);
-  color: var(--accent-fg);
-  font-family: 'Press Start 2P', 'JetBrains Mono', monospace;
-  font-size: 9px;
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  line-height: 1.2;
-  -webkit-font-smoothing: none;
-}
-
-.tekken-tile.is-selected .stage-p1-cursor {
-  display: inline-flex;
 }
 
 .stage-challenger-card {
@@ -1100,7 +1110,7 @@ footer a:hover {
 @media (prefers-reduced-motion: reduce) {
   .zine-marquee-track,
   .film-roll-track,
-  .stage-swap-anim {
+  .poker-card.is-dealing {
     animation: none !important;
   }
   .reveal {
@@ -1110,8 +1120,11 @@ footer a:hover {
   }
   .noir-photo,
   .album-card,
-  .tekken-tile,
-  .tekken-attr-tile,
+  .poker-card,
+  .poker-card::before,
+  .rogue-direct-btn,
+  .rogue-modal-panel,
+  #achievementModal,
   .btn-arcade::before,
   .btn-arcade-secondary::before,
   .mobile-cta::before,

@@ -1607,11 +1607,11 @@
       counters.forEach(c => countObserver.observe(c));
     }
 
-    // 4. Achievements: Tekken-Style Stage Select
-    const stageRosterEl = document.getElementById('stageRosterGrid');
-    const stageMonitorEl = document.getElementById('stagePreviewMonitor');
-    if (stageRosterEl || stageMonitorEl || window.location.pathname.includes('achievements.html')) {
-      const escStageHtml = (val) => String(val === undefined || val === null ? '' : val)
+    // 4. Achievements: Roguelike 3-Card Power-Up Poker Draft + Inspector Modal
+    const rogueHandEl = document.getElementById('rogueCardHand');
+    const rogueTableEl = document.getElementById('rogueDraftTable');
+    if (rogueHandEl || rogueTableEl || window.location.pathname.includes('achievements.html')) {
+      const escRogueHtml = (val) => String(val === undefined || val === null ? '' : val)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -1670,356 +1670,301 @@
       ];
 
       let activeCategory = 'All';
-      let selectedStageId = null;
-      let randomRollTimer = null;
+      let handIds = [];
+      let modalCardId = null;
 
-      const getAllStages = () => {
-        const raw = Array.isArray(window.CMS_ACHIEVEMENTS) ? window.CMS_ACHIEVEMENTS : defaultAchievements;
-        return raw.map((item, idx) => ({
-          ...item,
-          image: item.image || STAGE_IMAGES[idx % STAGE_IMAGES.length]
-        }));
-      };
-      const getStageId = (item, idx) => String((item && item.id) || 'item-' + idx);
-      const getFilteredStages = () => {
-        const all = getAllStages();
-        if (activeCategory === 'All') return all;
-        return all.filter((item) => item.category === activeCategory);
-      };
+      function getCardMeta(item, cardIdx) {
+        const badgeText = String(item.badge || '').toLowerCase();
+        const titleText = String(item.title || '').toLowerCase();
+        const catText = String(item.category || '').toLowerCase();
+        const suits = ['♠', '♦', '♣', '♥'];
+        const suit = suits[cardIdx % suits.length];
 
-      const getBonusStage = () => {
+        let rarity = 'rare';
+        let perk = '+ Verified Credential';
+        if (badgeText.includes('finalist') || badgeText.includes('1st') || titleText.includes('national')) {
+          rarity = 'legendary';
+          perk = '+ National Case Analysis';
+        } else if (badgeText.includes('3rd') || badgeText.includes('2nd') || badgeText.includes('winner')) {
+          rarity = 'epic';
+          perk = catText.includes('quiz') || titleText.includes('quiz') ? '+ Rapid Accounting Recall' : '+ Accuracy & Speed Buff';
+        } else if (catText === 'training' || badgeText.includes('score')) {
+          rarity = 'rare';
+          perk = '+ Global Workplace Fluency';
+        }
+
+        const shortTitle = (item.title || 'Card').split('(')[0].trim();
+        return { rarity, suit, perk, shortTitle };
+      }
+
+      function getBonusCard() {
         const intern = (window.CMS_DATA && window.CMS_DATA.achievements && window.CMS_DATA.achievements.internship) || {};
         return {
-          id: '__bonus__',
+          cardId: '__bonus__',
+          cardNum: 0,
+          codeLabel: '★',
           isBonus: true,
+          rarity: 'bonus',
+          suit: '★',
+          perk: '+ Open Challenger Slot',
           category: 'Open Challenger',
-          badge: 'NEXT',
+          badge: 'OPEN',
           title: intern.title || 'Internship experience',
-          organizer: 'Your Organization / Finance & Accounting Team',
+          shortTitle: 'Internship',
+          organizer: 'Finance, Accounting & Data Reconciliation',
           period: 'Open Now',
           description: intern.description || 'Currently seeking a placement in finance, accounting operations, or data reconciliation, ideally with an organization focused on sustainability and social impact.',
           ctaLink: intern.ctaLink || 'contact.html',
           image: 'images/rc.jpg'
         };
-      };
-
-      function getStageAttributes(stage) {
-        if (!stage) return [];
-        if (stage.isBonus) return ['verified', 'team'];
-        const text = `${stage.category || ''} ${stage.title || ''} ${stage.organizer || ''} ${stage.description || ''}`.toLowerCase();
-        const attrs = [];
-        if ((stage.category || '').toLowerCase() === 'training') {
-          attrs.push('training');
-        } else {
-          attrs.push('competition');
-        }
-        if (text.includes('national') || text.includes('international') || text.includes('toeic') || text.includes('iai') || text.includes('ets')) {
-          attrs.push('national');
-        }
-        if (text.includes('team') || text.includes('quiz') || text.includes('war') || text.includes('multi-stage')) {
-          attrs.push('team');
-        }
-        attrs.push('verified');
-        return attrs;
       }
 
-      function syncAttributeTiles(activeAttrs) {
-        const grid = document.getElementById('stageAttrGrid');
-        const labelEl = document.getElementById('stageAttrLabel');
-        if (grid) {
-          grid.querySelectorAll('.tekken-attr-tile').forEach((tile) => {
-            const key = tile.getAttribute('data-attr');
-            const isActive = activeAttrs.includes(key);
-            tile.classList.remove('is-lit', 'is-lit-alt');
-            if (isActive) {
-              tile.classList.add(key === 'verified' || key === 'training' ? 'is-lit-alt' : 'is-lit');
+      function getAllCards() {
+        const raw = Array.isArray(window.CMS_ACHIEVEMENTS) ? window.CMS_ACHIEVEMENTS : defaultAchievements;
+        const baseCards = raw.map((item, idx) => {
+          const meta = getCardMeta(item, idx);
+          return {
+            ...item,
+            cardId: String((item && item.id) || 'item-' + idx),
+            cardNum: idx + 1,
+            codeLabel: String(idx + 1).padStart(2, '0'),
+            isBonus: false,
+            rarity: meta.rarity,
+            suit: meta.suit,
+            perk: meta.perk,
+            shortTitle: meta.shortTitle,
+            image: item.image || STAGE_IMAGES[idx % STAGE_IMAGES.length]
+          };
+        });
+        baseCards.push(getBonusCard());
+        return baseCards;
+      }
+
+      function getFilteredDeck() {
+        const all = getAllCards();
+        if (activeCategory === 'All') return all;
+        return all.filter((c) => !c.isBonus && c.category === activeCategory);
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function pickHand(deck, preferFreshFromPrev) {
+        if (deck.length <= 3) {
+          return deck.map((c) => c.cardId);
+        }
+        if (preferFreshFromPrev && handIds.length > 0) {
+          const unseen = shuffleArray(deck.filter((c) => !handIds.includes(c.cardId)));
+          const seen = shuffleArray(deck.filter((c) => handIds.includes(c.cardId)));
+          return unseen.concat(seen).slice(0, 3).map((c) => c.cardId);
+        }
+        return deck.slice(0, 3).map((c) => c.cardId);
+      }
+
+      function renderDirectBar(deck) {
+        const bar = document.getElementById('rogueDirectBar');
+        if (!bar) return;
+        bar.innerHTML = deck.map((card) => {
+          const inHand = handIds.includes(card.cardId);
+          const safeId = escRogueHtml(card.cardId);
+          const code = escRogueHtml(card.codeLabel);
+          const shortName = escRogueHtml(card.shortTitle);
+          return `
+            <button type="button" class="rogue-direct-btn ${inHand ? 'is-in-hand' : ''}" data-direct-id="${safeId}" data-comic-pop="INSPECT!" aria-label="Open card ${code}: ${shortName}">
+              <span class="font-arcade-score text-[9px] ${inHand ? 'text-[var(--accent)]' : 'text-[#A8A6AE]'}">${code}</span>
+              <span class="font-mono text-[11px] font-medium max-w-[140px] truncate">${shortName}</span>
+            </button>
+          `;
+        }).join('');
+
+        bar.querySelectorAll('.rogue-direct-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-direct-id');
+            if (!handIds.includes(targetId)) {
+              if (handIds.length >= 3) {
+                handIds = [handIds[0], handIds[1], targetId];
+              } else {
+                handIds.push(targetId);
+              }
+              renderHand(false);
             }
+            window.openAchievementModal(targetId);
           });
-        }
-        if (labelEl) {
-          labelEl.textContent = activeAttrs.length
-            ? 'ACTIVE: ' + activeAttrs.map((a) => a.toUpperCase()).join(' · ')
-            : 'ACTIVE: ROLLING RANDOM STAGE';
-        }
+        });
       }
 
-      function updatePreviewMonitor(stage, filteredIdx, filteredTotal, overallIdx, totalStages, animate, isRandomState = false) {
-        const codeEl = document.getElementById('stageCode');
-        const catEl = document.getElementById('stageCategory');
-        const countEl = document.getElementById('stageClearedCount');
-        const titleEl = document.getElementById('stageTitle');
-        const badgeEl = document.getElementById('stageBadge');
-        const orgEl = document.getElementById('stageOrganizer');
-        const periodEl = document.getElementById('stagePeriod');
-        const descEl = document.getElementById('stageDescription');
-        const indexEl = document.getElementById('stageRosterIndex');
-        const bodyEl = document.getElementById('stageMonitorBody');
-        const imgEl = document.getElementById('stagePreviewImg');
-        const dimTopEl = document.getElementById('stageDimTop');
-        const dimRightEl = document.getElementById('stageDimRight');
-        const randomOverlayEl = document.getElementById('stageRandomOverlay');
-        const bonusCtaEl = document.getElementById('stageBonusCta');
+      function renderHand(animateDeal) {
+        const handEl = document.getElementById('rogueCardHand');
+        const statusEl = document.getElementById('rogueDeckStatus');
+        const rerollBtn = document.getElementById('rogueRerollBtn');
+        const deck = getFilteredDeck();
 
-        if (countEl) {
-          countEl.textContent = `CLEARED: ${String(totalStages).padStart(2, '0')}`;
-        }
-
-        if (randomOverlayEl) {
-          randomOverlayEl.classList.toggle('hidden', !isRandomState);
-          randomOverlayEl.classList.toggle('flex', isRandomState);
-        }
-
-        if (bonusCtaEl) {
-          const showCta = !!(stage && stage.isBonus && !isRandomState);
-          bonusCtaEl.classList.toggle('hidden', !showCta);
-          bonusCtaEl.classList.toggle('inline-flex', showCta);
-          if (showCta && stage.ctaLink) bonusCtaEl.setAttribute('href', stage.ctaLink);
-        }
-
-        if (isRandomState) {
-          if (codeEl) codeEl.textContent = 'RANDOM';
-          if (catEl) catEl.textContent = 'Stage Select';
-          if (titleEl) titleEl.textContent = 'RANDOM';
-          if (badgeEl) badgeEl.textContent = 'ROLLING';
-          if (orgEl) orgEl.textContent = 'Picking an arena from your unlocked track record...';
-          if (periodEl) periodEl.textContent = 'RNG';
-          if (descEl) descEl.textContent = 'Rolling across competitions and certifications.';
-          if (indexEl) indexEl.textContent = 'SLOT ??';
-          if (dimTopEl) dimTopEl.textContent = 'RANDOM';
-          if (dimRightEl) dimRightEl.textContent = 'STG-?';
-          if (imgEl && stage && stage.image) {
-            imgEl.src = stage.image;
-            imgEl.alt = 'Random stage preview';
+        if (!deck.length) {
+          if (handEl) {
+            handEl.innerHTML = `
+              <div class="col-span-full border border-dashed border-[#5E5B66] bg-[#111114] p-8 text-center">
+                <p class="font-display text-lg font-semibold text-[#F2F0EB]">No cards found in this category.</p>
+                <p class="text-sm text-[#A8A6AE] mt-1">Switch filter back to All or add entries from <a href="admin.html#achievements" class="underline text-[var(--accent)] hover:text-[#F2F0EB]">CMS Editor</a>.</p>
+              </div>
+            `;
           }
-          syncAttributeTiles([]);
+          if (statusEl) statusEl.textContent = 'SHOWING 00 / 00 CARDS';
+          renderDirectBar(deck);
           return;
         }
 
-        if (!stage) {
-          if (codeEl) codeEl.textContent = 'STAGE 00';
-          if (catEl) catEl.textContent = activeCategory;
-          if (titleEl) titleEl.textContent = 'NO STAGE MATCHES FILTER';
-          if (badgeEl) badgeEl.textContent = 'EMPTY';
-          if (orgEl) orgEl.textContent = 'Switch filter back to All or add entries via CMS Editor';
-          if (periodEl) periodEl.textContent = '-';
-          if (descEl) descEl.textContent = 'No achievement records found in this category.';
-          if (indexEl) indexEl.textContent = 'SLOT 00 / 00';
-          if (dimTopEl) dimTopEl.textContent = '00';
-          if (dimRightEl) dimRightEl.textContent = 'STG-00';
-          syncAttributeTiles([]);
-          return;
+        // Keep hand synced with filtered deck
+        handIds = handIds.filter((id) => deck.some((c) => c.cardId === id));
+        if (handIds.length === 0 || (deck.length > 3 && handIds.length < 3)) {
+          handIds = pickHand(deck, false);
+        } else if (deck.length <= 3) {
+          handIds = deck.map((c) => c.cardId);
         }
 
-        const isBonus = !!stage.isBonus;
-        const stageNum = overallIdx >= 0 ? overallIdx + 1 : filteredIdx + 1;
-        const stgLabel = isBonus ? 'BONUS' : 'STG-' + String(stageNum).padStart(2, '0');
-        if (codeEl) codeEl.textContent = isBonus ? 'BONUS STAGE' : `STAGE ${String(stageNum).padStart(2, '0')}`;
-        if (catEl) catEl.textContent = stage.category || 'Stage';
-        if (titleEl) titleEl.textContent = stage.title || 'Untitled Stage';
-        if (badgeEl) badgeEl.textContent = stage.badge || 'Cleared';
-        if (orgEl) orgEl.textContent = stage.organizer || '-';
-        if (periodEl) periodEl.textContent = stage.period || '-';
-        if (descEl) descEl.textContent = stage.description || '';
-        if (indexEl) {
-          indexEl.textContent = isBonus
-            ? 'BONUS SLOT'
-            : `SLOT ${String(filteredIdx + 1).padStart(2, '0')} / ${String(filteredTotal).padStart(2, '0')}`;
+        const shownCards = handIds.map((id) => deck.find((c) => c.cardId === id)).filter(Boolean);
+        if (statusEl) {
+          statusEl.textContent = `SHOWING ${String(shownCards.length).padStart(2, '0')} / ${String(deck.length).padStart(2, '0')} CARDS`;
+        }
+        if (rerollBtn) {
+          const canReroll = deck.length > 3;
+          rerollBtn.disabled = !canReroll;
+          rerollBtn.classList.toggle('opacity-50', !canReroll);
+          rerollBtn.classList.toggle('cursor-not-allowed', !canReroll);
+          rerollBtn.textContent = canReroll ? 'Reroll 3 Cards [R]' : 'All Category Cards Shown';
         }
 
-        if (imgEl && stage.image) {
-          imgEl.src = stage.image;
-          imgEl.alt = stage.title || 'Stage preview';
-        }
-        if (dimTopEl) {
-          const yrMatch = String(stage.period || '').match(/20\d{2}/);
-          dimTopEl.textContent = isBonus ? 'OPEN' : (yrMatch ? yrMatch[0] : (stage.badge || stgLabel));
-        }
-        if (dimRightEl) dimRightEl.textContent = stgLabel;
-
-        syncAttributeTiles(getStageAttributes(stage));
-
-        if (animate && bodyEl) {
-          bodyEl.classList.remove('stage-swap-anim');
-          void bodyEl.offsetWidth;
-          bodyEl.classList.add('stage-swap-anim');
-        }
-      }
-
-      window.selectAchievementStage = function (stageId, animate = true) {
-        if (randomRollTimer) {
-          clearTimeout(randomRollTimer);
-          randomRollTimer = null;
-        }
-        const all = getAllStages();
-        const filtered = getFilteredStages();
-
-        if (String(stageId) === '__bonus__') {
-          selectedStageId = '__bonus__';
-          const grid = document.getElementById('stageRosterGrid');
-          if (grid) {
-            grid.querySelectorAll('.tekken-tile').forEach((tile) => {
-              const isSelected = tile.getAttribute('data-stage-id') === '__bonus__';
-              tile.classList.toggle('is-selected', isSelected);
-              tile.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-            });
-          }
-          updatePreviewMonitor(getBonusStage(), filtered.length, filtered.length, -1, all.length, animate, false);
-          return;
-        }
-
-        if (!filtered.length) {
-          selectedStageId = null;
-          updatePreviewMonitor(null, 0, 0, -1, all.length, false, false);
-          return;
-        }
-
-        let filteredIdx = filtered.findIndex((item) => getStageId(item, all.indexOf(item)) === String(stageId));
-        if (filteredIdx === -1) filteredIdx = 0;
-
-        const chosen = filtered[filteredIdx];
-        const overallIdx = all.indexOf(chosen);
-        selectedStageId = getStageId(chosen, overallIdx);
-
-        const grid = document.getElementById('stageRosterGrid');
-        if (grid) {
-          grid.querySelectorAll('.tekken-tile').forEach((tile) => {
-            const isSelected = tile.getAttribute('data-stage-id') === selectedStageId;
-            tile.classList.toggle('is-selected', isSelected);
-            tile.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-          });
-        }
-
-        updatePreviewMonitor(chosen, filteredIdx, filtered.length, overallIdx, all.length, animate, false);
-      };
-
-      window.stepAchievementStage = function (step) {
-        const all = getAllStages();
-        const filtered = getFilteredStages();
-        if (!filtered.length) return;
-        let currentIdx = filtered.findIndex((item) => getStageId(item, all.indexOf(item)) === selectedStageId);
-        if (currentIdx === -1) currentIdx = 0;
-        const nextIdx = (currentIdx + step + filtered.length) % filtered.length;
-        const nextItem = filtered[nextIdx];
-        window.selectAchievementStage(getStageId(nextItem, all.indexOf(nextItem)), true);
-      };
-
-      window.selectRandomStage = function () {
-        if (randomRollTimer) {
-          clearTimeout(randomRollTimer);
-          randomRollTimer = null;
-        }
-        const all = getAllStages();
-        const filtered = getFilteredStages();
-        if (!filtered.length) return;
-
-        const currentIdx = filtered.findIndex((item) => getStageId(item, all.indexOf(item)) === selectedStageId);
-        let randIdx = Math.floor(Math.random() * filtered.length);
-        if (filtered.length > 1 && randIdx === currentIdx) {
-          randIdx = (randIdx + 1) % filtered.length;
-        }
-        const picked = filtered[randIdx];
-        const pickedId = getStageId(picked, all.indexOf(picked));
-        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        if (reducedMotion) {
-          window.selectAchievementStage(pickedId, false);
-          return;
-        }
-
-        const grid = document.getElementById('stageRosterGrid');
-        if (grid) {
-          grid.querySelectorAll('.tekken-tile').forEach((tile) => {
-            const isRand = tile.getAttribute('data-stage-id') === '__random__';
-            tile.classList.toggle('is-selected', isRand);
-            tile.setAttribute('aria-selected', 'false');
-          });
-        }
-        updatePreviewMonitor(picked, randIdx, filtered.length, all.indexOf(picked), all.length, false, true);
-
-        randomRollTimer = setTimeout(() => {
-          randomRollTimer = null;
-          window.selectAchievementStage(pickedId, true);
-        }, 260);
-      };
-
-      function renderRoster(animateMonitor) {
-        const grid = document.getElementById('stageRosterGrid');
-        const all = getAllStages();
-        const filtered = getFilteredStages();
-
-        const randomTileHtml = `
-          <button type="button" class="tekken-tile is-random flex flex-col items-center justify-center p-2" data-stage-id="__random__" data-comic-pop="RANDOM!" aria-label="Select random stage">
-            <span class="font-arcade-score text-2xl text-[#F59E0B]" style="text-shadow: 2px 2px 0 #070709;">?</span>
-            <span class="mt-1 font-arcade-score text-[8px] uppercase text-[#FFFFFF]">RANDOM</span>
-          </button>
-        `;
-
-        const bonusTileHtml = `
-          <button type="button" role="option" aria-selected="${selectedStageId === '__bonus__' ? 'true' : 'false'}" class="tekken-tile is-bonus ${selectedStageId === '__bonus__' ? 'is-selected' : ''}" data-stage-id="__bonus__" data-comic-pop="CHALLENGE!">
-            <img src="images/rc.jpg" alt="Open Challenger Internship" class="absolute inset-0 h-full w-full object-cover opacity-35" loading="lazy" />
-            <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(7,7,9,0.95) 0%, rgba(23,19,29,0.75) 60%, rgba(23,19,29,0.45) 100%);"></div>
-            <span class="stage-p1-cursor absolute top-1.5 right-1.5">P1</span>
-            <div class="relative z-10 flex h-full flex-col justify-between p-2">
-              <span class="font-arcade-score text-[9px] text-[var(--accent-alt)]">NEXT</span>
-              <p class="font-display text-[11px] font-bold text-[#F2F0EB] leading-tight line-clamp-2">Internship Challenger</p>
-            </div>
-          </button>
-        `;
-
-        if (!filtered.length) {
-          if (grid) {
-            grid.innerHTML = randomTileHtml + bonusTileHtml;
-            grid.querySelector('[data-stage-id="__random__"]')?.addEventListener('click', () => window.selectRandomStage());
-            grid.querySelector('[data-stage-id="__bonus__"]')?.addEventListener('click', () => window.selectAchievementStage('__bonus__', true));
-          }
-          selectedStageId = null;
-          updatePreviewMonitor(null, 0, 0, -1, all.length, false, false);
-          return;
-        }
-
-        const stillPresent = selectedStageId === '__bonus__' || filtered.some((item) => getStageId(item, all.indexOf(item)) === selectedStageId);
-        if (!stillPresent) {
-          selectedStageId = getStageId(filtered[0], all.indexOf(filtered[0]));
-        }
-
-        if (grid) {
-          const tilesHtml = filtered.map((item) => {
-            const overallIdx = all.indexOf(item);
-            const stageId = getStageId(item, overallIdx);
-            const safeId = escStageHtml(stageId);
-            const stageCode = 'STG-' + String((overallIdx >= 0 ? overallIdx : 0) + 1).padStart(2, '0');
-            const title = escStageHtml(item.title || 'Untitled Stage');
-            const imgSrc = escStageHtml(item.image || STAGE_IMAGES[(overallIdx >= 0 ? overallIdx : 0) % STAGE_IMAGES.length]);
-            const isSelected = stageId === selectedStageId;
+        if (handEl) {
+          handEl.innerHTML = shownCards.map((card, slotIdx) => {
+            const safeId = escRogueHtml(card.cardId);
+            const code = escRogueHtml(card.codeLabel);
+            const rarityUpper = escRogueHtml(card.rarity.toUpperCase());
+            const rarityColor = card.rarity === 'legendary'
+              ? 'text-[var(--accent)]'
+              : (card.rarity === 'epic' || card.rarity === 'bonus' ? 'text-[var(--accent-alt)]' : 'text-[#F2F0EB]');
+            const title = escRogueHtml(card.title || 'Achievement Card');
+            const badge = escRogueHtml(card.badge || 'Cleared');
+            const perk = escRogueHtml(card.perk || '+ Credential');
+            const suit = escRogueHtml(card.suit);
+            const imgSrc = escRogueHtml(card.image);
+            const dealClass = animateDeal ? 'is-dealing' : '';
+            const delayStyle = animateDeal ? `style="--deal-delay: ${slotIdx * 75}ms;"` : '';
             return `
-              <button type="button" role="option" aria-selected="${isSelected ? 'true' : 'false'}" class="tekken-tile ${isSelected ? 'is-selected' : ''}" data-stage-id="${safeId}" data-comic-pop="SELECT!">
-                <img src="${imgSrc}" alt="${title}" class="absolute inset-0 h-full w-full object-cover" loading="lazy" />
-                <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(7,7,9,0.96) 0%, rgba(7,7,9,0.68) 55%, rgba(7,7,9,0.2) 100%);"></div>
-                <span class="stage-p1-cursor absolute top-1.5 right-1.5">P1</span>
-                <div class="relative z-10 flex h-full flex-col justify-between p-2">
-                  <span class="font-arcade-score text-[9px] text-[var(--accent)]">${stageCode}</span>
-                  <p class="font-display text-[11px] font-bold text-[#F2F0EB] leading-tight line-clamp-2">${title}</p>
+              <button type="button" class="poker-card ${dealClass}" ${delayStyle} data-rarity="${escRogueHtml(card.rarity)}" data-card-id="${safeId}" data-comic-pop="INSPECT!">
+                <div class="flex items-center justify-between gap-2 border-b border-[#2B2933] pb-2">
+                  <span class="font-arcade-score text-xs ${rarityColor}">${code}</span>
+                  <span class="font-mono text-[10px] font-bold uppercase tracking-widest ${rarityColor}">${rarityUpper}</span>
+                </div>
+                <div class="relative my-2.5 h-32 w-full overflow-hidden border border-[#2B2933] bg-[#070709]">
+                  <img src="${imgSrc}" alt="${title}" class="h-full w-full object-cover" loading="lazy" />
+                </div>
+                <div class="flex-1 flex flex-col justify-between gap-2 min-w-0">
+                  <div class="min-w-0">
+                    <h2 class="font-display text-sm font-bold text-[#F2F0EB] leading-snug line-clamp-2">${title}</h2>
+                    <p class="mt-1 font-mono text-[10px] uppercase tracking-wider text-[#A8A6AE] truncate">${perk}</p>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#2B2933]">
+                    <span class="inline-flex border border-[var(--accent)] bg-[#070709] px-2 py-1 font-arcade-score text-[9px] text-[var(--accent)]">${badge}</span>
+                    <span class="font-arcade-score text-[9px] text-[#A8A6AE]">${code}${suit}</span>
+                  </div>
                 </div>
               </button>
             `;
           }).join('');
 
-          grid.innerHTML = randomTileHtml + tilesHtml + bonusTileHtml;
-
-          grid.querySelectorAll('.tekken-tile').forEach((tile) => {
-            const id = tile.getAttribute('data-stage-id');
-            tile.addEventListener('click', () => {
-              if (id === '__random__') {
-                window.selectRandomStage();
-              } else {
-                window.selectAchievementStage(id, true);
-              }
+          handEl.querySelectorAll('.poker-card').forEach((cardBtn) => {
+            cardBtn.addEventListener('click', () => {
+              window.openAchievementModal(cardBtn.getAttribute('data-card-id'));
             });
           });
         }
 
-        window.selectAchievementStage(selectedStageId, animateMonitor);
+        renderDirectBar(deck);
       }
+
+      function populateModal(card, idxInDeck, totalInDeck) {
+        const codeEl = document.getElementById('modalCardCode');
+        const rarityEl = document.getElementById('modalCardRarity');
+        const catEl = document.getElementById('modalCardCategory');
+        const imgEl = document.getElementById('modalCardImg');
+        const badgeEl = document.getElementById('modalCardBadge');
+        const perkEl = document.getElementById('modalCardPerk');
+        const titleEl = document.getElementById('modalCardTitle');
+        const orgEl = document.getElementById('modalCardOrganizer');
+        const periodEl = document.getElementById('modalCardPeriod');
+        const descEl = document.getElementById('modalCardDescription');
+        const counterEl = document.getElementById('modalCardCounter');
+        const bonusCtaEl = document.getElementById('modalBonusCta');
+
+        if (codeEl) codeEl.textContent = card.isBonus ? 'BONUS CARD' : `CARD ${card.codeLabel}`;
+        if (rarityEl) rarityEl.textContent = card.rarity.toUpperCase();
+        if (catEl) catEl.textContent = card.category || 'Achievement';
+        if (imgEl && card.image) {
+          imgEl.src = card.image;
+          imgEl.alt = card.title || 'Achievement artwork';
+        }
+        if (badgeEl) badgeEl.textContent = card.badge || 'Cleared';
+        if (perkEl) perkEl.textContent = card.perk || '+ Verified Buff';
+        if (titleEl) titleEl.textContent = card.title || 'Untitled Achievement';
+        if (orgEl) orgEl.textContent = card.organizer || '-';
+        if (periodEl) periodEl.textContent = card.period || '-';
+        if (descEl) descEl.textContent = card.description || '';
+        if (counterEl) {
+          counterEl.textContent = `${String(idxInDeck + 1).padStart(2, '0')} / ${String(totalInDeck).padStart(2, '0')}`;
+        }
+        if (bonusCtaEl) {
+          const showCta = !!card.isBonus;
+          bonusCtaEl.classList.toggle('hidden', !showCta);
+          bonusCtaEl.classList.toggle('inline-flex', showCta);
+          if (showCta && card.ctaLink) bonusCtaEl.setAttribute('href', card.ctaLink);
+        }
+      }
+
+      window.openAchievementModal = function (cardId) {
+        const modal = document.getElementById('achievementModal');
+        const deck = getFilteredDeck();
+        if (!modal || !deck.length) return;
+        let idx = deck.findIndex((c) => c.cardId === String(cardId));
+        if (idx === -1) idx = 0;
+        const card = deck[idx];
+        modalCardId = card.cardId;
+        populateModal(card, idx, deck.length);
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      };
+
+      window.closeAchievementModal = function () {
+        const modal = document.getElementById('achievementModal');
+        if (modal) {
+          modal.classList.remove('is-open');
+          modal.setAttribute('aria-hidden', 'true');
+        }
+        document.body.style.overflow = '';
+      };
+
+      window.stepAchievementModal = function (step) {
+        const deck = getFilteredDeck();
+        if (!deck.length) return;
+        let idx = deck.findIndex((c) => c.cardId === modalCardId);
+        if (idx === -1) idx = 0;
+        const nextIdx = (idx + step + deck.length) % deck.length;
+        const card = deck[nextIdx];
+        modalCardId = card.cardId;
+        populateModal(card, nextIdx, deck.length);
+      };
+
+      window.rerollAchievementCards = function () {
+        const deck = getFilteredDeck();
+        if (deck.length <= 3) return;
+        handIds = pickHand(deck, true);
+        renderHand(true);
+      };
 
       window.renderAchievementsStageSelect = function (items) {
         if (Array.isArray(items)) {
@@ -2028,7 +1973,8 @@
             image: item.image || STAGE_IMAGES[idx % STAGE_IMAGES.length]
           }));
         }
-        renderRoster(false);
+        handIds = [];
+        renderHand(false);
       };
 
       window.setFilter = function (category) {
@@ -2045,23 +1991,29 @@
         }
 
         activeCategory = category || 'All';
-        renderRoster(true);
+        handIds = [];
+        renderHand(true);
       };
 
       if (!(window.CMS && window.CMS_DATA && window.CMS_DATA.achievements && Array.isArray(window.CMS_DATA.achievements.items))) {
-        window.renderAchievementsStageSelect(getAllStages());
+        window.renderAchievementsStageSelect(defaultAchievements);
       }
 
       if (!window._achievementsKeyHandlerAttached) {
         window._achievementsKeyHandlerAttached = true;
         window.addEventListener('keydown', (e) => {
-          const grid = document.getElementById('stageRosterGrid');
-          if (!grid || !document.body.contains(grid)) return;
+          const modal = document.getElementById('achievementModal');
+          if (modal && modal.classList.contains('is-open')) {
+            if (e.key === 'Escape') window.closeAchievementModal();
+            if (e.key === 'ArrowLeft') window.stepAchievementModal(-1);
+            if (e.key === 'ArrowRight') window.stepAchievementModal(1);
+            return;
+          }
+          const hand = document.getElementById('rogueCardHand');
+          if (!hand || !document.body.contains(hand)) return;
           const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
           if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
-          if (e.key === 'ArrowLeft') window.stepAchievementStage(-1);
-          if (e.key === 'ArrowRight') window.stepAchievementStage(1);
-          if (e.key === 'r' || e.key === 'R') window.selectRandomStage();
+          if (e.key === 'r' || e.key === 'R') window.rerollAchievementCards();
         });
       }
     }

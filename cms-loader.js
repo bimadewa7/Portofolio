@@ -238,7 +238,7 @@
       }).join('');
     }
 
-    // 6. Achievements Page: Tekken-Style Arcade Stage Select
+    // 6. Achievements Page: Roguelike Power-Up Card Draft
     if (data.achievements && Array.isArray(data.achievements.items)) {
       const stageDefaults = [
         'images/photo-certificate.jpg',
@@ -256,35 +256,37 @@
       if (typeof window.renderAchievementsStageSelect === 'function') {
         window.renderAchievementsStageSelect(normalizedAchievements);
       } else {
-        const rosterContainer = document.querySelector('[data-cms-list="achievements.items"]');
-        if (rosterContainer) {
-          const randomTile = `
-            <button type="button" class="tekken-tile is-random flex flex-col items-center justify-center p-2" data-stage-id="__random__" data-comic-pop="RANDOM!" aria-label="Select random stage">
-              <span class="font-arcade-score text-2xl text-[#F59E0B]" style="text-shadow: 2px 2px 0 #070709;">?</span>
-              <span class="mt-1 font-arcade-score text-[8px] uppercase text-[#FFFFFF]">RANDOM</span>
-            </button>
-          `;
+        const handContainer = document.querySelector('[data-cms-list="achievements.items"]');
+        if (handContainer) {
           if (normalizedAchievements.length === 0) {
-            rosterContainer.innerHTML = randomTile + `
-              <div class="col-span-full rounded-[2px] border border-dashed border-[#5E5B66] bg-[#111114] p-6 text-center">
+            handContainer.innerHTML = `
+              <div class="col-span-full border border-dashed border-[#5E5B66] bg-[#111114] p-8 text-center">
                 <p class="font-display text-lg font-semibold text-[#F2F0EB]">No achievements recorded yet.</p>
                 <p class="text-sm text-[#A8A6AE] mt-1">Add competition or training records from <a href="admin.html#achievements" class="underline text-[var(--accent)] hover:text-[#F2F0EB]">CMS Editor</a>.</p>
               </div>
             `;
           } else {
-            rosterContainer.innerHTML = randomTile + normalizedAchievements.map((item, index) => {
-              const stageCode = 'STG-' + String(index + 1).padStart(2, '0');
+            handContainer.innerHTML = normalizedAchievements.slice(0, 3).map((item, index) => {
+              const cardCode = String(index + 1).padStart(2, '0');
               const itemId = escapeHtml(item.id || 'item-' + index);
-              const title = escapeHtml(item.title || 'Stage');
+              const title = escapeHtml(item.title || 'Achievement Card');
+              const badge = escapeHtml(item.badge || 'Cleared');
               const imgSrc = escapeHtml(item.image);
               return `
-                <button type="button" role="option" aria-selected="${index === 0 ? 'true' : 'false'}" class="tekken-tile ${index === 0 ? 'is-selected' : ''}" data-stage-id="${itemId}" data-comic-pop="SELECT!">
-                  <img src="${imgSrc}" alt="${title}" class="absolute inset-0 h-full w-full object-cover" loading="lazy" />
-                  <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(7,7,9,0.96) 0%, rgba(7,7,9,0.68) 55%, rgba(7,7,9,0.2) 100%);"></div>
-                  <span class="stage-p1-cursor absolute top-1.5 right-1.5">P1</span>
-                  <div class="relative z-10 flex h-full flex-col justify-between p-2">
-                    <span class="font-arcade-score text-[9px] text-[var(--accent)]">${stageCode}</span>
-                    <p class="font-display text-[11px] font-bold text-[#F2F0EB] leading-tight line-clamp-2">${title}</p>
+                <button type="button" class="poker-card" data-rarity="epic" data-card-id="${itemId}" data-comic-pop="INSPECT!">
+                  <div class="flex items-center justify-between gap-2 border-b border-[#2B2933] pb-2">
+                    <span class="font-arcade-score text-xs text-[var(--accent)]">${cardCode}</span>
+                    <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--accent-alt)]">POWER-UP</span>
+                  </div>
+                  <div class="relative my-2.5 h-32 w-full overflow-hidden border border-[#2B2933] bg-[#070709]">
+                    <img src="${imgSrc}" alt="${title}" class="h-full w-full object-cover" loading="lazy" />
+                  </div>
+                  <div class="flex-1 flex flex-col justify-between gap-2 min-w-0">
+                    <h2 class="font-display text-sm font-bold text-[#F2F0EB] leading-snug line-clamp-2">${title}</h2>
+                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#2B2933]">
+                      <span class="inline-flex border border-[var(--accent)] bg-[#070709] px-2 py-1 font-arcade-score text-[9px] text-[var(--accent)]">${badge}</span>
+                      <span class="font-arcade-score text-[9px] text-[#A8A6AE]">${cardCode}</span>
+                    </div>
                   </div>
                 </button>
               `;
