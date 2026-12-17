@@ -1811,7 +1811,7 @@
             return `
               <button type="button" role="option" aria-selected="${isSelected ? 'true' : 'false'}" class="stage-slot ${isSelected ? 'is-selected' : ''}" data-stage-id="${safeId}" data-comic-pop="SELECT!">
                 <div class="flex items-center justify-between gap-2 w-full">
-                  <span class="font-mono text-xs font-bold tracking-widest text-[var(--accent)]">${stageCode}</span>
+                  <span class="font-arcade-score text-[10px] text-[var(--accent)]">${stageCode}</span>
                   <span class="stage-p1-cursor">P1</span>
                 </div>
                 <div>

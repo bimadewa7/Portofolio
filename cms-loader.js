@@ -195,7 +195,7 @@
         <div>
           <div class="mb-2 flex items-center justify-between text-sm">
             <span class="text-[#F2F0EB] font-medium">${name}</span>
-            <span class="font-mono text-xs text-[var(--accent)] font-semibold">${percent}%</span>
+            <span class="font-arcade-score text-[10px] sm:text-[11px] text-[var(--accent)]">${percent}%</span>
           </div>
           <div class="eq-meter">
             <div class="eq-meter-fill" style="width: ${percent}%;"></div>
@@ -212,7 +212,7 @@
         <div class="rounded-[2px] border border-[#2B2933] bg-[#070709] p-4">
           <p class="font-semibold text-[#F2F0EB]">${escapeHtml(cert.title)}</p>
           <p class="mt-1 text-sm text-[#A8A6AE]">${escapeHtml(cert.issuer)}</p>
-          ${cert.score ? `<p class="mt-2 inline-flex rounded-[2px] border border-[var(--accent)] px-2.5 py-0.5 font-mono text-xs text-[var(--accent)] font-semibold">${escapeHtml(cert.score)}</p>` : ''}
+          ${cert.score ? `<p class="mt-2 inline-flex rounded-[2px] border border-[var(--accent)] px-2.5 py-1 font-arcade-score text-[10px] sm:text-[11px] text-[var(--accent)]">${escapeHtml(cert.score)}</p>` : ''}
         </div>
       `).join('');
     }
@@ -263,7 +263,7 @@
               return `
                 <button type="button" role="option" aria-selected="${index === 0 ? 'true' : 'false'}" class="stage-slot ${index === 0 ? 'is-selected' : ''}" data-stage-id="${itemId}" data-comic-pop="SELECT!">
                   <div class="flex items-center justify-between gap-2 w-full">
-                    <span class="font-mono text-xs font-bold tracking-widest text-[var(--accent)]">${stageCode}</span>
+                    <span class="font-arcade-score text-[10px] text-[var(--accent)]">${stageCode}</span>
                     <span class="stage-p1-cursor">P1</span>
                   </div>
                   <div>
