@@ -1622,7 +1622,18 @@
   // ==========================================
   // 9. BOOTSTRAP ON LOAD
   // ==========================================
+  function injectWatermark() {
+    if (document.getElementById('ruanmeiWatermark')) return;
+    const wm = document.createElement('div');
+    wm.id = 'ruanmeiWatermark';
+    wm.className = 'ruanmei-watermark';
+    wm.setAttribute('aria-hidden', 'true');
+    wm.innerHTML = '<span class="ruanmei-chars">阮梅</span><span class="ruanmei-seal">梅</span>';
+    document.body.prepend(wm);
+  }
+
   function bootstrap() {
+    injectWatermark();
     injectStyles();
     injectWidgetHTML();
     initAudio();
