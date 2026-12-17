@@ -2112,31 +2112,44 @@
           const numStr = String(slotNum).padStart(2, '0');
           const title = escExpHtml(dom.title || 'Domain');
           const desc = escExpHtml(dom.description || '');
-          const skillsHtml = (dom.skills || []).map((s) => `
+          const skills = Array.isArray(dom.skills) ? dom.skills : [];
+          const skillsHtml = skills.map((s) => `
             <li class="flex items-start gap-2 text-[#CFC9C2]">
               <span class="mt-1.5 size-1 shrink-0 bg-[var(--accent)]"></span>
               <span>${escExpHtml(s)}</span>
             </li>
           `).join('');
+          const glyphColor = slotNum % 2 === 1 ? 'text-[var(--accent)]' : 'text-[#CFC9C2]';
 
           return `
             <div class="veil-card" tabindex="0" role="button" aria-pressed="false" data-slot="${slotNum}" aria-label="Domain ${numStr}: ${title}. Tap or press Enter to unveil skills.">
-              <div>
-                <div class="flex items-center justify-between border-b border-[#1F1C22] pb-2.5">
-                  <span class="font-arcade-score text-[9px] text-[var(--accent)]">DOMAIN ${numStr}</span>
-                  <span class="veil-state-tag font-mono text-[10px] uppercase tracking-widest text-[#8E8891]">SEALED</span>
+              <div class="veil-card-body">
+                <div>
+                  <div class="flex items-center justify-between border-b border-[#1F1C22] pb-2.5">
+                    <span class="font-arcade-score text-[9px] text-[var(--accent)]">DOMAIN ${numStr}</span>
+                    <span class="veil-state-tag font-mono text-[10px] uppercase tracking-widest text-[#8E8891]">SEALED</span>
+                  </div>
+                  <h3 class="mt-3.5 font-display text-lg font-bold text-[#CFC9C2] leading-snug">${title}</h3>
+                  <p class="mt-1.5 text-sm leading-relaxed text-[#8E8891]">
+                    ${desc}
+                  </p>
                 </div>
-                <h3 class="mt-3.5 font-display text-lg font-bold text-[#CFC9C2] leading-snug">${title}</h3>
-                <p class="mt-1.5 text-sm leading-relaxed text-[#8E8891]">
-                  ${desc}
-                </p>
-              </div>
-              <div class="veil-skills-zone">
-                <ul class="veil-skills-list space-y-1.5 text-xs sm:text-sm">
+                <ul class="mt-4 space-y-1.5 border-t border-[#1F1C22] pt-3 text-xs sm:text-sm">
                   ${skillsHtml}
                 </ul>
-                <div class="veil-curtain" aria-hidden="true">
-                  <span class="veil-seal-pill">✦ TAP FOIL TO UNVEIL</span>
+              </div>
+              <div class="veil-curtain" aria-hidden="true">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#E4DFD9]">DOMAIN ${numStr}</span>
+                  <span class="text-xs ${glyphColor}">❖</span>
+                </div>
+                <div class="flex flex-col items-center justify-center text-center px-2 py-3">
+                  <p class="font-display text-lg sm:text-xl font-bold text-[#E4DFD9] leading-snug">${title}</p>
+                  <span class="veil-seal-pill mt-3">✦ TAP TO UNVEIL</span>
+                </div>
+                <div class="flex items-center justify-between font-mono text-[9px] uppercase tracking-widest text-[#CFC9C2]">
+                  <span>${skills.length} SKILLS</span>
+                  <span>SEALED</span>
                 </div>
               </div>
             </div>

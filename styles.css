@@ -1828,7 +1828,7 @@ footer a:hover {
   .emo-rose,
   .veil-card,
   .veil-curtain,
-  .veil-skills-list,
+  .veil-card-body,
   .dossier-card,
   .dossier-list-row,
   .poker-card,
@@ -1850,9 +1850,10 @@ footer a:hover {
   }
 }
 
-/* Expertise: Ink-Bleed / Seal Unveil Domain Cards */
+/* Expertise: Full-Card Metallic Foil Unveil Domain Cards */
 .veil-card {
   position: relative;
+  min-height: 256px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1881,25 +1882,20 @@ footer a:hover {
   border-color: var(--accent);
 }
 
-.veil-skills-zone {
+.veil-card-body {
   position: relative;
-  margin-top: 1rem;
-  border-top: 1px solid #1F1C22;
-  padding-top: 0.85rem;
-  min-height: 5.5rem;
-  overflow: hidden;
-}
-
-.veil-skills-list {
-  transition: filter 0.45s var(--ease-editorial), opacity 0.45s var(--ease-editorial);
-  filter: blur(5px);
-  opacity: 0.22;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 0.12;
+  transition: opacity 0.42s var(--ease-editorial);
   user-select: none;
   -webkit-user-select: none;
 }
 
-.veil-card.is-unveiled .veil-skills-list {
-  filter: blur(0);
+.veil-card.is-unveiled .veil-card-body {
   opacity: 1;
   user-select: text;
   -webkit-user-select: text;
@@ -1907,16 +1903,17 @@ footer a:hover {
 
 .veil-curtain {
   position: absolute;
-  inset: 0.45rem -0.25rem -0.25rem -0.25rem;
-  z-index: 5;
+  inset: 0;
+  z-index: 10;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1.5px solid rgba(207, 201, 194, 0.28);
-  box-shadow: inset 0 0 0 2px rgba(4, 4, 5, 0.65), inset 0 0 0 3px rgba(217, 70, 84, 0.35);
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.15rem 1.2rem;
+  border: 1px solid rgba(4, 4, 5, 0.65);
+  box-shadow: inset 0 0 0 4px rgba(4, 4, 5, 0.72), inset 0 0 0 5px rgba(217, 70, 84, 0.36);
   background-color: #242029;
   background-image:
-    radial-gradient(circle 96px at var(--spot-x, 50%) var(--spot-y, 50%), rgba(228, 223, 217, 0.18) 0%, transparent 70%),
+    radial-gradient(circle 128px at var(--spot-x, 50%) var(--spot-y, 50%), rgba(228, 223, 217, 0.2) 0%, transparent 72%),
     repeating-linear-gradient(
       -45deg,
       rgba(207, 201, 194, 0.09) 0 1px,
@@ -1928,11 +1925,15 @@ footer a:hover {
   transition: opacity 0.45s var(--ease-editorial), transform 0.45s var(--ease-editorial);
 }
 
+.veil-card:nth-child(even) .veil-curtain {
+  box-shadow: inset 0 0 0 4px rgba(4, 4, 5, 0.72), inset 0 0 0 5px rgba(207, 201, 194, 0.32);
+}
+
 .veil-seal-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.45rem 0.8rem;
+  padding: 0.45rem 0.85rem;
   border: 1.5px solid var(--accent);
   background: rgba(8, 7, 11, 0.94);
   box-shadow: 3px 3px 0 #040405;
@@ -1944,7 +1945,7 @@ footer a:hover {
 
 .veil-card.is-unveiled .veil-curtain {
   opacity: 0;
-  transform: scale(1.04);
+  transform: scale(1.03);
   pointer-events: none;
 }
 
@@ -1957,10 +1958,11 @@ footer a:hover {
 
 @media (max-width: 639px) {
   .veil-card {
+    min-height: 248px;
     padding: 1rem;
   }
-  .veil-skills-zone {
-    min-height: 4.75rem;
+  .veil-curtain {
+    padding: 1rem;
   }
   #expertiseScratchGrid.is-mobile-carousel {
     position: relative;
