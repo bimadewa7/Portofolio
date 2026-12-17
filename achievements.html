@@ -327,20 +327,20 @@
           <div class="space-y-4">
             <div id="modalCardArt" class="poker-art-stage w-full aspect-[4/3] md:aspect-[5/6]" data-rarity="legendary">
               <svg class="poker-art-icon size-28 sm:size-32" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true">
-                <rect x="6" y="3" width="12" height="2" fill="#B5893D" />
-                <rect x="4" y="5" width="2" height="5" fill="#D94654" />
-                <rect x="18" y="5" width="2" height="5" fill="#D94654" />
+                <rect x="6" y="3" width="12" height="2" fill="#CFC9C2" />
+                <rect x="4" y="5" width="2" height="5" fill="#9E97A6" />
+                <rect x="18" y="5" width="2" height="5" fill="#9E97A6" />
                 <rect x="6" y="5" width="12" height="6" fill="#5C0A12" />
                 <rect x="8" y="6" width="8" height="3" fill="#D94654" />
-                <rect x="7" y="11" width="10" height="2" fill="#5C0A12" />
-                <rect x="10" y="13" width="4" height="4" fill="#B5893D" />
-                <rect x="8" y="17" width="8" height="2" fill="#B5893D" />
+                <rect x="7" y="11" width="10" height="2" fill="#232028" />
+                <rect x="10" y="13" width="4" height="4" fill="#9E97A6" />
+                <rect x="8" y="17" width="8" height="2" fill="#46404D" />
                 <rect x="6" y="19" width="12" height="2" fill="#CFC9C2" />
               </svg>
             </div>
             <div class="flex items-center justify-between gap-3">
               <span id="modalCardBadge" class="stage-cleared-stamp inline-flex px-3 py-1.5 font-arcade-score text-[10px] uppercase">Finalist</span>
-              <span id="modalCardPerk" class="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-alt)] font-semibold">+ National Buff</span>
+              <span id="modalCardPerk" class="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-alt)] font-semibold">◈ National Buff</span>
             </div>
           </div>
 
@@ -370,12 +370,12 @@
 
         <!-- Modal Footer Controls -->
         <div class="px-5 sm:px-7 py-4 border-t border-[#1F1C22] bg-[#060608] flex items-center justify-between gap-3">
-          <button type="button" onclick="stepAchievementModal(-1)" data-comic-pop="PREV!"
+          <button type="button" onclick="stepAchievementModal(-1)" data-comic-pop="BACK!"
             class="btn-arcade-secondary min-h-[44px] border border-[#46404D] bg-[#0A0A0D] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#CFC9C2]">
             Prev Card
           </button>
           <span id="modalCardCounter" class="font-arcade-score text-[10px] text-[#8E8891]">01 / 05</span>
-          <button type="button" onclick="stepAchievementModal(1)" data-comic-pop="NEXT!"
+          <button type="button" onclick="stepAchievementModal(1)" data-comic-pop="SKIP!"
             class="btn-arcade-secondary min-h-[44px] border border-[#46404D] bg-[#0A0A0D] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#CFC9C2]">
             Next Card
           </button>
