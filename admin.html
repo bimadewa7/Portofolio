@@ -490,6 +490,10 @@
                 <label class="admin-label">Waktu Respons (Response Time)</label>
                 <input type="text" id="cont-responseTime" class="admin-input" oninput="updateField('contact.responseTime', this.value)" />
               </div>
+              <div>
+                <label class="admin-label">Tautan GitHub</label>
+                <input type="url" id="cont-github" class="admin-input font-mono text-xs" placeholder="https://github.com/username" oninput="updateField('contact.github', this.value)" />
+              </div>
             </div>
 
             <div class="mt-4 p-3.5 rounded border border-[#2E2E30] bg-[#0B0B0C] flex items-start gap-3">
@@ -969,6 +973,7 @@
       document.getElementById('cont-location').value = c.location || '';
       document.getElementById('cont-status').value = c.status || '';
       document.getElementById('cont-responseTime').value = c.responseTime || '';
+      document.getElementById('cont-github').value = c.github || '';
 
       // 8. Playlist
       renderPlaylistList();
