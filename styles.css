@@ -279,7 +279,7 @@ pre {
 
 /* Pixel / Tetris Header & Tracklist Navigation */
 #siteHeader {
-  background-color: rgba(4, 4, 5, 0.97);
+  background-color: #040405;
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.016) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.016) 1px, transparent 1px);
@@ -947,7 +947,10 @@ button:not(.poker-card):not(.dossier-card):not(.dossier-list-row):not(.arcana-ti
 
 @media (max-width: 639px) {
   .photo-hero-card {
-    padding: 0.45rem 0.35rem 0.85rem;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0.35rem 0.25rem 0.75rem;
   }
   .dossier-backsheet-1 {
     inset: 0.65rem 0.35rem;
@@ -959,12 +962,12 @@ button:not(.poker-card):not(.dossier-card):not(.dossier-list-row):not(.arcana-ti
   }
   .dossier-top-strip {
     margin-right: 0 !important;
-    transform: rotate(-0.6deg);
-    padding: 0.45rem 0.65rem;
+    transform: rotate(-0.5deg);
+    padding: 0.4rem 0.6rem;
   }
   .dossier-photo-shell {
-    transform: rotate(-0.9deg);
-    box-shadow: 5px 5px 0 var(--accent-solid), -3px 4px 0 #17141C;
+    transform: rotate(-0.6deg);
+    box-shadow: 4px 4px 0 var(--accent-solid), -2px 3px 0 #17141C;
   }
   .zine-stamp {
     top: 4.35rem !important;
@@ -991,16 +994,16 @@ button:not(.poker-card):not(.dossier-card):not(.dossier-list-row):not(.arcana-ti
     transform: rotate(0.9deg);
   }
   .emo-rose-bl {
-    bottom: -26px;
-    left: -28px;
-    width: 184px;
-    height: 184px;
+    bottom: -18px;
+    left: -14px;
+    width: 148px;
+    height: 148px;
   }
   .emo-rose-tr {
-    top: -8px;
-    right: -18px;
-    width: 132px;
-    height: 132px;
+    top: -6px;
+    right: -10px;
+    width: 112px;
+    height: 112px;
     transform: rotate(180deg);
   }
 }
