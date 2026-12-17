@@ -145,7 +145,46 @@ select:focus-visible,
 /* Typography Families */
 h1, h2, h3, .font-display {
   font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif !important;
-  letter-spacing: 0.015em;
+  letter-spacing: 0.024em;
+}
+
+.goth-drop-tag {
+  font-family: 'UnifrakturMaguntia', 'Cinzel', Georgia, serif !important;
+  font-weight: 400;
+  font-size: 1.12rem;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  text-shadow: 1px 1px 0 #040405, 0 0 14px rgba(217, 70, 84, 0.24);
+}
+
+.goth-filigree-rule {
+  position: relative;
+  border-bottom: 1px solid #241F29;
+}
+
+.goth-filigree-rule::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: min(240px, 62%);
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent) 0%, rgba(158, 151, 166, 0.45) 65%, transparent 100%);
+  pointer-events: none;
+}
+
+.goth-filigree-rule::after {
+  content: "❖";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  font-size: 10px;
+  line-height: 1;
+  color: var(--accent);
+  background: var(--bg-void);
+  padding-right: 0.45rem;
+  pointer-events: none;
 }
 
 .font-gothic {
@@ -436,15 +475,65 @@ a.nav-link.is-active::after {
   transition-delay: var(--delay);
 }
 
-/* Arcade Hard Shadows & Comic Panels (Scott Pilgrim Style) */
-.comic-panel {
+/* Noir-Goth Editorial Engraved Folio Panels */
+.comic-panel,
+.comic-panel-primary {
+  position: relative;
   border: 1.5px solid var(--border-interactive);
-  box-shadow: 5px 5px 0 var(--accent-alt-solid);
+}
+
+.comic-panel {
+  box-shadow:
+    inset 0 0 0 3px #050507,
+    inset 0 0 0 4px rgba(207, 201, 194, 0.11),
+    5px 5px 0 var(--accent-alt-solid);
 }
 
 .comic-panel-primary {
-  border: 1.5px solid var(--border-interactive);
-  box-shadow: 5px 5px 0 var(--accent-solid);
+  box-shadow:
+    inset 0 0 0 3px #050507,
+    inset 0 0 0 4px rgba(217, 70, 84, 0.2),
+    5px 5px 0 var(--accent-solid);
+}
+
+.comic-panel::before,
+.comic-panel::after,
+.comic-panel-primary::before,
+.comic-panel-primary::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.comic-panel::before {
+  top: 7px;
+  left: 7px;
+  border-top: 1px solid rgba(158, 151, 166, 0.45);
+  border-left: 1px solid rgba(158, 151, 166, 0.45);
+}
+
+.comic-panel::after {
+  bottom: 7px;
+  right: 7px;
+  border-bottom: 1px solid rgba(158, 151, 166, 0.45);
+  border-right: 1px solid rgba(158, 151, 166, 0.45);
+}
+
+.comic-panel-primary::before {
+  top: 7px;
+  left: 7px;
+  border-top: 1px solid rgba(217, 70, 84, 0.55);
+  border-left: 1px solid rgba(217, 70, 84, 0.55);
+}
+
+.comic-panel-primary::after {
+  bottom: 7px;
+  right: 7px;
+  border-bottom: 1px solid rgba(217, 70, 84, 0.55);
+  border-right: 1px solid rgba(217, 70, 84, 0.55);
 }
 
 .btn-arcade,
@@ -547,11 +636,14 @@ button:not(.poker-card):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame
 
 /* Zine & Ledger Surface Hover */
 .card-hover-effect {
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  box-shadow: inset 0 0 0 2px #050507;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s var(--ease-editorial);
 }
 
 .card-hover-effect:hover {
   border-color: var(--text-primary) !important;
+  box-shadow: inset 3px 0 0 var(--accent), 4px 4px 0 #040405;
+  transform: translate3d(-1px, -1px, 0);
 }
 
 /* Goth/Emo Beveled Click Tag Burst */
@@ -677,6 +769,11 @@ button:not(.poker-card):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame
   border-top: 1px solid var(--border-subtle);
   border-bottom: 1px solid var(--border-subtle);
   background: var(--bg-plum);
+  box-shadow:
+    inset 0 2px 0 #040405,
+    inset 0 -2px 0 #040405,
+    inset 0 3px 0 rgba(217, 70, 84, 0.22),
+    inset 0 -3px 0 rgba(158, 151, 166, 0.16);
   user-select: none;
 }
 
@@ -1194,7 +1291,10 @@ button:not(.poker-card):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame
   border: 2px solid #46404D;
   border-radius: 0;
   background: #060608;
-  box-shadow: 8px 8px 0 var(--accent-solid);
+  box-shadow:
+    inset 0 0 0 3px #050507,
+    inset 0 0 0 4px rgba(207, 201, 194, 0.12),
+    8px 8px 0 var(--accent-solid);
   transform: translate3d(0, 14px, 0) scale(0.97);
   transition: transform 0.26s var(--ease-editorial);
 }
@@ -1278,7 +1378,10 @@ button:not(.poker-card):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame
   border: 2px solid #46404D;
   border-radius: 0;
   background: #0A0A0D;
-  box-shadow: 8px 8px 0 var(--accent-alt-solid);
+  box-shadow:
+    inset 0 0 0 3px #050507,
+    inset 0 0 0 4px rgba(207, 201, 194, 0.12),
+    8px 8px 0 var(--accent-alt-solid);
   transform: translate3d(0, 12px, 0) scale(0.97);
   transition: transform 0.26s var(--ease-editorial);
 }
@@ -1371,7 +1474,10 @@ button:not(.poker-card):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame
   border: 1.5px solid var(--border-interactive);
   border-radius: 2px;
   background: #060608;
-  box-shadow: 5px 5px 0 var(--accent-solid);
+  box-shadow:
+    inset 0 0 0 3px #050507,
+    inset 0 0 0 4px rgba(207, 201, 194, 0.12),
+    5px 5px 0 var(--accent-solid);
   overflow: hidden;
 }
 
@@ -1511,6 +1617,10 @@ footer {
   border-top: 1px solid var(--border-subtle);
 }
 
+footer:not(.splash-footer) {
+  box-shadow: inset 0 1px 0 rgba(217, 70, 84, 0.14);
+}
+
 footer.splash-footer {
   background-color: transparent;
   border-top: 1px solid #1F1C22;
@@ -1634,7 +1744,10 @@ footer a:hover {
   border: 2px solid var(--border-interactive);
   border-radius: 2px;
   background: linear-gradient(180deg, #0D0B0F 0%, #060608 100%);
-  box-shadow: 4px 4px 0 var(--accent-alt-solid);
+  box-shadow:
+    inset 0 0 0 3px #050507,
+    inset 0 0 0 4px rgba(207, 201, 194, 0.12),
+    4px 4px 0 var(--accent-alt-solid);
   overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
@@ -1643,7 +1756,10 @@ footer a:hover {
 
 .scratch-card:nth-child(even) {
   background: linear-gradient(180deg, #12080B 0%, #070608 100%);
-  box-shadow: 4px 4px 0 var(--accent-solid);
+  box-shadow:
+    inset 0 0 0 3px #050507,
+    inset 0 0 0 4px rgba(217, 70, 84, 0.16),
+    4px 4px 0 var(--accent-solid);
 }
 
 .scratch-card.is-revealed {

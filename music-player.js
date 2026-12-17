@@ -655,14 +655,14 @@
         background-color: var(--bg-surface, #0A0A0D) !important;
         opacity: 1 !important;
         border-color: var(--border-interactive, #46404D) !important;
-        box-shadow: 0 24px 55px -10px rgba(0, 0, 0, 0.92) !important;
+        box-shadow: inset 0 0 0 2px #040405, inset 0 0 0 3px rgba(207, 201, 194, 0.12), 0 20px 48px -10px rgba(0, 0, 0, 0.94) !important;
       }
       #mbMiniDock {
         background: var(--bg-surface, #0A0A0D) !important;
         background-color: var(--bg-surface, #0A0A0D) !important;
         opacity: 1 !important;
         border-color: var(--border-interactive, #46404D) !important;
-        box-shadow: 0 14px 32px -6px rgba(0, 0, 0, 0.9) !important;
+        box-shadow: inset 0 0 0 2px #040405, inset 0 0 0 3px rgba(207, 201, 194, 0.12), 0 14px 32px -6px rgba(0, 0, 0, 0.92) !important;
       }
       #mbPlaylistDrawer {
         background: var(--bg-plum, #110B0E) !important;
@@ -1764,41 +1764,41 @@
         ctx.globalCompositeOperation = 'source-over';
 
         const grad = ctx.createLinearGradient(0, 0, w, h);
-        grad.addColorStop(0.0, '#3C4049');
-        grad.addColorStop(0.22, '#565C68');
-        grad.addColorStop(0.46, '#2F333B');
-        grad.addColorStop(0.68, '#4D525E');
-        grad.addColorStop(0.86, '#292C33');
-        grad.addColorStop(1.0, '#414650');
+        grad.addColorStop(0.0, '#28242E');
+        grad.addColorStop(0.22, '#403A48');
+        grad.addColorStop(0.46, '#1D1A22');
+        grad.addColorStop(0.68, '#36313E');
+        grad.addColorStop(0.86, '#17141B');
+        grad.addColorStop(1.0, '#2D2834');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, w, h);
 
-        // Specular pewter sheen band across upper diagonal
+        // Specular tarnished-pewter sheen band across upper diagonal
         const glare = ctx.createLinearGradient(0, 0, w * 0.85, h * 0.6);
-        glare.addColorStop(0.0, 'rgba(220, 225, 235, 0)');
-        glare.addColorStop(0.45, 'rgba(220, 225, 235, 0.09)');
-        glare.addColorStop(0.7, 'rgba(220, 225, 235, 0)');
+        glare.addColorStop(0.0, 'rgba(207, 201, 194, 0)');
+        glare.addColorStop(0.45, 'rgba(207, 201, 194, 0.08)');
+        glare.addColorStop(0.7, 'rgba(207, 201, 194, 0)');
         ctx.fillStyle = glare;
         ctx.fillRect(0, 0, w, h);
 
-        // Brushed diagonal gunmetal striations
+        // Brushed diagonal pewter-obsidian striations
         ctx.lineWidth = 1;
         for (let x = -h; x < w + h; x += 7) {
-          ctx.strokeStyle = x % 14 === 0 ? 'rgba(225, 230, 240, 0.13)' : 'rgba(6, 6, 9, 0.24)';
+          ctx.strokeStyle = x % 14 === 0 ? 'rgba(207, 201, 194, 0.1)' : 'rgba(6, 6, 9, 0.28)';
           ctx.beginPath();
           ctx.moveTo(x, 0);
           ctx.lineTo(x + h, h);
           ctx.stroke();
         }
 
-        // Deterministic metallic latex micro-specks
+        // Deterministic tarnished silver-ash micro-specks
         let seed = (slotNum * 997 + 131) % 2147483647;
         for (let i = 0; i < 140; i++) {
           seed = (seed * 16807) % 2147483647;
           const sx = (seed % Math.max(1, w));
           seed = (seed * 16807) % 2147483647;
           const sy = (seed % Math.max(1, h));
-          ctx.fillStyle = i % 2 === 0 ? 'rgba(220, 225, 235, 0.22)' : 'rgba(12, 13, 18, 0.28)';
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(207, 201, 194, 0.18)' : 'rgba(12, 10, 16, 0.32)';
           ctx.fillRect(sx, sy, 1.5, 1.5);
         }
 
@@ -1811,7 +1811,7 @@
         ctx.lineWidth = 1.5;
         ctx.strokeRect(10, 10, Math.max(0, w - 20), Math.max(0, h - 20));
 
-        // Slot header labels (crisp pale ash on dark gunmetal foil)
+        // Slot header labels (crisp pale ash on tarnished obsidian-pewter foil)
         const slotLabel = `SLOT ${String(slotNum).padStart(2, '0')}`;
         ctx.fillStyle = '#E4DFD9';
         ctx.font = '600 10px "JetBrains Mono", monospace';
@@ -1822,7 +1822,7 @@
         ctx.fillStyle = slotNum % 2 === 1 ? '#D94654' : '#CFC9C2';
         ctx.font = '12px Georgia, serif';
         ctx.textAlign = 'right';
-        ctx.fillText('✦', w - 18, 16);
+        ctx.fillText('❖', w - 18, 16);
 
         // Center etched obsidian seal badge
         const cx = w / 2;
@@ -1840,14 +1840,14 @@
         ctx.textBaseline = 'middle';
         ctx.fillStyle = slotNum % 2 === 1 ? '#D94654' : '#9E97A6';
         ctx.font = '14px Georgia, serif';
-        ctx.fillText('✦', cx, cy - 18);
+        ctx.fillText('❖', cx, cy - 18);
 
         ctx.fillStyle = '#CFC9C2';
         ctx.font = '700 12px "Cinzel", Georgia, serif';
         ctx.fillText('SCRATCH', cx, cy + 2);
         ctx.font = '600 10px "JetBrains Mono", monospace';
         ctx.fillStyle = '#9E97A6';
-        ctx.fillText('TO REVEAL', cx, cy + 20);
+        ctx.fillText('TO UNVEIL', cx, cy + 20);
 
         // Bottom caption
         ctx.fillStyle = '#E4DFD9';
@@ -2032,7 +2032,7 @@
                 <div>
                   <div class="flex items-center justify-between border-b border-[#1F1C22] pb-2.5">
                     <span class="font-arcade-score text-[9px] text-[var(--accent)]">SLOT ${numStr}</span>
-                    <span class="font-mono text-[10px] uppercase tracking-widest text-[var(--accent-alt)]">REVEALED ✦</span>
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-[var(--accent-alt)]">UNVEILED ❖</span>
                   </div>
                   <h3 class="mt-3.5 font-display text-base font-bold text-[#CFC9C2] leading-snug">${title}</h3>
                   <p class="mt-1.5 text-xs leading-relaxed text-[#8E8891]">
