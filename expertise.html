@@ -112,49 +112,51 @@
           Skills &amp; Expertise
         </h1>
         <p class="mt-4 text-base sm:text-lg leading-relaxed text-[#8E8891] max-w-2xl">
-          Scratch each mystery card below to uncover core skill domains. Card positions reshuffle into a new arrangement every time you return to this page.
+          Tap any domain card below to unveil detailed skills, or use Reveal All to inspect everything at once.
         </p>
       </div>
 
-      <!-- Scratch Deck Controls -->
+      <!-- Domain Veil Controls -->
       <div class="mt-8 mb-4 flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-3">
-          <span class="font-arcade-score text-[9px] sm:text-[10px] text-[var(--accent)]">❖ SCRATCH TO UNVEIL</span>
-          <span id="scratchStatus" class="font-mono text-xs text-[#8E8891]">0 / 4 REVEALED</span>
+          <span class="font-arcade-score text-[9px] sm:text-[10px] text-[var(--accent)]">❖ TAP CARD TO UNVEIL</span>
+          <span id="scratchStatus" class="font-mono text-xs text-[#8E8891]">0 / 4 UNVEILED</span>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" id="scratchRevealAllBtn" onclick="revealAllExpertiseCards()" data-comic-pop="UNVEIL!"
             class="btn-arcade-secondary min-h-[44px] border border-[#46404D] bg-[#0A0A0D] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#CFC9C2] hover:border-[#CFC9C2] hover:bg-[#110B0E]">
             Reveal All
           </button>
-          <button type="button" id="scratchResetBtn" onclick="resetExpertiseFoil()" data-comic-pop="SHROUD!"
+          <button type="button" id="scratchResetBtn" onclick="resetExpertiseFoil()" data-comic-pop="SEAL!"
             class="btn-arcade-secondary min-h-[44px] border border-[#46404D] bg-[#0A0A0D] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#8E8891] hover:text-[#CFC9C2] hover:border-[#CFC9C2]">
-            Reset Foil
+            Seal All
           </button>
         </div>
       </div>
 
-      <!-- 4-Column Slim Shuffled Scratch Card Deck -->
-      <div id="expertiseScratchGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-cms-list="expertise.domains">
-        <div class="scratch-card" tabindex="0">
-          <div class="scratch-content">
-            <div>
-              <div class="flex items-center justify-between border-b border-[#1F1C22] pb-2.5">
-                <span class="font-arcade-score text-[9px] text-[var(--accent)]">SLOT 01</span>
-                <span class="font-mono text-[10px] uppercase tracking-widest text-[#8E8891]">Domain</span>
-              </div>
-              <h3 class="mt-3.5 font-display text-base font-bold text-[#CFC9C2] leading-snug">Accounting &amp; Finance</h3>
-              <p class="mt-1.5 text-xs leading-relaxed text-[#8E8891]">
-                Foundation in core accounting processes: from recording transactions to preparing organized financial reports.
-              </p>
+      <!-- 2x2 Ink-Bleed / Seal Unveil Domain Deck -->
+      <div id="expertiseScratchGrid" class="grid gap-5 sm:grid-cols-2" data-cms-list="expertise.domains">
+        <div class="veil-card" tabindex="0" role="button" aria-pressed="false">
+          <div>
+            <div class="flex items-center justify-between border-b border-[#1F1C22] pb-2.5">
+              <span class="font-arcade-score text-[9px] text-[var(--accent)]">DOMAIN 01</span>
+              <span class="veil-state-tag font-mono text-[10px] uppercase tracking-widest text-[#8E8891]">SEALED</span>
             </div>
-            <ul class="mt-4 space-y-1.5 border-t border-[#1F1C22] pt-3 text-xs">
+            <h3 class="mt-3.5 font-display text-lg font-bold text-[#CFC9C2] leading-snug">Accounting &amp; Finance</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-[#8E8891]">
+              Foundation in core accounting processes: from recording transactions to preparing organized financial reports.
+            </p>
+          </div>
+          <div class="veil-skills-zone">
+            <ul class="veil-skills-list space-y-1.5 text-xs sm:text-sm">
               <li class="flex items-start gap-2 text-[#CFC9C2]"><span class="mt-1.5 size-1 shrink-0 bg-[var(--accent)]"></span><span>Financial recording &amp; reporting</span></li>
               <li class="flex items-start gap-2 text-[#CFC9C2]"><span class="mt-1.5 size-1 shrink-0 bg-[var(--accent)]"></span><span>Expense verification</span></li>
               <li class="flex items-start gap-2 text-[#CFC9C2]"><span class="mt-1.5 size-1 shrink-0 bg-[var(--accent)]"></span><span>Data reconciliation</span></li>
             </ul>
+            <div class="veil-curtain" aria-hidden="true">
+              <span class="veil-seal-pill">✦ TAP TO UNVEIL</span>
+            </div>
           </div>
-          <canvas class="scratch-canvas" aria-label="Scratch foil to reveal skill domain"></canvas>
         </div>
       </div>
     </section>

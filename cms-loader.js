@@ -149,7 +149,7 @@
       }).join('');
     }
 
-    // 2. Expertise Page: Slim Shuffled Scratch Card Deck
+    // 2. Expertise Page: Ink-Bleed / Seal Unveil Domain Cards
     const domainsContainer = document.querySelector('[data-cms-list="expertise.domains"]');
     if (domainsContainer && data.expertise && Array.isArray(data.expertise.domains)) {
       window.CMS_EXPERTISE_DOMAINS = data.expertise.domains;
@@ -166,23 +166,25 @@
           `).join('');
 
           return `
-            <div class="scratch-card" tabindex="0">
-              <div class="scratch-content">
-                <div>
-                  <div class="flex items-center justify-between border-b border-[#1F1C22] pb-2.5">
-                    <span class="font-arcade-score text-[9px] text-[var(--accent)]">SLOT ${num}</span>
-                    <span class="font-mono text-[10px] uppercase tracking-widest text-[#8E8891]">Domain</span>
-                  </div>
-                  <h3 class="mt-3.5 font-display text-base font-bold text-[#CFC9C2] leading-snug">${escapeHtml(dom.title)}</h3>
-                  <p class="mt-1.5 text-xs leading-relaxed text-[#8E8891]">
-                    ${escapeHtml(dom.description)}
-                  </p>
+            <div class="veil-card" tabindex="0" role="button" aria-pressed="false">
+              <div>
+                <div class="flex items-center justify-between border-b border-[#1F1C22] pb-2.5">
+                  <span class="font-arcade-score text-[9px] text-[var(--accent)]">DOMAIN ${num}</span>
+                  <span class="veil-state-tag font-mono text-[10px] uppercase tracking-widest text-[#8E8891]">SEALED</span>
                 </div>
-                <ul class="mt-4 space-y-1.5 border-t border-[#1F1C22] pt-3 text-xs">
+                <h3 class="mt-3.5 font-display text-lg font-bold text-[#CFC9C2] leading-snug">${escapeHtml(dom.title)}</h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-[#8E8891]">
+                  ${escapeHtml(dom.description)}
+                </p>
+              </div>
+              <div class="veil-skills-zone">
+                <ul class="veil-skills-list space-y-1.5 text-xs sm:text-sm">
                   ${skillsHtml}
                 </ul>
+                <div class="veil-curtain" aria-hidden="true">
+                  <span class="veil-seal-pill">✦ TAP TO UNVEIL</span>
+                </div>
               </div>
-              <canvas class="scratch-canvas" aria-label="Scratch foil to reveal skill domain"></canvas>
             </div>
           `;
         }).join('');
@@ -242,7 +244,7 @@
       }).join('');
     }
 
-    // 6. Achievements Page: Roguelike Power-Up Card Draft
+    // 6. Achievements Page: Gothic Dossier Deck & Editorial Archive
     if (data.achievements && Array.isArray(data.achievements.items)) {
       window.CMS_ACHIEVEMENTS = data.achievements.items;
 
@@ -253,45 +255,39 @@
         if (handContainer) {
           if (data.achievements.items.length === 0) {
             handContainer.innerHTML = `
-              <div class="col-span-full border border-dashed border-[#46404D] bg-[#0A0A0D] p-8 text-center">
+              <div class="w-full border border-dashed border-[#46404D] bg-[#0A0A0D] p-8 text-center">
                 <p class="font-display text-lg font-semibold text-[#CFC9C2]">No achievements recorded yet.</p>
                 <p class="text-sm text-[#8E8891] mt-1">Add competition or training records from <a href="admin.html#achievements" class="underline text-[var(--accent)] hover:text-[#CFC9C2]">CMS Editor</a>.</p>
               </div>
             `;
           } else {
-            handContainer.innerHTML = data.achievements.items.slice(0, 3).map((item, index) => {
+            handContainer.innerHTML = `<div class="w-full space-y-3">` + data.achievements.items.map((item, index) => {
               const cardCode = String(index + 1).padStart(2, '0');
               const itemId = escapeHtml(item.id || 'item-' + index);
-              const title = escapeHtml(item.title || 'Achievement Card');
-              const badge = escapeHtml(item.badge || 'Cleared');
+              const title = escapeHtml(item.title || 'Achievement Record');
+              const category = escapeHtml(item.category || 'Competition');
+              const badge = escapeHtml(item.badge || 'Recorded');
               return `
-                <button type="button" class="poker-card" data-rarity="epic" data-card-id="${itemId}" data-comic-pop="UNSEAL!">
-                  <div class="flex items-center justify-between gap-2 border-b border-[#1F1C22] pb-2">
-                    <span class="font-arcade-score text-xs text-[var(--accent)]">${cardCode}</span>
-                    <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--accent-alt)]">RELIC</span>
-                  </div>
-                  <div class="poker-art-stage my-2.5 h-32 w-full" data-rarity="epic">
-                    <svg class="poker-art-icon size-20" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true">
-                      <rect x="6" y="3" width="12" height="2" fill="#CFC9C2" />
-                      <rect x="4" y="5" width="2" height="5" fill="#9E97A6" />
-                      <rect x="18" y="5" width="2" height="5" fill="#9E97A6" />
-                      <rect x="6" y="5" width="12" height="6" fill="#5C0A12" />
-                      <rect x="8" y="6" width="8" height="3" fill="#D94654" />
-                      <rect x="10" y="13" width="4" height="4" fill="#9E97A6" />
-                      <rect x="8" y="17" width="8" height="2" fill="#46404D" />
-                      <rect x="6" y="19" width="12" height="2" fill="#CFC9C2" />
-                    </svg>
-                  </div>
-                  <div class="flex-1 flex flex-col justify-between gap-2 min-w-0">
-                    <h2 class="font-display text-sm font-bold text-[#CFC9C2] leading-snug line-clamp-2">${title}</h2>
-                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#1F1C22]">
-                      <span class="inline-flex border border-[var(--accent)] bg-[#040405] px-2 py-1 font-arcade-score text-[9px] text-[var(--accent)]">${badge}</span>
-                      <span class="font-arcade-score text-[9px] text-[#8E8891]">${cardCode}</span>
+                <button type="button" class="dossier-list-row min-h-[44px] flex items-center justify-between gap-4 px-4 py-3.5 text-left" data-card-id="${itemId}">
+                  <div class="flex items-center gap-3.5 min-w-0">
+                    <div class="dossier-icon-stage size-11 shrink-0">
+                      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="#CFC9C2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" />
+                        <path d="M7 6H4.5a1.5 1.5 0 0 0 0 3H7" />
+                        <path d="M17 6h2.5a1.5 1.5 0 0 1 0 3H17" />
+                        <path d="M12 14v5M8.5 19h7" />
+                        <polygon points="12,6.5 13.5,8 12,9.5 10.5,8" fill="#D94654" stroke="none" />
+                      </svg>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="font-mono text-[10px] uppercase tracking-wider text-[#8E8891]">${cardCode} // ${category}</p>
+                      <h2 class="font-display text-sm sm:text-base font-bold text-[#CFC9C2] leading-snug">${title}</h2>
                     </div>
                   </div>
+                  <span class="shrink-0 border border-[var(--accent)] bg-[#040405] px-2.5 py-1 font-arcade-score text-[9px] text-[var(--accent)]">${badge}</span>
                 </button>
               `;
-            }).join('');
+            }).join('') + `</div>`;
           }
         }
       }
