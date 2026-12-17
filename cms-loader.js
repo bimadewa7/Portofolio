@@ -238,70 +238,43 @@
       }).join('');
     }
 
-    // 6. Achievements Page: Concert Ticket Stubs
-    const timelineContainer = document.querySelector('[data-cms-list="achievements.items"]');
-    if (timelineContainer && data.achievements && Array.isArray(data.achievements.items)) {
-      if (data.achievements.items.length === 0) {
-        timelineContainer.innerHTML = `
-          <li class="rounded-[2px] border border-dashed border-[#5E5B66] bg-[#111114] p-8 text-center">
-            <p class="font-display text-lg font-semibold text-[#F2F0EB]">No achievements recorded yet.</p>
-            <p class="text-sm text-[#A8A6AE] mt-1">Add competition or training records from <a href="admin.html#achievements" class="underline text-[var(--accent)] hover:text-[#F2F0EB]">CMS Editor</a>.</p>
-          </li>
-        `;
+    // 6. Achievements Page: Arcade Fighting Game Stage Select
+    if (data.achievements && Array.isArray(data.achievements.items)) {
+      window.CMS_ACHIEVEMENTS = data.achievements.items;
+      if (typeof window.renderAchievementsStageSelect === 'function') {
+        window.renderAchievementsStageSelect(data.achievements.items);
       } else {
-        timelineContainer.innerHTML = data.achievements.items.map((item, index) => {
-          const delay = (0.05 + index * 0.08).toFixed(2);
-          const isFirst = index === 0;
-          const serial = 'TKT-' + String(index + 1).padStart(2, '0');
-          const itemId = escapeHtml(item.id || 'item-' + index);
-          const category = escapeHtml(item.category);
-          const badge = escapeHtml(item.badge);
-          const title = escapeHtml(item.title);
-          const organizer = escapeHtml(item.organizer);
-          const period = escapeHtml(item.period);
-          const description = escapeHtml(item.description);
-
-          return `
-            <li class="timeline-item reveal is-visible" data-category="${category}" style="--delay: ${delay}s">
-              <div class="ticket-stub grid md:grid-cols-[210px_1fr] overflow-hidden">
-                <div class="ticket-stub-seam bg-[var(--bg-plum)] p-5 flex flex-col justify-between gap-3">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-mono text-[11px] tracking-widest text-[#A8A6AE]">${serial}</span>
-                    <span class="font-mono text-[10px] uppercase tracking-wider text-[#A8A6AE]">${category}</span>
+        const rosterContainer = document.querySelector('[data-cms-list="achievements.items"]');
+        if (rosterContainer) {
+          if (data.achievements.items.length === 0) {
+            rosterContainer.innerHTML = `
+              <div class="col-span-full rounded-[2px] border border-dashed border-[#5E5B66] bg-[#111114] p-8 text-center">
+                <p class="font-display text-lg font-semibold text-[#F2F0EB]">No achievements recorded yet.</p>
+                <p class="text-sm text-[#A8A6AE] mt-1">Add competition or training records from <a href="admin.html#achievements" class="underline text-[var(--accent)] hover:text-[#F2F0EB]">CMS Editor</a>.</p>
+              </div>
+            `;
+          } else {
+            rosterContainer.innerHTML = data.achievements.items.map((item, index) => {
+              const stageCode = 'STG-' + String(index + 1).padStart(2, '0');
+              const itemId = escapeHtml(item.id || 'item-' + index);
+              const category = escapeHtml(item.category);
+              const badge = escapeHtml(item.badge);
+              const title = escapeHtml(item.title);
+              return `
+                <button type="button" role="option" aria-selected="${index === 0 ? 'true' : 'false'}" class="stage-slot ${index === 0 ? 'is-selected' : ''}" data-stage-id="${itemId}" data-comic-pop="SELECT!">
+                  <div class="flex items-center justify-between gap-2 w-full">
+                    <span class="font-mono text-xs font-bold tracking-widest text-[var(--accent)]">${stageCode}</span>
+                    <span class="stage-p1-cursor">P1</span>
                   </div>
                   <div>
-                    <span class="inline-flex rounded-[2px] border border-[var(--accent)] bg-[#070709] px-2.5 py-1 font-mono text-xs font-semibold text-[var(--accent)]">
-                      ${badge}
-                    </span>
+                    <p class="font-display text-sm font-bold text-[#F2F0EB] leading-snug line-clamp-2">${title}</p>
+                    <p class="mt-1.5 font-mono text-[11px] text-[#A8A6AE]">${badge} · ${category}</p>
                   </div>
-                  <p class="font-mono text-xs text-[#F2F0EB]">${period}</p>
-                </div>
-
-                <div>
-                  <button type="button" id="btn-acc-${itemId}" data-comic-pop="OPEN!" onclick="toggleAccordion('${itemId}')" aria-expanded="${isFirst ? 'true' : 'false'}" aria-controls="content-${itemId}"
-                    class="w-full min-h-[44px] p-5 sm:p-6 text-left flex items-start justify-between gap-4 hover:bg-[#17171C] transition-colors">
-                    <div>
-                      <h3 class="font-display text-xl leading-snug text-[#F2F0EB] font-bold">
-                        ${title}
-                      </h3>
-                      <p class="mt-2 text-sm text-[#A8A6AE] font-medium">
-                        ${organizer}
-                      </p>
-                    </div>
-                    <span id="toggle-sign-${itemId}" class="grid size-8 shrink-0 place-items-center rounded-[2px] border border-[#5E5B66] font-mono text-sm font-bold text-[#F2F0EB]" aria-hidden="true">
-                      ${isFirst ? '-' : '+'}
-                    </span>
-                  </button>
-                  <div id="content-${itemId}" class="accordion-content px-5 sm:px-6 pb-5 sm:pb-6 ${isFirst ? 'block' : 'hidden'}">
-                    <p class="text-sm leading-relaxed text-[#D8D6D0] border-t border-[#2B2933] pt-4">
-                      ${description}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </li>
-          `;
-        }).join('');
+                </button>
+              `;
+            }).join('');
+          }
+        }
       }
     }
 

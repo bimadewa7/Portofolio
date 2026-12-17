@@ -1610,49 +1610,269 @@
       counters.forEach(c => countObserver.observe(c));
     }
 
-    // 4. Achievements filters & accordions
-    window.toggleAccordion = function (id) {
-      const content = document.getElementById('content-' + id);
-      const chevron = document.getElementById('chevron-' + id);
-      const signEl = document.getElementById('toggle-sign-' + id);
-      const btnEl = document.getElementById('btn-acc-' + id);
-      if (!content) return;
-      const isHidden = content.classList.contains('hidden');
-      if (isHidden) {
-        content.classList.remove('hidden');
-        if (chevron) chevron.classList.add('rotate-180');
-        if (signEl) signEl.textContent = '-';
-        if (btnEl) btnEl.setAttribute('aria-expanded', 'true');
-      } else {
-        content.classList.add('hidden');
-        if (chevron) chevron.classList.remove('rotate-180');
-        if (signEl) signEl.textContent = '+';
-        if (btnEl) btnEl.setAttribute('aria-expanded', 'false');
-      }
-    };
+    // 4. Achievements: Tekken / Street Fighter Arcade Stage Select
+    const stageRosterEl = document.getElementById('stageRosterGrid');
+    const stageMonitorEl = document.getElementById('stagePreviewMonitor');
+    if (stageRosterEl || stageMonitorEl || window.location.pathname.includes('achievements.html')) {
+      const escStageHtml = (val) => String(val === undefined || val === null ? '' : val)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
 
-    window.setFilter = function (category) {
-      const buttons = document.querySelectorAll('.filter-btn');
-      buttons.forEach(btn => {
-        btn.classList.remove('border-[var(--accent-solid)]', 'bg-[var(--accent-solid)]', 'text-[var(--accent-fg)]');
-        btn.classList.add('border-[#5E5B66]', 'bg-[#111114]', 'text-[#A8A6AE]');
-      });
-
-      const activeBtn = document.getElementById('btn-' + category);
-      if (activeBtn) {
-        activeBtn.classList.remove('border-[#5E5B66]', 'bg-[#111114]', 'text-[#A8A6AE]');
-        activeBtn.classList.add('border-[var(--accent-solid)]', 'bg-[var(--accent-solid)]', 'text-[var(--accent-fg)]');
-      }
-
-      const items = document.querySelectorAll('.timeline-item');
-      items.forEach(item => {
-        if (category === 'All' || item.getAttribute('data-category') === category) {
-          item.style.display = 'block';
-        } else {
-          item.style.display = 'none';
+      const defaultAchievements = [
+        {
+          id: 'item-1',
+          category: 'Competition',
+          badge: 'Finalist',
+          title: 'National Youth Accounting Competition “ACCOUNTANT 2026”',
+          organizer: 'Ikatan Akuntan Indonesia (IAI Muda Malang Raya)',
+          period: 'January - February 2026',
+          description: 'Selected as a national finalist after multiple qualifying rounds covering financial accounting theory, case analysis, and applied reporting under time pressure.'
+        },
+        {
+          id: 'item-2',
+          category: 'Competition',
+          badge: '3rd Place',
+          title: 'Dexagon War Competition (CONNECTION 2025)',
+          organizer: 'Himpunan Mahasiswa Akuntansi, Politeknik Negeri Semarang',
+          period: 'November 2025',
+          description: 'Placed third in a multi-stage accounting and business simulation contest judged on accuracy, speed, and the clarity of the final reporting output.'
+        },
+        {
+          id: 'item-3',
+          category: 'Competition',
+          badge: '3rd Place',
+          title: 'Accounting Quiz Competition (Cerdas Cermat Akuntansi / CCA 2025)',
+          organizer: 'Himpunan Mahasiswa Akuntansi, Politeknik Negeri Semarang',
+          period: 'November 2025',
+          description: 'Team-based rapid-response quiz across financial accounting, cost accounting, and accounting information systems fundamentals.'
+        },
+        {
+          id: 'item-4',
+          category: 'Training',
+          badge: 'Score 600',
+          title: 'TOEIC: Test of English for International Communication',
+          organizer: 'ETS',
+          period: 'Certification',
+          description: 'Certified intermediate English proficiency for professional and workplace communication contexts.'
         }
-      });
-    };
+      ];
+
+      let activeCategory = 'All';
+      let selectedStageId = null;
+
+      const getAllStages = () => (Array.isArray(window.CMS_ACHIEVEMENTS) ? window.CMS_ACHIEVEMENTS : defaultAchievements);
+      const getStageId = (item, idx) => String((item && item.id) || 'item-' + idx);
+      const getFilteredStages = () => {
+        const all = getAllStages();
+        if (activeCategory === 'All') return all;
+        return all.filter((item) => item.category === activeCategory);
+      };
+
+      function updatePreviewMonitor(stage, filteredIdx, filteredTotal, overallIdx, totalStages, animate) {
+        const codeEl = document.getElementById('stageCode');
+        const catEl = document.getElementById('stageCategory');
+        const countEl = document.getElementById('stageClearedCount');
+        const titleEl = document.getElementById('stageTitle');
+        const badgeEl = document.getElementById('stageBadge');
+        const orgEl = document.getElementById('stageOrganizer');
+        const periodEl = document.getElementById('stagePeriod');
+        const descEl = document.getElementById('stageDescription');
+        const indexEl = document.getElementById('stageRosterIndex');
+        const bodyEl = document.getElementById('stageMonitorBody');
+
+        if (countEl) {
+          countEl.textContent = `CLEARED: ${String(totalStages).padStart(2, '0')} STAGES`;
+        }
+
+        if (!stage) {
+          if (codeEl) codeEl.textContent = 'STAGE 00';
+          if (catEl) catEl.textContent = activeCategory;
+          if (titleEl) titleEl.textContent = 'No stage matches this filter';
+          if (badgeEl) badgeEl.textContent = 'Empty';
+          if (orgEl) orgEl.textContent = 'Add records or switch back to All stages';
+          if (periodEl) periodEl.textContent = '-';
+          if (descEl) descEl.textContent = 'No achievement records found in the current category. Select All or add entries in CMS Editor.';
+          if (indexEl) indexEl.textContent = 'SLOT 00 / 00';
+          return;
+        }
+
+        const stageNum = overallIdx >= 0 ? overallIdx + 1 : filteredIdx + 1;
+        if (codeEl) codeEl.textContent = `STAGE ${String(stageNum).padStart(2, '0')}`;
+        if (catEl) catEl.textContent = stage.category || 'Stage';
+        if (titleEl) titleEl.textContent = stage.title || 'Untitled Stage';
+        if (badgeEl) badgeEl.textContent = stage.badge || 'Cleared';
+        if (orgEl) orgEl.textContent = stage.organizer || '-';
+        if (periodEl) periodEl.textContent = stage.period || '-';
+        if (descEl) descEl.textContent = stage.description || '';
+        if (indexEl) {
+          indexEl.textContent = `SLOT ${String(filteredIdx + 1).padStart(2, '0')} / ${String(filteredTotal).padStart(2, '0')}`;
+        }
+
+        if (animate && bodyEl) {
+          bodyEl.classList.remove('stage-swap-anim');
+          void bodyEl.offsetWidth;
+          bodyEl.classList.add('stage-swap-anim');
+        }
+      }
+
+      window.selectAchievementStage = function (stageId, animate = true) {
+        const all = getAllStages();
+        const filtered = getFilteredStages();
+        if (!filtered.length) {
+          selectedStageId = null;
+          updatePreviewMonitor(null, 0, 0, -1, all.length, false);
+          return;
+        }
+
+        let filteredIdx = filtered.findIndex((item, i) => getStageId(item, all.indexOf(item)) === String(stageId));
+        if (filteredIdx === -1) filteredIdx = 0;
+
+        const chosen = filtered[filteredIdx];
+        const overallIdx = all.indexOf(chosen);
+        selectedStageId = getStageId(chosen, overallIdx);
+
+        const grid = document.getElementById('stageRosterGrid');
+        if (grid) {
+          grid.querySelectorAll('.stage-slot').forEach((slot) => {
+            const isSelected = slot.getAttribute('data-stage-id') === selectedStageId;
+            slot.classList.toggle('is-selected', isSelected);
+            slot.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          });
+        }
+
+        updatePreviewMonitor(chosen, filteredIdx, filtered.length, overallIdx, all.length, animate);
+      };
+
+      window.stepAchievementStage = function (step) {
+        const all = getAllStages();
+        const filtered = getFilteredStages();
+        if (!filtered.length) return;
+        let currentIdx = filtered.findIndex((item) => getStageId(item, all.indexOf(item)) === selectedStageId);
+        if (currentIdx === -1) currentIdx = 0;
+        const nextIdx = (currentIdx + step + filtered.length) % filtered.length;
+        const nextItem = filtered[nextIdx];
+        window.selectAchievementStage(getStageId(nextItem, all.indexOf(nextItem)), true);
+      };
+
+      window.selectRandomStage = function () {
+        const all = getAllStages();
+        const filtered = getFilteredStages();
+        if (!filtered.length) return;
+        if (filtered.length === 1) {
+          window.selectAchievementStage(getStageId(filtered[0], all.indexOf(filtered[0])), true);
+          return;
+        }
+        const currentIdx = filtered.findIndex((item) => getStageId(item, all.indexOf(item)) === selectedStageId);
+        let randIdx = Math.floor(Math.random() * filtered.length);
+        if (randIdx === currentIdx) {
+          randIdx = (randIdx + 1) % filtered.length;
+        }
+        const picked = filtered[randIdx];
+        window.selectAchievementStage(getStageId(picked, all.indexOf(picked)), true);
+      };
+
+      function renderRoster(animateMonitor) {
+        const grid = document.getElementById('stageRosterGrid');
+        const all = getAllStages();
+        const filtered = getFilteredStages();
+
+        if (!filtered.length) {
+          if (grid) {
+            grid.innerHTML = `
+              <div class="col-span-full rounded-[2px] border border-dashed border-[#5E5B66] bg-[#111114] p-8 text-center">
+                <p class="font-display text-lg font-semibold text-[#F2F0EB]">No stages found in this category.</p>
+                <p class="text-sm text-[#A8A6AE] mt-1">Switch filter back to All or add entries from <a href="admin.html#achievements" class="underline text-[var(--accent)] hover:text-[#F2F0EB]">CMS Editor</a>.</p>
+              </div>
+            `;
+          }
+          selectedStageId = null;
+          updatePreviewMonitor(null, 0, 0, -1, all.length, false);
+          return;
+        }
+
+        const stillPresent = filtered.some((item) => getStageId(item, all.indexOf(item)) === selectedStageId);
+        if (!stillPresent) {
+          selectedStageId = getStageId(filtered[0], all.indexOf(filtered[0]));
+        }
+
+        if (grid) {
+          grid.innerHTML = filtered.map((item) => {
+            const overallIdx = all.indexOf(item);
+            const stageId = getStageId(item, overallIdx);
+            const safeId = escStageHtml(stageId);
+            const stageCode = 'STG-' + String((overallIdx >= 0 ? overallIdx : 0) + 1).padStart(2, '0');
+            const title = escStageHtml(item.title || 'Untitled Stage');
+            const badge = escStageHtml(item.badge || 'Cleared');
+            const category = escStageHtml(item.category || 'Stage');
+            const isSelected = stageId === selectedStageId;
+            return `
+              <button type="button" role="option" aria-selected="${isSelected ? 'true' : 'false'}" class="stage-slot ${isSelected ? 'is-selected' : ''}" data-stage-id="${safeId}" data-comic-pop="SELECT!">
+                <div class="flex items-center justify-between gap-2 w-full">
+                  <span class="font-mono text-xs font-bold tracking-widest text-[var(--accent)]">${stageCode}</span>
+                  <span class="stage-p1-cursor">P1</span>
+                </div>
+                <div>
+                  <p class="font-display text-sm font-bold text-[#F2F0EB] leading-snug line-clamp-2">${title}</p>
+                  <p class="mt-1.5 font-mono text-[11px] text-[#A8A6AE]">${badge} · ${category}</p>
+                </div>
+              </button>
+            `;
+          }).join('');
+
+          grid.querySelectorAll('.stage-slot').forEach((slot) => {
+            slot.addEventListener('click', () => {
+              const id = slot.getAttribute('data-stage-id');
+              window.selectAchievementStage(id, true);
+            });
+          });
+        }
+
+        window.selectAchievementStage(selectedStageId, animateMonitor);
+      }
+
+      window.renderAchievementsStageSelect = function (items) {
+        if (Array.isArray(items)) {
+          window.CMS_ACHIEVEMENTS = items;
+        }
+        renderRoster(false);
+      };
+
+      window.setFilter = function (category) {
+        const buttons = document.querySelectorAll('.filter-btn');
+        buttons.forEach((btn) => {
+          btn.classList.remove('border-[var(--accent-solid)]', 'bg-[var(--accent-solid)]', 'text-[var(--accent-fg)]');
+          btn.classList.add('border-[#5E5B66]', 'bg-[#111114]', 'text-[#A8A6AE]');
+        });
+
+        const activeBtn = document.getElementById('btn-' + category);
+        if (activeBtn) {
+          activeBtn.classList.remove('border-[#5E5B66]', 'bg-[#111114]', 'text-[#A8A6AE]');
+          activeBtn.classList.add('border-[var(--accent-solid)]', 'bg-[var(--accent-solid)]', 'text-[var(--accent-fg)]');
+        }
+
+        activeCategory = category || 'All';
+        renderRoster(true);
+      };
+
+      if (!(window.CMS && window.CMS_DATA && window.CMS_DATA.achievements && Array.isArray(window.CMS_DATA.achievements.items))) {
+        window.renderAchievementsStageSelect(getAllStages());
+      }
+
+      if (!window._achievementsKeyHandlerAttached) {
+        window._achievementsKeyHandlerAttached = true;
+        window.addEventListener('keydown', (e) => {
+          const grid = document.getElementById('stageRosterGrid');
+          if (!grid || !document.body.contains(grid)) return;
+          const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+          if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+          if (e.key === 'ArrowLeft') window.stepAchievementStage(-1);
+          if (e.key === 'ArrowRight') window.stepAchievementStage(1);
+        });
+      }
+    }
 
     // 5. Gallery: Swipeable Album Stack + Looping 35mm Film Roll + Lightbox
     const lightboxEl = document.getElementById('lightboxModal');
