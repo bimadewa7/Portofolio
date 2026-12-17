@@ -82,6 +82,29 @@ body::before {
     radial-gradient(circle at 90% 86%, rgba(35, 32, 40, 0.2) 0%, transparent 46%);
 }
 
+/* Filter 1: Global Goth Vignette & Feather-Light CRT Micro-Scanlines */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  background:
+    radial-gradient(ellipse 85% 78% at 50% 48%, transparent 55%, rgba(2, 1, 4, 0.56) 100%),
+    radial-gradient(ellipse 72% 36% at 50% 0%, rgba(92, 10, 18, 0.09), transparent 70%),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 2px,
+      rgba(0, 0, 0, 0.11) 3px,
+      transparent 4px
+    );
+}
+
+.comic-fx-off body::after {
+  display: none;
+}
+
 
 
 ::selection {
@@ -152,7 +175,7 @@ pre {
   -webkit-font-smoothing: none;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeSpeed;
-  text-shadow: 2px 2px 0 #040405;
+  text-shadow: -1px 0 rgba(217, 70, 84, 0.42), 1px 0 rgba(158, 151, 166, 0.3), 2px 2px 0 #040405;
 }
 
 .font-arcade-score-lg {
@@ -163,7 +186,7 @@ pre {
   -webkit-font-smoothing: none;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeSpeed;
-  text-shadow: 3px 3px 0 #040405, 5px 5px 0 var(--accent-alt-solid);
+  text-shadow: -1.5px 0 rgba(217, 70, 84, 0.52), 1.5px 0 rgba(158, 151, 166, 0.36), 3px 3px 0 #040405, 0 0 16px rgba(217, 70, 84, 0.2);
 }
 
 /* 8-Bit Stepped Pixel Score Boxes (Bio Stats & Score Badges) */
@@ -186,7 +209,9 @@ pre {
   border-color: var(--accent);
   box-shadow:
     inset 0 0 0 2px #0A0A0D,
-    4px 4px 0 var(--accent-solid);
+    inset 0 0 18px rgba(92, 10, 18, 0.24),
+    4px 4px 0 var(--accent-solid),
+    0 0 16px rgba(217, 70, 84, 0.16);
 }
 
 .eyebrow,
@@ -197,10 +222,10 @@ pre {
 }
 
 .duotone-title {
-  text-shadow: 2px 2px 0 var(--accent-alt-solid), 0 0 24px rgba(92, 10, 18, 0.28);
+  text-shadow: -1.5px 0 rgba(217, 70, 84, 0.34), 1.5px 0 rgba(158, 151, 166, 0.25), 2px 2px 0 var(--accent-alt-solid), 0 0 26px rgba(92, 10, 18, 0.38);
 }
 
-/* Comic Halftone Corner Dots */
+/* Gothic Razor-Lattice & Nocturnal Mist Corners */
 .halftone-corner-tr,
 .halftone-corner-bl {
   position: fixed;
@@ -208,14 +233,16 @@ pre {
   height: 340px;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.11;
 }
 
 .halftone-corner-tr {
   top: 64px;
   right: 0;
-  background-image: radial-gradient(var(--accent) 1.5px, transparent 1.5px);
-  background-size: 12px 12px;
+  opacity: 0.16;
+  background-image:
+    radial-gradient(circle at top right, rgba(92, 10, 18, 0.42), transparent 65%),
+    repeating-linear-gradient(-45deg, rgba(217, 70, 84, 0.22) 0 1px, transparent 1px 11px),
+    repeating-linear-gradient(45deg, rgba(158, 151, 166, 0.14) 0 1px, transparent 1px 17px);
   -webkit-mask-image: radial-gradient(circle at top right, #000 0%, transparent 72%);
   mask-image: radial-gradient(circle at top right, #000 0%, transparent 72%);
 }
@@ -223,8 +250,11 @@ pre {
 .halftone-corner-bl {
   bottom: 0;
   left: 0;
-  background-image: radial-gradient(var(--accent-alt) 1.5px, transparent 1.5px);
-  background-size: 12px 12px;
+  opacity: 0.15;
+  background-image:
+    radial-gradient(circle at bottom left, rgba(46, 29, 66, 0.36), transparent 65%),
+    repeating-linear-gradient(45deg, rgba(158, 151, 166, 0.2) 0 1px, transparent 1px 11px),
+    repeating-linear-gradient(-45deg, rgba(217, 70, 84, 0.14) 0 1px, transparent 1px 17px);
   -webkit-mask-image: radial-gradient(circle at bottom left, #000 0%, transparent 72%);
   mask-image: radial-gradient(circle at bottom left, #000 0%, transparent 72%);
 }
@@ -364,7 +394,7 @@ a.nav-link.is-active {
   font-weight: 600;
   background: var(--bg-plum);
   border-color: var(--accent);
-  box-shadow: 3px 3px 0 var(--accent-solid);
+  box-shadow: 3px 3px 0 var(--accent-solid), 0 0 16px rgba(217, 70, 84, 0.16);
 }
 
 a.nav-link.is-active::before {
@@ -524,30 +554,33 @@ button:not(.poker-card):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame
   border-color: var(--text-primary) !important;
 }
 
-/* Comic Pop Onomatopoeia Burst */
+/* Goth/Emo Beveled Click Tag Burst */
 .comic-pop-burst {
   position: fixed;
   z-index: 10050;
   pointer-events: none;
-  padding: 0.35rem 0.7rem;
-  border: 2px solid #040405;
+  padding: 0.38rem 0.85rem;
+  border: 1.5px solid var(--accent);
   border-radius: 0;
+  clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
   font-family: 'Press Start 2P', monospace;
-  font-size: 0.65rem;
+  font-size: 0.62rem;
   font-weight: 400;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   -webkit-font-smoothing: none;
-  text-shadow: 2px 2px 0 #040405;
+  text-shadow: -1px 0 rgba(217, 70, 84, 0.55), 1px 0 rgba(158, 151, 166, 0.4), 2px 2px 0 #040405;
   color: #E4DFD9;
-  background: var(--accent-solid);
-  box-shadow: 4px 4px 0 #040405;
+  background: #07060A;
+  box-shadow: 4px 4px 0 var(--accent-solid);
   will-change: transform, opacity;
   animation: comicPopBurst 0.55s var(--ease-editorial) forwards;
 }
 
 .comic-pop-burst.is-alt {
-  background: var(--accent-alt-solid);
+  border-color: var(--accent-alt);
+  background: #0B090E;
+  box-shadow: 4px 4px 0 var(--accent-alt-solid);
 }
 
 @keyframes comicPopBurst {
@@ -602,9 +635,10 @@ button:not(.poker-card):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame
 
 .stage-wipe-bar {
   width: min(260px, 70vw);
-  height: 10px;
+  height: 11px;
   margin: 1.25rem auto 0;
   border: 2px solid var(--border-interactive);
+  box-shadow: inset 0 0 0 1px #0E0B12, 0 0 16px rgba(92, 10, 18, 0.32);
   background: #040405;
   padding: 2px;
   overflow: hidden;
@@ -619,6 +653,7 @@ button:not(.poker-card):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame
     var(--accent) 0 8px,
     #040405 8px 11px
   );
+  box-shadow: 0 0 12px rgba(217, 70, 84, 0.45);
   transform-origin: left center;
   transform: scaleX(0);
 }
@@ -663,9 +698,9 @@ button:not(.poker-card):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame
   100% { transform: translate3d(-50%, 0, 0); }
 }
 
-/* Vinyl Sleeve Noir Photo Filter */
+/* Filter 2: Goth/Emo Cold Silver-Plum Moonlight Grade (Gallery & Film Roll) */
 .noir-photo {
-  filter: grayscale(100%) contrast(1.08);
+  filter: grayscale(84%) contrast(1.16) brightness(0.88) sepia(16%) hue-rotate(292deg) saturate(1.15);
   transition: filter 0.35s var(--ease-editorial), transform 0.45s var(--ease-editorial);
 }
 
@@ -673,60 +708,111 @@ button:not(.poker-card):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame
 .group:focus-visible .noir-photo,
 .photo-hero-card:hover .noir-photo,
 .album-card.is-top .noir-photo {
-  filter: grayscale(0%) contrast(1.04);
+  filter: grayscale(10%) contrast(1.08) brightness(0.96) saturate(1.06);
 }
 
 @media (hover: none) {
   .noir-photo {
-    filter: grayscale(0%) contrast(1.04);
+    filter: grayscale(10%) contrast(1.08) brightness(0.96) saturate(1.06);
   }
 }
 
-/* Editorial Corner Stamp & Messy Emo-Zine Collage Dossier */
+/* Editorial Corner Stamp & Messy DIY Goth-Emo Scrapbook Collage */
 .photo-hero-card {
-  padding: 0.5rem 0.65rem;
+  padding: 0.75rem 0.65rem 1.25rem;
 }
 
 .dossier-backsheet-1 {
   position: absolute;
-  inset: 0.75rem;
+  inset: 0.85rem 0.6rem;
   z-index: 1;
   pointer-events: none;
   background-color: #100608;
   background-image: repeating-linear-gradient(
     -45deg,
-    rgba(185, 28, 44, 0.14) 0 4px,
+    rgba(217, 70, 84, 0.14) 0 4px,
     transparent 4px 12px
   );
-  border: 1.5px solid rgba(185, 28, 44, 0.42);
-  transform: rotate(3.4deg) translate3d(8px, 6px, 0);
+  border: 1.5px solid rgba(217, 70, 84, 0.38);
+  transform: rotate(4.6deg) translate3d(10px, 8px, 0);
 }
 
 .dossier-backsheet-2 {
   position: absolute;
-  inset: 0.75rem;
+  inset: 0.85rem 0.6rem;
   z-index: 2;
   pointer-events: none;
   background-color: #0B0A0D;
   border: 1.5px dashed rgba(142, 136, 145, 0.35);
-  transform: rotate(-3.8deg) translate3d(-8px, 10px, 0);
+  transform: rotate(-5.2deg) translate3d(-10px, 14px, 0);
 }
 
-.dossier-card {
-  position: relative;
-  z-index: 10;
+.dossier-top-strip {
+  background: #0D090D;
   border: 1.5px solid #46404D;
-  background: #09080B;
-  box-shadow: 7px 7px 0 var(--accent-solid), -4px 4px 0 #1B1820;
+  border-left: 4px solid var(--accent);
+  box-shadow: 4px 4px 0 #040405;
   transform: rotate(-1.2deg);
+}
+
+.dossier-photo-shell {
+  position: relative;
+  z-index: 14;
+  background: #09080C;
+  border: 2px solid #46404D;
+  box-shadow: 8px 8px 0 var(--accent-solid), -5px 5px 0 #17141C;
+  transform: rotate(-1.7deg);
   transition: transform 0.28s var(--ease-editorial), box-shadow 0.28s var(--ease-editorial);
 }
 
 @media (hover: hover) {
-  .photo-hero-card:hover .dossier-card {
-    transform: rotate(-0.3deg) translate3d(0, -3px, 0);
-    box-shadow: 9px 9px 0 var(--accent-solid), -5px 6px 0 #1B1820;
+  .photo-hero-card:hover .dossier-photo-shell {
+    transform: rotate(-0.6deg) translate3d(0, -3px, 0);
+    box-shadow: 10px 10px 0 var(--accent-solid), -6px 7px 0 #1B1820;
   }
+}
+
+.dossier-gaffer-tape {
+  position: absolute;
+  top: -11px;
+  left: 36%;
+  width: 92px;
+  height: 22px;
+  z-index: 30;
+  pointer-events: none;
+  background: rgba(24, 21, 29, 0.88);
+  border-top: 1px solid rgba(207, 201, 194, 0.16);
+  border-bottom: 1px solid rgba(207, 201, 194, 0.16);
+  transform: rotate(4deg);
+  clip-path: polygon(4% 0%, 97% 3%, 100% 28%, 95% 55%, 99% 82%, 94% 100%, 3% 97%, 0% 72%, 5% 44%, 1% 18%);
+}
+
+.dossier-safety-pin {
+  position: absolute;
+  top: -12px;
+  left: 16px;
+  width: 54px;
+  height: 20px;
+  z-index: 35;
+  pointer-events: none;
+  transform: rotate(-16deg);
+  filter: drop-shadow(2px 3px 0 #040405);
+}
+
+.dossier-film-rail {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.35rem;
+  background: #050507;
+  border-right: 1px dashed #2A2530;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  color: #8E8891;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .photo-border-stage {
@@ -740,7 +826,7 @@ button:not(.poker-card):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame
   box-shadow: 4px 4px 0 var(--accent-alt-solid);
   border-radius: 2px;
   transform: rotate(-6.5deg);
-  z-index: 28;
+  z-index: 34;
 }
 
 .emo-rose {
@@ -754,32 +840,32 @@ button:not(.poker-card):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame
 }
 
 .emo-rose-bl {
-  bottom: -38px;
-  left: -42px;
-  width: 246px;
-  height: 246px;
+  bottom: -36px;
+  left: -40px;
+  width: 242px;
+  height: 242px;
 }
 
 .emo-rose-tr {
-  top: -32px;
-  right: -34px;
-  width: 196px;
-  height: 196px;
+  top: -10px;
+  right: -26px;
+  width: 174px;
+  height: 174px;
   transform: rotate(180deg);
 }
 
 @media (max-width: 639px) {
   .emo-rose-bl {
-    bottom: -28px;
-    left: -30px;
-    width: 186px;
-    height: 186px;
+    bottom: -26px;
+    left: -28px;
+    width: 184px;
+    height: 184px;
   }
   .emo-rose-tr {
-    top: -24px;
-    right: -25px;
-    width: 148px;
-    height: 148px;
+    top: -8px;
+    right: -18px;
+    width: 132px;
+    height: 132px;
     transform: rotate(180deg);
   }
 }
@@ -793,22 +879,51 @@ button:not(.poker-card):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame
   }
 }
 
-.zine-torn-edge {
-  height: 10px;
-  width: 100%;
-  background: #08070A;
-  margin-top: -8px;
+.scrap-card {
   position: relative;
-  z-index: 12;
-  clip-path: polygon(0 100%, 3% 35%, 7% 90%, 12% 20%, 17% 85%, 23% 30%, 29% 95%, 35% 25%, 41% 85%, 48% 20%, 54% 90%, 60% 35%, 66% 85%, 73% 15%, 79% 90%, 85% 30%, 91% 88%, 96% 25%, 100% 100%);
+  box-shadow: 5px 5px 0 #040405;
+  transition: transform 0.24s var(--ease-editorial), border-color 0.2s ease;
+}
+
+.scrap-field {
+  background: #08070B;
+  border: 1.5px solid #46404D;
+  border-left: 4px solid var(--accent);
+  padding: 0.55rem 0.85rem;
+  transform: rotate(-2.1deg);
+  clip-path: polygon(0 0, 99% 2%, 97.5% 26%, 100% 52%, 98% 79%, 99.5% 100%, 0 98%);
+}
+
+.scrap-gpa {
+  background: #18070B;
+  border: 1.5px solid #D94654;
+  box-shadow: 4px 4px 0 var(--accent-solid);
+  padding: 0.55rem 0.78rem;
+  transform: rotate(2.4deg);
+}
+
+.scrap-status {
+  background: #0D0B11;
+  border: 1.5px dashed #8E8891;
+  padding: 0.55rem 0.78rem;
+  transform: rotate(-2.9deg);
+}
+
+.scrap-base {
+  background: #0F0A0E;
+  border: 1.5px solid #3A3442;
+  border-right: 4px solid var(--accent-alt);
+  padding: 0.52rem 0.85rem;
+  transform: rotate(1.6deg);
+  clip-path: polygon(1.5% 0, 100% 0, 100% 100%, 0.5% 98%, 2% 68%, 0 36%);
 }
 
 .dossier-ticket {
   position: absolute;
-  right: -6px;
-  top: 20.5rem;
-  z-index: 28;
-  transform: rotate(6deg);
+  right: -8px;
+  top: 18.5rem;
+  z-index: 34;
+  transform: rotate(7deg);
   background: #5C0A12;
   color: #E4DFD9;
   border: 1.5px solid #6E6774;
@@ -831,49 +946,22 @@ button:not(.poker-card):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame
   );
 }
 
-.zine-cutout-strip {
-  border: 1.5px solid #1F1C22;
-  padding: 0.48rem 0.72rem;
-  box-shadow: 3px 3px 0 #040405;
-}
-
-.cutout-tilt-1 {
-  transform: rotate(-1.4deg);
-  background: #070709;
-  border-color: #3A3540;
-}
-
-.cutout-tilt-2 {
-  transform: rotate(1.3deg);
-  background: #17080C;
-  color: #CFC9C2;
-  border-color: #7A1622;
-  box-shadow: 3px 3px 0 #040405;
-}
-
-.cutout-tilt-3 {
-  transform: rotate(-0.9deg);
-  background: #100709;
-  border-color: rgba(185, 28, 44, 0.42);
-}
-
-.cutout-tilt-4 {
-  transform: rotate(1.8deg);
-  background: #0B0B0E;
-  border-color: rgba(142, 136, 145, 0.38);
-}
-
-/* Roguelike Gothic Tarot Power-Up Draft & Inspector Modal (Achievements) */
+/* Goth/Emo Roguelike Tarot Power-Up Draft & Inspector Modal (Achievements) */
 .rogue-table {
   position: relative;
   border: 2px solid var(--border-interactive);
   border-radius: 0;
-  background-color: #060608;
+  background-color: #050507;
   background-image:
-    linear-gradient(rgba(207, 201, 194, 0.016) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(207, 201, 194, 0.016) 1px, transparent 1px);
-  background-size: 16px 16px;
-  box-shadow: inset 0 0 40px rgba(92, 10, 18, 0.16), 6px 6px 0 var(--accent-alt-solid);
+    repeating-linear-gradient(180deg, transparent 0 2px, rgba(0, 0, 0, 0.24) 3px, transparent 4px),
+    linear-gradient(rgba(207, 201, 194, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(207, 201, 194, 0.015) 1px, transparent 1px);
+  background-size: auto, 16px 16px, 16px 16px;
+  box-shadow:
+    inset 0 0 0 3px #040405,
+    inset 0 0 0 4px rgba(207, 201, 194, 0.1),
+    inset 0 0 48px rgba(92, 10, 18, 0.2),
+    6px 6px 0 var(--accent-alt-solid);
   overflow: hidden;
 }
 
@@ -888,8 +976,11 @@ button:not(.poker-card):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame
   padding: 0.75rem;
   border: 2px solid var(--border-interactive);
   border-radius: 2px;
-  background: linear-gradient(180deg, #0D0B0F 0%, #060608 100%);
-  box-shadow: inset 0 0 0 1px rgba(207, 201, 194, 0.1), 6px 6px 0 var(--accent-alt-solid);
+  background: linear-gradient(180deg, #0D0B10 0%, #050507 100%);
+  box-shadow:
+    inset 0 0 0 3px #050507,
+    inset 0 0 0 4px rgba(207, 201, 194, 0.13),
+    6px 6px 0 var(--accent-alt-solid);
   text-align: left;
   cursor: pointer;
   overflow: hidden;
@@ -912,24 +1003,37 @@ button:not(.poker-card):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame
 
 .poker-card[data-rarity="legendary"] {
   border-color: var(--accent);
-  box-shadow: inset 0 0 0 1px rgba(217, 70, 84, 0.18), 6px 6px 0 var(--accent-solid);
+  box-shadow:
+    inset 0 0 0 3px #050507,
+    inset 0 0 0 4px rgba(217, 70, 84, 0.26),
+    6px 6px 0 var(--accent-solid),
+    0 0 20px rgba(217, 70, 84, 0.18);
 }
 
 .poker-card[data-rarity="epic"] {
   border-color: var(--accent-alt);
-  box-shadow: inset 0 0 0 1px rgba(158, 151, 166, 0.18), 6px 6px 0 var(--accent-alt-solid);
+  box-shadow:
+    inset 0 0 0 3px #050507,
+    inset 0 0 0 4px rgba(158, 151, 166, 0.2),
+    6px 6px 0 var(--accent-alt-solid);
 }
 
 .poker-card[data-rarity="rare"] {
   border-color: #6E6774;
-  box-shadow: inset 0 0 0 1px rgba(207, 201, 194, 0.14), 6px 6px 0 var(--accent-alt-solid);
+  box-shadow:
+    inset 0 0 0 3px #050507,
+    inset 0 0 0 4px rgba(207, 201, 194, 0.15),
+    6px 6px 0 var(--accent-alt-solid);
 }
 
 .poker-card[data-rarity="bonus"] {
   border-style: dashed;
   border-color: var(--accent-alt);
   background: var(--bg-plum);
-  box-shadow: inset 0 0 0 1px rgba(158, 151, 166, 0.18), 6px 6px 0 var(--accent-solid);
+  box-shadow:
+    inset 0 0 0 3px #050507,
+    inset 0 0 0 4px rgba(158, 151, 166, 0.2),
+    6px 6px 0 var(--accent-solid);
 }
 
 .poker-art-stage {
@@ -939,19 +1043,20 @@ button:not(.poker-card):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame
   border: 2px solid #1F1C22;
   background-color: #040405;
   background-image:
+    repeating-linear-gradient(180deg, transparent 0 2px, rgba(0, 0, 0, 0.3) 3px, transparent 4px),
     linear-gradient(rgba(207, 201, 194, 0.022) 1px, transparent 1px),
     linear-gradient(90deg, rgba(207, 201, 194, 0.022) 1px, transparent 1px);
-  background-size: 8px 8px;
+  background-size: auto, 8px 8px, 8px 8px;
   overflow: hidden;
 }
 
 .poker-art-stage::before,
 .poker-art-stage::after {
-  content: "✦";
+  content: "❖";
   position: absolute;
   font-size: 10px;
   line-height: 1;
-  opacity: 0.55;
+  opacity: 0.62;
   pointer-events: none;
   color: var(--accent);
 }
@@ -1010,7 +1115,11 @@ button:not(.poker-card):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame
   .poker-card:hover {
     transform: translate3d(0, -10px, 0) rotate(-1deg);
     border-color: #CFC9C2;
-    box-shadow: 10px 12px 0 var(--accent-solid);
+    box-shadow:
+      inset 0 0 0 3px #050507,
+      inset 0 0 0 4px rgba(207, 201, 194, 0.25),
+      10px 12px 0 var(--accent-solid),
+      0 0 24px rgba(217, 70, 84, 0.28);
     z-index: 10;
   }
 
@@ -1104,8 +1213,8 @@ button:not(.poker-card):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame
   padding: 0.55rem;
   border: 2px solid #1F1C22;
   border-radius: 2px;
-  background: linear-gradient(180deg, #0D0B0F 0%, #060608 100%);
-  box-shadow: inset 0 0 0 1px rgba(207, 201, 194, 0.1);
+  background: linear-gradient(180deg, #0D0B10 0%, #050507 100%);
+  box-shadow: inset 0 0 0 2px #050507, inset 0 0 0 3px rgba(207, 201, 194, 0.12);
   text-align: left;
   cursor: pointer;
   overflow: hidden;
@@ -1492,7 +1601,8 @@ footer a:hover {
   }
   .noir-photo,
   .album-card,
-  .dossier-card,
+  .dossier-photo-shell,
+  .scrap-card,
   .emo-rose,
   .scratch-card,
   .scratch-canvas,

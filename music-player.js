@@ -1344,11 +1344,11 @@
 
   function getStageLabel(url) {
     const clean = (url || '').toLowerCase();
-    if (clean.includes('expertise.html')) return 'STAGE 02 // EXPERTISE';
-    if (clean.includes('achievements.html')) return 'STAGE 03 // TRACK RECORD';
-    if (clean.includes('gallery.html')) return 'STAGE 04 // GALLERY';
-    if (clean.includes('contact.html')) return 'STAGE 05 // CONTACT';
-    return 'STAGE 01 // BIO';
+    if (clean.includes('expertise.html')) return 'NOCTURNE 02 // EXPERTISE';
+    if (clean.includes('achievements.html')) return 'NOCTURNE 03 // TRACK RECORD';
+    if (clean.includes('gallery.html')) return 'NOCTURNE 04 // GALLERY';
+    if (clean.includes('contact.html')) return 'NOCTURNE 05 // CONTACT';
+    return 'NOCTURNE 01 // BIO';
   }
 
   async function loadPageSeamlessly(url, pushToHistory = true) {
@@ -1879,7 +1879,7 @@
               x = r.left + r.width / 2;
               y = r.top + 28;
             }
-            window.triggerComicPop(x, y, 'REVEALED!', slotNum % 2 === 0);
+            window.triggerComicPop(x, y, 'UNVEIL!', slotNum % 2 === 0);
           }
         }
 
@@ -2168,46 +2168,51 @@
       function getPowerUpIconSvg(iconKey, sizeClass) {
         const cls = `poker-art-icon ${sizeClass || 'size-20'}`;
         if (iconKey === 'trophy') {
-          return `<svg class="${cls}" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="3" width="12" height="2" fill="#B5893D"/><rect x="4" y="5" width="2" height="5" fill="#D94654"/><rect x="18" y="5" width="2" height="5" fill="#D94654"/><rect x="6" y="5" width="12" height="6" fill="#5C0A12"/><rect x="8" y="6" width="8" height="3" fill="#D94654"/><rect x="7" y="11" width="10" height="2" fill="#5C0A12"/><rect x="10" y="13" width="4" height="4" fill="#B5893D"/><rect x="8" y="17" width="8" height="2" fill="#B5893D"/><rect x="6" y="19" width="12" height="2" fill="#CFC9C2"/></svg>`;
+          // Obsidian & Crimson Chalice (16-bit gothic relic)
+          return `<svg class="${cls}" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="3" width="12" height="2" fill="#CFC9C2"/><rect x="4" y="5" width="2" height="5" fill="#9E97A6"/><rect x="18" y="5" width="2" height="5" fill="#9E97A6"/><rect x="6" y="5" width="12" height="6" fill="#5C0A12"/><rect x="8" y="6" width="8" height="3" fill="#D94654"/><rect x="7" y="11" width="10" height="2" fill="#232028"/><rect x="10" y="13" width="4" height="4" fill="#9E97A6"/><rect x="8" y="17" width="8" height="2" fill="#46404D"/><rect x="6" y="19" width="12" height="2" fill="#CFC9C2"/></svg>`;
         }
         if (iconKey === 'swords') {
-          return `<svg class="${cls}" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="4" width="3" height="3" fill="#CFC9C2"/><rect x="6" y="6" width="3" height="3" fill="#CFC9C2"/><rect x="8" y="8" width="3" height="3" fill="#9E97A6"/><rect x="17" y="4" width="3" height="3" fill="#CFC9C2"/><rect x="15" y="6" width="3" height="3" fill="#CFC9C2"/><rect x="13" y="8" width="3" height="3" fill="#9E97A6"/><rect x="10" y="10" width="4" height="4" fill="#B5893D"/><rect x="8" y="13" width="3" height="3" fill="#9E97A6"/><rect x="13" y="13" width="3" height="3" fill="#9E97A6"/><rect x="5" y="15" width="4" height="2" fill="#232028"/><rect x="15" y="15" width="4" height="2" fill="#232028"/><rect x="4" y="17" width="3" height="3" fill="#D94654"/><rect x="17" y="17" width="3" height="3" fill="#D94654"/></svg>`;
+          // Twin Nocturne Crescent Daggers (diagonal blades without crossguards)
+          return `<svg class="${cls}" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="4" width="3" height="3" fill="#CFC9C2"/><rect x="6" y="6" width="3" height="3" fill="#CFC9C2"/><rect x="8" y="8" width="3" height="3" fill="#9E97A6"/><rect x="17" y="4" width="3" height="3" fill="#CFC9C2"/><rect x="15" y="6" width="3" height="3" fill="#CFC9C2"/><rect x="13" y="8" width="3" height="3" fill="#9E97A6"/><rect x="10" y="10" width="4" height="4" fill="#D94654"/><rect x="8" y="13" width="3" height="3" fill="#46404D"/><rect x="13" y="13" width="3" height="3" fill="#46404D"/><rect x="6" y="15" width="3" height="3" fill="#232028"/><rect x="15" y="15" width="3" height="3" fill="#232028"/><rect x="4" y="17" width="3" height="3" fill="#5C0A12"/><rect x="17" y="17" width="3" height="3" fill="#5C0A12"/></svg>`;
         }
         if (iconKey === 'bolt') {
-          return `<svg class="${cls}" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="12" y="2" width="4" height="3" fill="#B5893D"/><rect x="10" y="5" width="5" height="3" fill="#B5893D"/><rect x="8" y="8" width="6" height="3" fill="#D94654"/><rect x="6" y="11" width="12" height="2" fill="#CFC9C2"/><rect x="10" y="13" width="6" height="3" fill="#D94654"/><rect x="9" y="16" width="5" height="3" fill="#B5893D"/><rect x="8" y="19" width="4" height="3" fill="#B5893D"/></svg>`;
+          // Shattered Crimson Amp-Lightning Shard
+          return `<svg class="${cls}" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="12" y="2" width="4" height="3" fill="#CFC9C2"/><rect x="10" y="5" width="5" height="3" fill="#9E97A6"/><rect x="8" y="8" width="6" height="3" fill="#D94654"/><rect x="6" y="11" width="12" height="2" fill="#CFC9C2"/><rect x="10" y="13" width="6" height="3" fill="#D94654"/><rect x="9" y="16" width="5" height="3" fill="#5C0A12"/><rect x="8" y="19" width="4" height="3" fill="#9E97A6"/></svg>`;
         }
         if (iconKey === 'crown') {
-          return `<svg class="${cls}" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="6" width="2" height="2" fill="#B5893D"/><rect x="11" y="4" width="2" height="2" fill="#B5893D"/><rect x="18" y="6" width="2" height="2" fill="#B5893D"/><rect x="4" y="8" width="3" height="8" fill="#9E97A6"/><rect x="10" y="6" width="4" height="10" fill="#9E97A6"/><rect x="17" y="8" width="3" height="8" fill="#9E97A6"/><rect x="7" y="11" width="3" height="5" fill="#232028"/><rect x="14" y="11" width="3" height="5" fill="#232028"/><rect x="4" y="16" width="16" height="3" fill="#D94654"/><rect x="6" y="14" width="2" height="2" fill="#B5893D"/><rect x="11" y="14" width="2" height="2" fill="#CFC9C2"/><rect x="16" y="14" width="2" height="2" fill="#B5893D"/></svg>`;
+          // Blackened Thorn Diadem
+          return `<svg class="${cls}" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="6" width="2" height="2" fill="#D94654"/><rect x="11" y="4" width="2" height="2" fill="#CFC9C2"/><rect x="18" y="6" width="2" height="2" fill="#D94654"/><rect x="4" y="8" width="3" height="8" fill="#9E97A6"/><rect x="10" y="6" width="4" height="10" fill="#CFC9C2"/><rect x="17" y="8" width="3" height="8" fill="#9E97A6"/><rect x="7" y="11" width="3" height="5" fill="#17141C"/><rect x="14" y="11" width="3" height="5" fill="#17141C"/><rect x="4" y="16" width="16" height="3" fill="#5C0A12"/><rect x="6" y="14" width="2" height="2" fill="#D94654"/><rect x="11" y="14" width="2" height="2" fill="#D94654"/><rect x="16" y="14" width="2" height="2" fill="#D94654"/></svg>`;
         }
-        return `<svg class="${cls}" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="4" width="12" height="2" fill="#CFC9C2"/><rect x="5" y="6" width="14" height="11" fill="#110B0E"/><rect x="5" y="6" width="2" height="11" fill="#CFC9C2"/><rect x="17" y="6" width="2" height="11" fill="#CFC9C2"/><rect x="8" y="8" width="8" height="2" fill="#9E97A6"/><rect x="8" y="11" width="6" height="2" fill="#8E8891"/><rect x="6" y="17" width="12" height="2" fill="#CFC9C2"/><rect x="14" y="14" width="4" height="4" fill="#D94654"/><rect x="15" y="18" width="2" height="3" fill="#B5893D"/></svg>`;
+        // Nocturne Lyric Grimoire with crimson diamond wax seal
+        return `<svg class="${cls}" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="4" width="12" height="2" fill="#CFC9C2"/><rect x="5" y="6" width="14" height="11" fill="#110B0E"/><rect x="5" y="6" width="2" height="11" fill="#9E97A6"/><rect x="17" y="6" width="2" height="11" fill="#9E97A6"/><rect x="8" y="8" width="8" height="2" fill="#9E97A6"/><rect x="8" y="11" width="6" height="2" fill="#8E8891"/><rect x="6" y="17" width="12" height="2" fill="#CFC9C2"/><rect x="14" y="14" width="4" height="4" fill="#D94654"/><rect x="15" y="18" width="2" height="3" fill="#5C0A12"/></svg>`;
       }
 
       function getCardMeta(item, cardIdx) {
         const badgeText = String(item.badge || '').toLowerCase();
         const titleText = String(item.title || '').toLowerCase();
         const catText = String(item.category || '').toLowerCase();
-        const suits = ['♠', '♦', '♣', '♥'];
+        const suits = ['♠', '♦', '◈', '♥'];
         const suit = suits[cardIdx % suits.length];
 
         let rarity = 'rare';
-        let perk = '+ Verified Credential';
+        let perk = '◈ Verified Credential';
         let icon = 'scroll';
 
         if (catText === 'training' || badgeText.includes('score') || titleText.includes('toeic')) {
           rarity = 'rare';
-          perk = '+ Global Workplace Fluency';
+          perk = '◈ Global Workplace Fluency';
           icon = 'scroll';
         } else if (badgeText.includes('finalist') || badgeText.includes('1st') || /\bnational\b/.test(titleText)) {
           rarity = 'legendary';
-          perk = '+ National Case Analysis';
+          perk = '◈ National Case Analysis';
           icon = 'trophy';
         } else if (titleText.includes('quiz') || titleText.includes('cerdas') || titleText.includes('cca')) {
           rarity = 'epic';
-          perk = '+ Rapid Accounting Recall';
+          perk = '◈ Rapid Accounting Recall';
           icon = 'bolt';
         } else if (badgeText.includes('3rd') || badgeText.includes('2nd') || titleText.includes('war') || catText === 'competition') {
           rarity = 'epic';
-          perk = '+ Accuracy & Speed Buff';
+          perk = '◈ Accuracy & Speed Buff';
           icon = 'swords';
         }
 
@@ -2225,7 +2230,7 @@
           rarity: 'bonus',
           suit: '★',
           icon: 'crown',
-          perk: '+ Open Challenger Slot',
+          perk: '◈ Open Challenger Slot',
           category: 'Open Challenger',
           badge: 'OPEN',
           title: intern.title || 'Internship experience',
@@ -2358,7 +2363,7 @@
             ? 'text-[var(--accent)]'
             : (card.rarity === 'epic' || card.rarity === 'bonus' ? 'text-[var(--accent-alt)]' : 'text-[#CFC9C2]');
           return `
-            <button type="button" class="arcana-tile ${inHand ? 'is-in-hand' : ''}" data-rarity="${escRogueHtml(card.rarity)}" data-collection-id="${safeId}" data-comic-pop="INSPECT!" aria-label="Inspect card ${code}: ${shortName}">
+            <button type="button" class="arcana-tile ${inHand ? 'is-in-hand' : ''}" data-rarity="${escRogueHtml(card.rarity)}" data-collection-id="${safeId}" data-comic-pop="UNSEAL!" aria-label="Inspect card ${code}: ${shortName}">
               <div class="flex items-center justify-between gap-1 w-full border-b border-[#1F1C22] pb-1.5">
                 <span class="font-arcade-score text-[9px] ${rarityColor}">${code}</span>
                 <span class="font-mono text-[8px] font-bold uppercase tracking-widest ${rarityColor}">${rarityUpper}</span>
@@ -2467,13 +2472,13 @@
               : (card.rarity === 'epic' || card.rarity === 'bonus' ? 'text-[var(--accent-alt)]' : 'text-[#CFC9C2]');
             const title = escRogueHtml(card.title || 'Achievement Card');
             const badge = escRogueHtml(card.badge || 'Cleared');
-            const perk = escRogueHtml(card.perk || '+ Credential');
+            const perk = escRogueHtml(card.perk || '◈ Credential');
             const suit = escRogueHtml(card.suit);
             const iconSvg = getPowerUpIconSvg(card.icon, 'size-20');
             const dealClass = animateDeal ? 'is-dealing' : '';
             const delayStyle = animateDeal ? `style="--deal-delay: ${slotIdx * 75}ms;"` : '';
             return `
-              <button type="button" class="poker-card ${dealClass}" ${delayStyle} data-rarity="${escRogueHtml(card.rarity)}" data-card-id="${safeId}" data-comic-pop="INSPECT!">
+              <button type="button" class="poker-card ${dealClass}" ${delayStyle} data-rarity="${escRogueHtml(card.rarity)}" data-card-id="${safeId}" data-comic-pop="UNSEAL!">
                 <div class="flex items-center justify-between gap-2 border-b border-[#1F1C22] pb-2">
                   <span class="font-arcade-score text-xs ${rarityColor}">${code}</span>
                   <span class="font-mono text-[10px] font-bold uppercase tracking-widest ${rarityColor}">${rarityUpper}</span>
@@ -2531,7 +2536,7 @@
           artEl.innerHTML = getPowerUpIconSvg(card.icon, 'size-28 sm:size-32');
         }
         if (badgeEl) badgeEl.textContent = card.badge || 'Cleared';
-        if (perkEl) perkEl.textContent = card.perk || '+ Verified Buff';
+        if (perkEl) perkEl.textContent = card.perk || '◈ Verified Buff';
         if (titleEl) titleEl.textContent = card.title || 'Untitled Achievement';
         if (orgEl) orgEl.textContent = card.organizer || '-';
         if (periodEl) periodEl.textContent = card.period || '-';
@@ -3230,7 +3235,7 @@
 
     const pop = document.createElement('span');
     pop.className = 'comic-pop-burst' + (isAlt ? ' is-alt' : '');
-    pop.textContent = label || 'POW!';
+    pop.textContent = label || 'REVERB!';
     const safeX = Math.max(48, Math.min(window.innerWidth - 48, x));
     const safeY = Math.max(48, Math.min(window.innerHeight - 36, y));
     pop.style.left = safeX + 'px';
@@ -3259,14 +3264,14 @@
         if (id.startsWith('btn-copy-')) { label = 'COPIED!'; isAlt = true; }
         else if (id === 'mbMiniPlayBtn' || id === 'mbPlayBtn') {
           const nowPlaying = currentSourceType === 'mp3' ? (audio && !audio.paused) : state.isPlaying;
-          label = nowPlaying ? 'SPIN!' : 'PAUSE!';
+          label = nowPlaying ? 'REVERB!' : 'HUSH!';
         }
-        else if (id === 'mbNextBtn' || id === 'mbMiniNextBtn') { label = 'NEXT!'; isAlt = true; }
-        else if (id === 'mbPrevBtn') { label = 'PREV!'; isAlt = true; }
-        else if (id === 'submitBtn') { label = 'SENT!'; }
-        else if (target.classList.contains('filter-btn')) { label = 'SNAP!'; isAlt = true; }
-        else if (target.classList.contains('btn-arcade-secondary')) { label = 'GO!'; isAlt = true; }
-        else { label = 'POW!'; }
+        else if (id === 'mbNextBtn' || id === 'mbMiniNextBtn') { label = 'SKIP!'; isAlt = true; }
+        else if (id === 'mbPrevBtn') { label = 'BACK!'; isAlt = true; }
+        else if (id === 'submitBtn') { label = 'SEALED!'; }
+        else if (target.classList.contains('filter-btn')) { label = 'SHIFT!'; isAlt = true; }
+        else if (target.classList.contains('btn-arcade-secondary')) { label = 'ECHO!'; isAlt = true; }
+        else { label = 'REVERB!'; }
       }
 
       let x = e.clientX;
@@ -3285,7 +3290,7 @@
     const wipe = document.createElement('div');
     wipe.id = 'stageWipeOverlay';
     wipe.setAttribute('aria-hidden', 'true');
-    wipe.innerHTML = '<div class="text-center px-6"><p class="font-arcade-score text-[10px] sm:text-xs uppercase text-[var(--accent)] mb-3">✦ LOADING TRACK ✦</p><p id="stageWipeLabel" class="font-display text-3xl sm:text-5xl font-extrabold text-[#CFC9C2] duotone-title">STAGE 01 // BIO</p><div class="stage-wipe-bar" aria-hidden="true"><div class="stage-wipe-bar-fill"></div></div></div>';
+    wipe.innerHTML = '<div class="text-center px-6"><p class="font-arcade-score text-[10px] sm:text-xs uppercase text-[var(--accent)] mb-3">❖ CUEING NOCTURNE ❖</p><p id="stageWipeLabel" class="font-display text-3xl sm:text-5xl font-extrabold text-[#CFC9C2] duotone-title">NOCTURNE 01 // BIO</p><div class="stage-wipe-bar" aria-hidden="true"><div class="stage-wipe-bar-fill"></div></div></div>';
     document.body.appendChild(wipe);
   }
 

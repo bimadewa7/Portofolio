@@ -265,19 +265,20 @@
               const title = escapeHtml(item.title || 'Achievement Card');
               const badge = escapeHtml(item.badge || 'Cleared');
               return `
-                <button type="button" class="poker-card" data-rarity="epic" data-card-id="${itemId}" data-comic-pop="INSPECT!">
+                <button type="button" class="poker-card" data-rarity="epic" data-card-id="${itemId}" data-comic-pop="UNSEAL!">
                   <div class="flex items-center justify-between gap-2 border-b border-[#1F1C22] pb-2">
                     <span class="font-arcade-score text-xs text-[var(--accent)]">${cardCode}</span>
-                    <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--accent-alt)]">POWER-UP</span>
+                    <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--accent-alt)]">RELIC</span>
                   </div>
                   <div class="poker-art-stage my-2.5 h-32 w-full" data-rarity="epic">
                     <svg class="poker-art-icon size-20" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true">
-                      <rect x="6" y="3" width="12" height="2" fill="#B5893D" />
+                      <rect x="6" y="3" width="12" height="2" fill="#CFC9C2" />
                       <rect x="4" y="5" width="2" height="5" fill="#9E97A6" />
                       <rect x="18" y="5" width="2" height="5" fill="#9E97A6" />
-                      <rect x="6" y="5" width="12" height="6" fill="#232028" />
-                      <rect x="10" y="13" width="4" height="4" fill="#B5893D" />
-                      <rect x="8" y="17" width="8" height="2" fill="#B5893D" />
+                      <rect x="6" y="5" width="12" height="6" fill="#5C0A12" />
+                      <rect x="8" y="6" width="8" height="3" fill="#D94654" />
+                      <rect x="10" y="13" width="4" height="4" fill="#9E97A6" />
+                      <rect x="8" y="17" width="8" height="2" fill="#46404D" />
                       <rect x="6" y="19" width="12" height="2" fill="#CFC9C2" />
                     </svg>
                   </div>

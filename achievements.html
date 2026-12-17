@@ -146,21 +146,21 @@
         <!-- 3-Card Poker Hand -->
         <div id="rogueCardHand" data-cms-list="achievements.items"
           class="mx-auto max-w-4xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 justify-items-center">
-          <button type="button" class="poker-card" data-rarity="legendary" data-card-id="item-1" data-comic-pop="INSPECT!" onclick="openAchievementModal('item-1')">
+          <button type="button" class="poker-card" data-rarity="legendary" data-card-id="item-1" data-comic-pop="UNSEAL!" onclick="openAchievementModal('item-1')">
             <div class="flex items-center justify-between gap-2 border-b border-[#1F1C22] pb-2">
               <span class="font-arcade-score text-xs text-[var(--accent)]">01</span>
               <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--accent)]">LEGENDARY</span>
             </div>
             <div class="poker-art-stage my-2.5 h-32 w-full" data-rarity="legendary">
               <svg class="poker-art-icon size-20" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true">
-                <rect x="6" y="3" width="12" height="2" fill="#B5893D" />
-                <rect x="4" y="5" width="2" height="5" fill="#D94654" />
-                <rect x="18" y="5" width="2" height="5" fill="#D94654" />
+                <rect x="6" y="3" width="12" height="2" fill="#CFC9C2" />
+                <rect x="4" y="5" width="2" height="5" fill="#9E97A6" />
+                <rect x="18" y="5" width="2" height="5" fill="#9E97A6" />
                 <rect x="6" y="5" width="12" height="6" fill="#5C0A12" />
                 <rect x="8" y="6" width="8" height="3" fill="#D94654" />
-                <rect x="7" y="11" width="10" height="2" fill="#5C0A12" />
-                <rect x="10" y="13" width="4" height="4" fill="#B5893D" />
-                <rect x="8" y="17" width="8" height="2" fill="#B5893D" />
+                <rect x="7" y="11" width="10" height="2" fill="#232028" />
+                <rect x="10" y="13" width="4" height="4" fill="#9E97A6" />
+                <rect x="8" y="17" width="8" height="2" fill="#46404D" />
                 <rect x="6" y="19" width="12" height="2" fill="#CFC9C2" />
               </svg>
             </div>
@@ -170,7 +170,7 @@
                   National Youth Accounting Competition “ACCOUNTANT 2026”
                 </h2>
                 <p class="mt-1 font-mono text-[10px] uppercase tracking-wider text-[#8E8891]">
-                  + National Finalist Buff
+                  ◈ National Finalist Buff
                 </p>
               </div>
               <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#1F1C22]">
@@ -184,11 +184,11 @@
         <!-- Reroll & Collection Controls Below Cards -->
         <div class="mt-8 pt-6 border-t border-[#1F1C22] flex flex-col items-center gap-3">
           <div class="flex flex-wrap items-center justify-center gap-3">
-            <button type="button" id="rogueRerollBtn" onclick="rerollAchievementCards()" data-comic-pop="REROLL!"
+            <button type="button" id="rogueRerollBtn" onclick="rerollAchievementCards()" data-comic-pop="SHUFFLE!"
               class="btn-arcade min-h-[44px] bg-[var(--accent-solid)] px-6 py-3 font-arcade-score text-[10px] sm:text-xs uppercase text-[var(--accent-fg)]">
               Reroll 3 Cards [R]
             </button>
-            <button type="button" id="rogueCollectionBtn" onclick="openCollectionModal()" data-comic-pop="COLLECTION!"
+            <button type="button" id="rogueCollectionBtn" onclick="openCollectionModal()" data-comic-pop="ARCHIVE!"
               class="btn-arcade-secondary min-h-[44px] inline-flex items-center justify-center gap-2.5 border-2 border-[#46404D] bg-[#0A0A0D] px-5 py-3 font-arcade-score text-[10px] sm:text-xs uppercase text-[#CFC9C2] hover:border-[#CFC9C2] hover:bg-[#110B0E]">
               <svg class="size-4 shrink-0 text-[var(--accent-alt)]" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                 <rect x="1" y="1" width="6" height="6" />
