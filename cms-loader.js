@@ -358,8 +358,79 @@
     });
   }
 
+  function applySiteConfig(data) {
+    if (!data) return;
+    const profile = data.profile || {};
+    const site = data.site || {};
+
+    // 1. Dynamic Page <title>
+    const name = profile.name || 'Portfolio';
+    const role = profile.role || site.titleSuffix || 'Portfolio & CV';
+    const path = window.location.pathname.toLowerCase();
+    if (path.includes('expertise.html')) {
+      document.title = `Skills & Expertise - ${name}`;
+    } else if (path.includes('achievements.html')) {
+      document.title = `Achievements & Experience - ${name}`;
+    } else if (path.includes('gallery.html')) {
+      document.title = `Gallery - ${name}`;
+    } else if (path.includes('contact.html')) {
+      document.title = `Contact - ${name}`;
+    } else if (path.includes('index.html') || path.endsWith('/')) {
+      document.title = name;
+    } else {
+      document.title = `${name} - ${role}`;
+    }
+
+    // 2. Dynamic SVG Favicon from profile.monogram
+    const monogram = escapeHtml(profile.monogram || 'Dv');
+    const faviconEl = document.querySelector('link[rel="icon"]');
+    if (faviconEl) {
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23141416' stroke='%232E2E30' stroke-width='4'/><text x='50%' y='55%' dominant-baseline='central' text-anchor='middle' fill='%23F2F2F0' font-family='sans-serif' font-size='46' font-weight='bold' letter-spacing='-1.5'>${monogram}</text></svg>`;
+      faviconEl.setAttribute('href', 'data:image/svg+xml,' + encodeURIComponent(svg));
+    }
+
+    // 3. Theme Accent Color
+    if (site.accentColor) {
+      document.documentElement.style.setProperty('--accent-moody', site.accentColor);
+    }
+
+    // 4. Watermark Controls (#ruanmeiWatermark)
+    const wm = document.getElementById('ruanmeiWatermark');
+    if (wm) {
+      if (site.watermarkEnabled === false) {
+        wm.style.display = 'none';
+      } else {
+        wm.style.display = '';
+        const charsEl = wm.querySelector('.ruanmei-chars');
+        const sealEl = wm.querySelector('.ruanmei-seal');
+        if (charsEl) {
+          charsEl.textContent = site.watermarkText !== undefined ? site.watermarkText : '阮梅';
+          if (site.watermarkOpacity !== undefined && site.watermarkOpacity !== '') {
+            charsEl.style.opacity = site.watermarkOpacity;
+          }
+        }
+        if (sealEl) {
+          const sealText = site.watermarkSeal !== undefined ? String(site.watermarkSeal).trim() : '梅';
+          if (!sealText) {
+            sealEl.style.display = 'none';
+          } else {
+            sealEl.style.display = '';
+            sealEl.textContent = sealText;
+          }
+        }
+      }
+    }
+
+    // 5. Music Widget Visibility (#bimaMusicBoxRoot)
+    const musicRoot = document.getElementById('bimaMusicBoxRoot');
+    if (musicRoot) {
+      musicRoot.style.display = site.musicEnabled === false ? 'none' : '';
+    }
+  }
+
   function applyCMS(data) {
     if (!data) return;
+    applySiteConfig(data);
     bindAttributes(data);
     renderLists(data);
   }

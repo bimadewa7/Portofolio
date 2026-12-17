@@ -1,4 +1,14 @@
 {
+  "site": {
+    "titleSuffix": "Portfolio & CV",
+    "footerNote": "Curriculum vitae.",
+    "accentColor": "#A0938A",
+    "watermarkEnabled": true,
+    "watermarkText": "阮梅",
+    "watermarkSeal": "梅",
+    "watermarkOpacity": 0.048,
+    "musicEnabled": true
+  },
   "profile": {
     "name": "Bima Arya Dewa",
     "monogram": "Dv",

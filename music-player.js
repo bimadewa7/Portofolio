@@ -1063,7 +1063,7 @@
       const href = link.getAttribute('href');
       if (!href) return;
 
-      // Ignore external, anchor-only, mailto, tel, or javascript links
+      // Ignore external, anchor-only, mailto, tel, javascript, or admin links
       if (
         href.startsWith('http://') ||
         href.startsWith('https://') ||
@@ -1071,6 +1071,7 @@
         href.startsWith('mailto:') ||
         href.startsWith('tel:') ||
         href.startsWith('javascript:') ||
+        href.includes('admin.html') ||
         link.getAttribute('target') === '_blank'
       ) {
         return;
@@ -1437,8 +1438,25 @@
 
     // 6. Contact page copy buttons and form
     window.copyToClipboard = async function (label, text) {
+      let copyVal = text;
       try {
-        await navigator.clipboard.writeText(text);
+        let contact = window.CMS_DATA && window.CMS_DATA.contact;
+        const draft = localStorage.getItem('cms_draft_content');
+        if (draft) {
+          const parsed = JSON.parse(draft);
+          if (parsed && parsed.contact) contact = parsed.contact;
+        }
+        if (contact) {
+          if (label === 'Phone' && contact.phone) copyVal = contact.phone;
+          else if (label === 'Email' && contact.email) copyVal = contact.email;
+          else if (label === 'Location' && (contact.locationCopy || contact.location)) {
+            copyVal = contact.locationCopy || contact.location;
+          }
+        }
+      } catch (err) {}
+
+      try {
+        await navigator.clipboard.writeText(copyVal);
         const btn = document.getElementById('btn-copy-' + label);
         if (!btn) return;
         const copyIcon = btn.querySelector('.copy-icon');
@@ -1641,6 +1659,9 @@
     updateActiveNavLinks(window.location.href);
     setupSeamlessNavigation();
     initCurrentPageFeatures();
+    if (window.CMS && typeof window.CMS.apply === 'function') {
+      window.CMS.apply();
+    }
 
     // If state says it was playing, attempt to resume playback
     if (state.isPlaying) {
