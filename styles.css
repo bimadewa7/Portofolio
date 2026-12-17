@@ -738,48 +738,49 @@ button:not(.poker-card):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame
   z-index: 25;
 }
 
-.emo-tape {
+.zine-staple {
   position: absolute;
-  background: linear-gradient(135deg, rgba(36, 30, 42, 0.92), rgba(20, 16, 24, 0.88));
-  border: 1px solid rgba(234, 227, 217, 0.22);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
-  clip-path: polygon(0% 8%, 4% 0%, 96% 4%, 100% 14%, 97% 50%, 100% 88%, 95% 100%, 3% 96%, 0% 82%, 3% 46%);
+  width: 28px;
+  height: 5px;
+  border-radius: 1px;
+  background: linear-gradient(180deg, #F5F2EC 0%, #B8B0BC 55%, #6B6272 100%);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
   pointer-events: none;
-  z-index: 22;
+  z-index: 25;
 }
 
-.emo-tape-tl {
-  top: -4px;
-  left: -10px;
-  width: 78px;
-  height: 22px;
-  transform: rotate(-25deg);
+.zine-staple::before,
+.zine-staple::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #060508;
+  transform: translateY(-50%);
 }
 
-.emo-tape-tl-cross {
-  top: 6px;
+.zine-staple::before {
+  left: -2px;
+}
+
+.zine-staple::after {
+  right: -2px;
+}
+
+.zine-staple-tr {
+  top: 16px;
+  right: 10px;
+  transform: rotate(36deg);
+}
+
+.zine-staple-bl {
+  bottom: 18px;
   left: 10px;
-  width: 62px;
-  height: 18px;
-  transform: rotate(14deg);
-  background: linear-gradient(135deg, rgba(139, 20, 29, 0.82), rgba(88, 12, 20, 0.78));
-  border-color: rgba(232, 59, 74, 0.45);
-}
-
-.emo-tape-tr {
-  top: -2px;
-  right: -8px;
-  width: 74px;
-  height: 21px;
-  transform: rotate(22deg);
-}
-
-.emo-tape-br {
-  bottom: -4px;
-  right: -8px;
-  width: 70px;
-  height: 20px;
-  transform: rotate(-17deg);
+  transform: rotate(34deg);
 }
 
 .zine-torn-edge {
