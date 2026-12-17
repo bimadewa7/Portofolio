@@ -149,40 +149,44 @@
       }).join('');
     }
 
-    // 2. Expertise Page: 2x2 Architectural Ledger Grid
+    // 2. Expertise Page: Slim Shuffled Scratch Card Deck
     const domainsContainer = document.querySelector('[data-cms-list="expertise.domains"]');
     if (domainsContainer && data.expertise && Array.isArray(data.expertise.domains)) {
-      domainsContainer.innerHTML = data.expertise.domains.map((dom, i) => {
-        const delay = (0.05 + i * 0.08).toFixed(2);
-        const num = String(i + 1).padStart(2, '0');
-        const surfaceClass = i % 2 === 1 ? 'bg-[var(--bg-plum)]' : 'bg-[#111114]';
-        const skillsHtml = (dom.skills || []).map((s) => `
-          <li class="flex items-start gap-2.5 text-[#F2F0EB]">
-            <span class="mt-2 size-1.5 shrink-0 rounded-[1px] bg-[var(--accent)]"></span>
-            <span>${escapeHtml(s)}</span>
-          </li>
-        `).join('');
+      window.CMS_EXPERTISE_DOMAINS = data.expertise.domains;
+      if (typeof window.renderExpertiseScratchDeck === 'function') {
+        window.renderExpertiseScratchDeck(data.expertise.domains);
+      } else {
+        domainsContainer.innerHTML = data.expertise.domains.map((dom, i) => {
+          const num = String(i + 1).padStart(2, '0');
+          const skillsHtml = (dom.skills || []).map((s) => `
+            <li class="flex items-start gap-2 text-[#EAE3D9]">
+              <span class="mt-1.5 size-1 shrink-0 bg-[var(--accent)]"></span>
+              <span>${escapeHtml(s)}</span>
+            </li>
+          `).join('');
 
-        return `
-          <div class="reveal is-visible" style="--delay: ${delay}s">
-            <div class="comic-panel h-full rounded-[2px] ${surfaceClass} p-6 sm:p-7 flex flex-col justify-between card-hover-effect">
-              <div>
-                <div class="flex items-baseline justify-between border-b border-[#2B2933] pb-4">
-                  <span class="font-arcade-score-lg text-xl sm:text-2xl text-[var(--accent)]">${num}</span>
-                  <span class="font-mono text-[11px] uppercase tracking-widest text-[#A8A6AE]">Domain</span>
+          return `
+            <div class="scratch-card" tabindex="0">
+              <div class="scratch-content">
+                <div>
+                  <div class="flex items-center justify-between border-b border-[#2A222E] pb-2.5">
+                    <span class="font-arcade-score text-[9px] text-[var(--accent)]">SLOT ${num}</span>
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-[#ACA2AB]">Domain</span>
+                  </div>
+                  <h3 class="mt-3.5 font-display text-base font-bold text-[#EAE3D9] leading-snug">${escapeHtml(dom.title)}</h3>
+                  <p class="mt-1.5 text-xs leading-relaxed text-[#ACA2AB]">
+                    ${escapeHtml(dom.description)}
+                  </p>
                 </div>
-                <h3 class="mt-5 font-display text-xl text-[#F2F0EB] font-bold">${escapeHtml(dom.title)}</h3>
-                <p class="mt-2.5 text-sm leading-relaxed text-[#A8A6AE]">
-                  ${escapeHtml(dom.description)}
-                </p>
+                <ul class="mt-4 space-y-1.5 border-t border-[#2A222E] pt-3 text-xs">
+                  ${skillsHtml}
+                </ul>
               </div>
-              <ul class="mt-6 space-y-2.5 border-t border-[#2B2933] pt-5 text-sm">
-                ${skillsHtml}
-              </ul>
+              <canvas class="scratch-canvas" aria-label="Scratch foil to reveal skill domain"></canvas>
             </div>
-          </div>
-        `;
-      }).join('');
+          `;
+        }).join('');
+      }
     }
 
     // 3. Expertise Page: Technical Proficiency (EQ Studio Meters)

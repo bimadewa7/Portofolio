@@ -111,54 +111,50 @@
         <h1 class="duotone-title mt-3 font-display text-4xl sm:text-6xl font-extrabold text-[#F2F0EB]">
           Skills &amp; Expertise
         </h1>
-        <p class="mt-4 text-base sm:text-lg leading-relaxed text-[#A8A6AE] max-w-2xl">
-          A blend of accounting fundamentals, technical tool proficiency, and soft skills built through coursework,
-          hands-on projects, and competition experience.
+        <p class="mt-4 text-base sm:text-lg leading-relaxed text-[#ACA2AB] max-w-2xl">
+          Scratch each mystery card below to uncover core skill domains. Card positions reshuffle into a new arrangement every time you return to this page.
         </p>
       </div>
 
-      <!-- 2x2 Architectural Grid (Alternating Surface & Plum) -->
-      <div class="mt-12 grid gap-6 md:grid-cols-2" data-cms-list="expertise.domains">
-        <div class="reveal" style="--delay: 0.05s">
-          <div class="h-full rounded-[2px] border border-[#2B2933] bg-[#111114] p-6 sm:p-7 flex flex-col justify-between card-hover-effect">
-            <div>
-              <div class="flex items-baseline justify-between border-b border-[#2B2933] pb-4">
-                <span class="font-arcade-score-lg text-xl sm:text-2xl text-[var(--accent)]">01</span>
-                <span class="font-mono text-[11px] uppercase tracking-widest text-[#A8A6AE]">Domain</span>
-              </div>
-              <h3 class="mt-5 font-display text-xl text-[#F2F0EB] font-bold">Accounting &amp; Finance</h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-[#A8A6AE]">
-                Foundation in core accounting processes: from recording transactions to preparing organized financial reports and verifying expense documentation.
-              </p>
-            </div>
-            <ul class="mt-6 space-y-2.5 border-t border-[#2B2933] pt-5 text-sm">
-              <li class="flex items-start gap-2.5 text-[#F2F0EB]"><span class="mt-2 size-1.5 shrink-0 rounded-[1px] bg-[var(--accent)]"></span><span>Financial recording &amp; reporting</span></li>
-              <li class="flex items-start gap-2.5 text-[#F2F0EB]"><span class="mt-2 size-1.5 shrink-0 rounded-[1px] bg-[var(--accent)]"></span><span>Expense verification</span></li>
-              <li class="flex items-start gap-2.5 text-[#F2F0EB]"><span class="mt-2 size-1.5 shrink-0 rounded-[1px] bg-[var(--accent)]"></span><span>Data reconciliation</span></li>
-              <li class="flex items-start gap-2.5 text-[#F2F0EB]"><span class="mt-2 size-1.5 shrink-0 rounded-[1px] bg-[var(--accent)]"></span><span>Document organization &amp; archiving</span></li>
-            </ul>
-          </div>
+      <!-- Scratch Deck Controls -->
+      <div class="mt-8 mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="font-arcade-score text-[9px] sm:text-[10px] text-[var(--accent)]">✦ SCRATCH TO REVEAL</span>
+          <span id="scratchStatus" class="font-mono text-xs text-[#ACA2AB]">0 / 4 REVEALED</span>
         </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="scratchRevealAllBtn" onclick="revealAllExpertiseCards()" data-comic-pop="REVEALED!"
+            class="btn-arcade-secondary min-h-[44px] border border-[#63546A] bg-[#0F0D12] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#EAE3D9] hover:border-[#EAE3D9] hover:bg-[#180E1B]">
+            Reveal All
+          </button>
+          <button type="button" id="scratchResetBtn" onclick="resetExpertiseFoil()" data-comic-pop="FOILED!"
+            class="btn-arcade-secondary min-h-[44px] border border-[#63546A] bg-[#0F0D12] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#ACA2AB] hover:text-[#EAE3D9] hover:border-[#EAE3D9]">
+            Reset Foil
+          </button>
+        </div>
+      </div>
 
-        <div class="reveal" style="--delay: 0.12s">
-          <div class="h-full rounded-[2px] border border-[#2B2933] bg-[var(--bg-plum)] p-6 sm:p-7 flex flex-col justify-between card-hover-effect">
+      <!-- 4-Column Slim Shuffled Scratch Card Deck -->
+      <div id="expertiseScratchGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-cms-list="expertise.domains">
+        <div class="scratch-card" tabindex="0">
+          <div class="scratch-content">
             <div>
-              <div class="flex items-baseline justify-between border-b border-[#2B2933] pb-4">
-                <span class="font-arcade-score-lg text-xl sm:text-2xl text-[var(--accent)]">02</span>
-                <span class="font-mono text-[11px] uppercase tracking-widest text-[#A8A6AE]">Domain</span>
+              <div class="flex items-center justify-between border-b border-[#2A222E] pb-2.5">
+                <span class="font-arcade-score text-[9px] text-[var(--accent)]">SLOT 01</span>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-[#ACA2AB]">Domain</span>
               </div>
-              <h3 class="mt-5 font-display text-xl text-[#F2F0EB] font-bold">Technical Skills</h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-[#A8A6AE]">
-                Hands-on with spreadsheets, ERP platforms, and basic programming to support accurate, efficient, and consistent financial data processing.
+              <h3 class="mt-3.5 font-display text-base font-bold text-[#EAE3D9] leading-snug">Accounting &amp; Finance</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-[#ACA2AB]">
+                Foundation in core accounting processes: from recording transactions to preparing organized financial reports.
               </p>
             </div>
-            <ul class="mt-6 space-y-2.5 border-t border-[#2B2933] pt-5 text-sm">
-              <li class="flex items-start gap-2.5 text-[#F2F0EB]"><span class="mt-2 size-1.5 shrink-0 rounded-[1px] bg-[var(--accent)]"></span><span>Microsoft Excel (data entry, formulas, data organization)</span></li>
-              <li class="flex items-start gap-2.5 text-[#F2F0EB]"><span class="mt-2 size-1.5 shrink-0 rounded-[1px] bg-[var(--accent)]"></span><span>ERP Systems</span></li>
-              <li class="flex items-start gap-2.5 text-[#F2F0EB]"><span class="mt-2 size-1.5 shrink-0 rounded-[1px] bg-[var(--accent)]"></span><span>Basic Programming (SQL / Python / simple logic)</span></li>
-              <li class="flex items-start gap-2.5 text-[#F2F0EB]"><span class="mt-2 size-1.5 shrink-0 rounded-[1px] bg-[var(--accent)]"></span><span>Data import/export &amp; system consistency</span></li>
+            <ul class="mt-4 space-y-1.5 border-t border-[#2A222E] pt-3 text-xs">
+              <li class="flex items-start gap-2 text-[#EAE3D9]"><span class="mt-1.5 size-1 shrink-0 bg-[var(--accent)]"></span><span>Financial recording &amp; reporting</span></li>
+              <li class="flex items-start gap-2 text-[#EAE3D9]"><span class="mt-1.5 size-1 shrink-0 bg-[var(--accent)]"></span><span>Expense verification</span></li>
+              <li class="flex items-start gap-2 text-[#EAE3D9]"><span class="mt-1.5 size-1 shrink-0 bg-[var(--accent)]"></span><span>Data reconciliation</span></li>
             </ul>
           </div>
+          <canvas class="scratch-canvas" aria-label="Scratch foil to reveal skill domain"></canvas>
         </div>
       </div>
     </section>

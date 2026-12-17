@@ -1607,6 +1607,481 @@
       counters.forEach(c => countObserver.observe(c));
     }
 
+    // 3.5 Expertise: Slim Shuffled Scratch Cards (deranged order per visit)
+    const scratchGridEl = document.getElementById('expertiseScratchGrid') || document.querySelector('[data-cms-list="expertise.domains"]');
+    if (scratchGridEl || window.location.pathname.includes('expertise.html')) {
+      const escExpHtml = (val) => String(val === undefined || val === null ? '' : val)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+      const defaultDomains = [
+        {
+          id: 'accounting-finance',
+          title: 'Accounting & Finance',
+          description: 'Foundation in core accounting processes: from recording transactions to preparing organized financial reports and verifying expense documentation.',
+          skills: [
+            'Financial recording & reporting',
+            'Expense verification',
+            'Data reconciliation',
+            'Document organization & archiving'
+          ]
+        },
+        {
+          id: 'technical-skills',
+          title: 'Technical Skills',
+          description: 'Hands-on with spreadsheets, ERP platforms, and basic programming to support accurate, efficient, and consistent financial data processing.',
+          skills: [
+            'Microsoft Excel (data entry, formulas, data organization)',
+            'ERP Systems',
+            'Basic Programming (SQL / Python / simple logic)',
+            'Data import/export & system consistency'
+          ]
+        },
+        {
+          id: 'soft-skills',
+          title: 'Soft Skills',
+          description: 'Detail-oriented and deadline-driven, with strong communication habits developed through team collaboration during coursework and projects.',
+          skills: [
+            'Attention to detail',
+            'Time management & deadline-oriented',
+            'Communication & teamwork',
+            'Organized documentation'
+          ]
+        },
+        {
+          id: 'coursework',
+          title: 'Coursework',
+          description: 'Relevant academic coursework covering the full accounting cycle, information systems, and business process integration through ERP.',
+          skills: [
+            'Financial Accounting',
+            'Accounting Information Systems',
+            'Cost Accounting',
+            'Database Systems',
+            'Business Process & ERP'
+          ]
+        }
+      ];
+
+      const STORAGE_KEY = 'expertise_last_order';
+      let visitOrderKeys = null;
+
+      function getDomainKey(item, idx) {
+        return String((item && (item.id || item.title)) || idx).trim().toLowerCase();
+      }
+
+      function derangeDomains(items) {
+        const list = Array.isArray(items) ? items.slice() : [];
+        const n = list.length;
+        if (n <= 1) return list;
+
+        const keyToItem = new Map();
+        const itemKeys = list.map((it, idx) => {
+          const k = getDomainKey(it, idx);
+          keyToItem.set(k, it);
+          return k;
+        });
+
+        // Preserve order during async CMS re-render within the SAME page visit
+        if (Array.isArray(visitOrderKeys) && visitOrderKeys.length === n) {
+          const sameSet = visitOrderKeys.every((k) => keyToItem.has(k));
+          if (sameSet) {
+            return visitOrderKeys.map((k) => keyToItem.get(k));
+          }
+        }
+
+        let prevKeys = null;
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length === n && parsed.every((k) => keyToItem.has(k))) {
+              prevKeys = parsed;
+            }
+          }
+        } catch (e) {}
+
+        const baseline = prevKeys || itemKeys;
+        let chosen = null;
+
+        for (let attempt = 0; attempt < 40; attempt++) {
+          const candidate = list.slice();
+          for (let i = candidate.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [candidate[i], candidate[j]] = [candidate[j], candidate[i]];
+          }
+          const isDeranged = candidate.every((item, idx) => getDomainKey(item, idx) !== baseline[idx]);
+          if (isDeranged) {
+            chosen = candidate;
+            break;
+          }
+        }
+
+        if (!chosen) {
+          const baselineItems = baseline.map((k) => keyToItem.get(k));
+          let shift = 1 + Math.floor(Math.random() * (n - 1));
+          let rotated = baselineItems.map((_, idx) => baselineItems[(idx + shift) % n]);
+          if (!rotated.every((item, idx) => getDomainKey(item, idx) !== baseline[idx])) {
+            rotated = baselineItems.map((_, idx) => baselineItems[(idx + 1) % n]);
+          }
+          chosen = rotated;
+        }
+
+        visitOrderKeys = chosen.map((item, idx) => getDomainKey(item, idx));
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(visitOrderKeys));
+        } catch (e) {}
+
+        return chosen;
+      }
+
+      function updateScratchStatus() {
+        const grid = document.getElementById('expertiseScratchGrid') || document.querySelector('[data-cms-list="expertise.domains"]');
+        const statusEl = document.getElementById('scratchStatus');
+        if (!grid || !statusEl) return;
+        const cards = grid.querySelectorAll('.scratch-card');
+        const revealedCount = grid.querySelectorAll('.scratch-card.is-revealed').length;
+        statusEl.textContent = `${revealedCount} / ${cards.length} REVEALED`;
+      }
+
+      function paintFoil(canvas, slotNum) {
+        const parent = canvas && canvas.parentElement;
+        if (!parent) return false;
+        const rect = parent.getBoundingClientRect();
+        const w = Math.floor(rect.width);
+        const h = Math.floor(rect.height);
+        if (w < 10 || h < 10) return false;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return false;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.globalCompositeOperation = 'source-over';
+
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, '#201829');
+        grad.addColorStop(0.38, '#14101B');
+        grad.addColorStop(0.7, '#29131C');
+        grad.addColorStop(1, '#15101F');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Diagonal metallic hatching
+        ctx.lineWidth = 1;
+        for (let x = -h; x < w + h; x += 10) {
+          ctx.strokeStyle = x % 20 === 0 ? 'rgba(234, 227, 217, 0.06)' : 'rgba(177, 140, 245, 0.05)';
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x + h, h);
+          ctx.stroke();
+        }
+
+        // Inner gothic border
+        const accentHex = slotNum % 2 === 1 ? 'rgba(232, 59, 74, 0.55)' : 'rgba(177, 140, 245, 0.55)';
+        ctx.strokeStyle = accentHex;
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(8, 8, Math.max(0, w - 16), Math.max(0, h - 16));
+
+        // Slot header labels
+        const slotLabel = `SLOT ${String(slotNum).padStart(2, '0')}`;
+        ctx.fillStyle = '#EAE3D9';
+        ctx.font = '600 10px "JetBrains Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText(slotLabel, 18, 18);
+
+        ctx.fillStyle = slotNum % 2 === 1 ? '#E83B4A' : '#B18CF5';
+        ctx.font = '12px Georgia, serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('✦', w - 18, 16);
+
+        // Center etched seal badge
+        const cx = w / 2;
+        const cy = h / 2;
+        ctx.fillStyle = '#09070D';
+        ctx.fillRect(cx - 64, cy - 36, 128, 72);
+        ctx.strokeStyle = accentHex;
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(cx - 64, cy - 36, 128, 72);
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = slotNum % 2 === 1 ? '#E83B4A' : '#B18CF5';
+        ctx.font = '14px Georgia, serif';
+        ctx.fillText('✦', cx, cy - 18);
+
+        ctx.fillStyle = '#EAE3D9';
+        ctx.font = '700 12px "Cinzel", Georgia, serif';
+        ctx.fillText('SCRATCH', cx, cy + 2);
+        ctx.font = '600 10px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#ACA2AB';
+        ctx.fillText('TO REVEAL', cx, cy + 20);
+
+        // Bottom caption
+        ctx.fillStyle = '#ACA2AB';
+        ctx.font = '500 9px "JetBrains Mono", monospace';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText('RUB FOIL WITH CURSOR', cx, h - 18);
+
+        return true;
+      }
+
+      function attachScratchInteraction(cardEl, canvas, slotNum) {
+        let isDrawing = false;
+        let lastPt = null;
+        let moveCount = 0;
+        let revealed = false;
+
+        function completeReveal(originX, originY) {
+          if (revealed) return;
+          revealed = true;
+          cardEl.classList.add('is-revealed');
+          cardEl.classList.remove('is-scratching');
+          cardEl.setAttribute('aria-pressed', 'true');
+          updateScratchStatus();
+          if (typeof window.triggerComicPop === 'function') {
+            let x = originX;
+            let y = originY;
+            if (!x && !y) {
+              const r = cardEl.getBoundingClientRect();
+              x = r.left + r.width / 2;
+              y = r.top + 28;
+            }
+            window.triggerComicPop(x, y, 'REVEALED!', slotNum % 2 === 0);
+          }
+        }
+
+        function scratchAt(x, y) {
+          if (revealed) return;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          ctx.save();
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.globalCompositeOperation = 'destination-out';
+
+          if (!lastPt) {
+            lastPt = { x, y };
+          }
+          const dx = x - lastPt.x;
+          const dy = y - lastPt.y;
+          const dist = Math.hypot(dx, dy);
+          const steps = Math.max(1, Math.ceil(dist / 6));
+
+          for (let s = 0; s <= steps; s++) {
+            const px = lastPt.x + (dx * s) / steps;
+            const py = lastPt.y + (dy * s) / steps;
+            ctx.beginPath();
+            ctx.arc(px, py, 24, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Flaky coin-scratch edge specks
+            ctx.beginPath();
+            ctx.arc(px + (Math.random() - 0.5) * 26, py + (Math.random() - 0.5) * 26, 6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(px + (Math.random() - 0.5) * 26, py + (Math.random() - 0.5) * 26, 6, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.restore();
+          lastPt = { x, y };
+        }
+
+        function checkRevealProgress(originX, originY) {
+          if (revealed || canvas.width < 4 || canvas.height < 4) return;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+          try {
+            const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+            const stride = 16 * 4;
+            let total = 0;
+            let cleared = 0;
+            for (let i = 3; i < data.length; i += stride) {
+              total++;
+              if (data[i] < 40) cleared++;
+            }
+            if (total > 0 && cleared / total >= 0.42) {
+              completeReveal(originX, originY);
+            }
+          } catch (e) {}
+        }
+
+        function getLocalCoords(evt) {
+          const r = canvas.getBoundingClientRect();
+          return {
+            x: evt.clientX - r.left,
+            y: evt.clientY - r.top
+          };
+        }
+
+        canvas.addEventListener('pointerdown', (e) => {
+          if (revealed) return;
+          e.preventDefault();
+          isDrawing = true;
+          moveCount = 0;
+          lastPt = null;
+          cardEl.classList.add('is-scratching');
+          try {
+            canvas.setPointerCapture(e.pointerId);
+          } catch (err) {}
+          const pt = getLocalCoords(e);
+          scratchAt(pt.x, pt.y);
+          checkRevealProgress(e.clientX, e.clientY);
+        });
+
+        canvas.addEventListener('pointermove', (e) => {
+          if (!isDrawing || revealed) return;
+          e.preventDefault();
+          const pt = getLocalCoords(e);
+          scratchAt(pt.x, pt.y);
+          moveCount++;
+          if (moveCount % 6 === 0) {
+            checkRevealProgress(e.clientX, e.clientY);
+          }
+        });
+
+        const endStroke = (e) => {
+          if (!isDrawing) return;
+          isDrawing = false;
+          lastPt = null;
+          cardEl.classList.remove('is-scratching');
+          checkRevealProgress(e && e.clientX, e && e.clientY);
+        };
+
+        canvas.addEventListener('pointerup', endStroke);
+        canvas.addEventListener('pointercancel', endStroke);
+
+        cardEl.addEventListener('keydown', (e) => {
+          if (!revealed && (e.key === 'Enter' || e.key === ' ')) {
+            e.preventDefault();
+            completeReveal();
+          }
+        });
+
+        cardEl._isRevealed = () => revealed;
+        cardEl._paintFoil = () => {
+          if (revealed) return;
+          paintFoil(canvas, slotNum);
+        };
+        cardEl._reveal = () => completeReveal();
+        cardEl._reset = () => {
+          revealed = false;
+          isDrawing = false;
+          lastPt = null;
+          cardEl.classList.remove('is-revealed', 'is-scratching');
+          cardEl.setAttribute('aria-pressed', 'false');
+          paintFoil(canvas, slotNum);
+        };
+      }
+
+      window.renderExpertiseScratchDeck = function (domains) {
+        const grid = document.getElementById('expertiseScratchGrid') || document.querySelector('[data-cms-list="expertise.domains"]');
+        if (!grid) return;
+
+        const source = Array.isArray(domains) && domains.length ? domains : defaultDomains;
+        const ordered = derangeDomains(source);
+
+        grid.innerHTML = ordered.map((dom, i) => {
+          const slotNum = i + 1;
+          const numStr = String(slotNum).padStart(2, '0');
+          const title = escExpHtml(dom.title || 'Domain');
+          const desc = escExpHtml(dom.description || '');
+          const skillsHtml = (dom.skills || []).map((s) => `
+            <li class="flex items-start gap-2 text-[#EAE3D9]">
+              <span class="mt-1.5 size-1 shrink-0 bg-[var(--accent)]"></span>
+              <span>${escExpHtml(s)}</span>
+            </li>
+          `).join('');
+
+          return `
+            <div class="scratch-card" tabindex="0" role="button" aria-pressed="false" aria-label="Scratch card slot ${numStr}. Press Enter or rub foil to reveal domain.">
+              <div class="scratch-content">
+                <div>
+                  <div class="flex items-center justify-between border-b border-[#2A222E] pb-2.5">
+                    <span class="font-arcade-score text-[9px] text-[var(--accent)]">SLOT ${numStr}</span>
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-[var(--accent-alt)]">REVEALED ✦</span>
+                  </div>
+                  <h3 class="mt-3.5 font-display text-base font-bold text-[#EAE3D9] leading-snug">${title}</h3>
+                  <p class="mt-1.5 text-xs leading-relaxed text-[#ACA2AB]">
+                    ${desc}
+                  </p>
+                </div>
+                <ul class="mt-4 space-y-1.5 border-t border-[#2A222E] pt-3 text-xs">
+                  ${skillsHtml}
+                </ul>
+              </div>
+              <canvas class="scratch-canvas" aria-hidden="true"></canvas>
+            </div>
+          `;
+        }).join('');
+
+        if (window._expertiseResizeObserver) {
+          window._expertiseResizeObserver.disconnect();
+          window._expertiseResizeObserver = null;
+        }
+
+        const cards = Array.from(grid.querySelectorAll('.scratch-card'));
+        cards.forEach((cardEl, idx) => {
+          const canvas = cardEl.querySelector('.scratch-canvas');
+          if (canvas) {
+            attachScratchInteraction(cardEl, canvas, idx + 1);
+          }
+        });
+
+        updateScratchStatus();
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            cards.forEach((cardEl) => {
+              if (cardEl._paintFoil) cardEl._paintFoil();
+            });
+          });
+        });
+
+        if (typeof ResizeObserver === 'function') {
+          const ro = new ResizeObserver(() => {
+            cards.forEach((cardEl) => {
+              if (cardEl._isRevealed && !cardEl._isRevealed() && cardEl._paintFoil) {
+                cardEl._paintFoil();
+              }
+            });
+          });
+          cards.forEach((cardEl) => ro.observe(cardEl));
+          window._expertiseResizeObserver = ro;
+        }
+      };
+
+      window.revealAllExpertiseCards = function () {
+        const grid = document.getElementById('expertiseScratchGrid') || document.querySelector('[data-cms-list="expertise.domains"]');
+        if (!grid) return;
+        grid.querySelectorAll('.scratch-card').forEach((cardEl) => {
+          if (cardEl._reveal) cardEl._reveal();
+        });
+        updateScratchStatus();
+      };
+
+      window.resetExpertiseFoil = function () {
+        const grid = document.getElementById('expertiseScratchGrid') || document.querySelector('[data-cms-list="expertise.domains"]');
+        if (!grid) return;
+        grid.querySelectorAll('.scratch-card').forEach((cardEl) => {
+          if (cardEl._reset) cardEl._reset();
+        });
+        updateScratchStatus();
+      };
+
+      if (window.CMS && window.CMS_DATA && window.CMS_DATA.expertise && Array.isArray(window.CMS_DATA.expertise.domains)) {
+        window.renderExpertiseScratchDeck(window.CMS_DATA.expertise.domains);
+      } else {
+        window.renderExpertiseScratchDeck(window.CMS_EXPERTISE_DOMAINS || defaultDomains);
+      }
+    }
+
     // 4. Achievements: Roguelike 3-Card Power-Up Poker Draft + Inspector Modal
     const rogueHandEl = document.getElementById('rogueCardHand');
     const rogueTableEl = document.getElementById('rogueDraftTable');
