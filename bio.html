@@ -175,53 +175,113 @@
           <div class="dossier-backsheet-1" aria-hidden="true"></div>
           <div class="dossier-backsheet-2" aria-hidden="true"></div>
 
-          <!-- Top-Right Blooming Crimson Rose & Thorny Vine -->
-          <svg class="emo-rose emo-rose-tr" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-            <!-- Curved thorny stem -->
-            <path d="M16 14 C34 26, 48 42, 68 52 C82 60, 96 76, 102 104" stroke="#060508" stroke-width="6" stroke-linecap="round" />
-            <path d="M16 14 C34 26, 48 42, 68 52 C82 60, 96 76, 102 104" stroke="#3D223E" stroke-width="3" stroke-linecap="round" />
-            <!-- Sharp gothic thorns -->
-            <path d="M36 28 L30 37 L42 33 Z" fill="#27192C" stroke="#060508" stroke-width="1.3" />
-            <path d="M84 65 L94 61 L88 71 Z" fill="#27192C" stroke="#060508" stroke-width="1.3" />
-            <path d="M96 86 L87 91 L98 94 Z" fill="#27192C" stroke="#060508" stroke-width="1.3" />
-            <!-- Dark serrated leaves -->
-            <path d="M56 36 C42 22, 34 10, 44 5 C54 10, 62 22, 64 36 Z" fill="#27192C" stroke="#060508" stroke-width="1.8" />
-            <path d="M46 11 L58 32" stroke="#63546A" stroke-width="1.2" stroke-linecap="round" />
-            <path d="M82 54 C98 48, 112 52, 113 62 C102 68, 90 66, 80 58 Z" fill="#27192C" stroke="#060508" stroke-width="1.8" />
-            <path d="M107 58 L84 56" stroke="#63546A" stroke-width="1.2" stroke-linecap="round" />
-            <!-- Outer scalloped oxblood petals -->
-            <path d="M72 18 C86 16, 98 28, 94 42 C100 54, 90 70, 74 70 C58 74, 44 62, 48 48 C42 34, 54 18, 72 18 Z" fill="#5E0D17" stroke="#060508" stroke-width="2" />
-            <path d="M52 34 C56 20, 72 16, 84 24 C74 30, 62 32, 52 34 Z" fill="#7D111E" stroke="#060508" stroke-width="1.5" />
-            <path d="M92 38 C98 50, 88 66, 74 66 C78 54, 84 44, 92 38 Z" fill="#7D111E" stroke="#060508" stroke-width="1.5" />
-            <path d="M49 52 C48 64, 62 72, 74 68 C64 60, 56 56, 49 52 Z" fill="#7D111E" stroke="#060508" stroke-width="1.5" />
-            <!-- Middle crimson velvet petals -->
-            <path d="M72 26 C84 27, 90 38, 86 50 C82 60, 66 63, 57 54 C50 45, 56 27, 72 26 Z" fill="#A81626" stroke="#060508" stroke-width="1.8" />
-            <path d="M60 36 C68 28, 82 30, 84 42 C76 40, 66 40, 60 36 Z" fill="#D62839" stroke="#060508" stroke-width="1.4" />
-            <path d="M58 48 C63 59, 77 60, 84 50 C76 52, 66 52, 58 48 Z" fill="#C41E30" stroke="#060508" stroke-width="1.4" />
-            <!-- Inner rose curl & bright crimson highlight -->
-            <path d="M72 34 C79 34, 82 42, 78 48 C74 53, 65 51, 63 45 C62 39, 67 34, 72 34 Z" fill="#E83B4A" stroke="#060508" stroke-width="1.6" />
-            <path d="M70 39 C74 38, 76 42, 73 45 C70 47, 67 44, 68 41" stroke="#060508" stroke-width="1.5" stroke-linecap="round" />
-            <!-- Subtle bone-rose rim highlights -->
-            <path d="M63 29 C69 26, 77 27, 81 31" stroke="#F4C6CB" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
-            <path d="M67 36 C71 34, 76 35, 78 39" stroke="#F4C6CB" stroke-width="1.1" stroke-linecap="round" opacity="0.9" />
+          <!-- Shared Woodcut Gothic Rose, Bud & Leaf SVG Definitions -->
+          <svg aria-hidden="true" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none">
+            <defs>
+              <g id="woodcutLeaf">
+                <path d="M0 0 C8 -10, 20 -13, 34 -4 C24 8, 12 10, 0 0 Z" fill="#1F1526" stroke="#060508" stroke-width="1.8" stroke-linejoin="round" />
+                <path d="M2 -1 C10 -10, 21 -12, 33 -4 C23 -3, 12 -2, 2 -1 Z" fill="#C8BCD0" opacity="0.88" />
+                <path d="M8 -2 C15 -7, 23 -8, 31 -4 C22 -3, 14 -2, 8 -2 Z" fill="#EAE3D9" opacity="0.72" />
+                <path d="M1 0 C11 -2, 22 -3, 32 -4" stroke="#060508" stroke-width="1.5" stroke-linecap="round" fill="none" />
+                <path d="M10 -1 L15 -7 M17 -2 L22 -7 M24 -3 L28 -6 M12 0 L17 4 M19 -1 L24 3" stroke="#060508" stroke-width="1.1" stroke-linecap="round" fill="none" />
+              </g>
+              <g id="woodcutBud">
+                <path d="M-8 10 C-10 2, -6 -6, 0 -10 C6 -6, 10 2, 8 10 Z" fill="#24162A" stroke="#060508" stroke-width="1.8" stroke-linejoin="round" />
+                <path d="M-9 5 C-12 -3, -8 -14, 0 -18 C8 -14, 12 -3, 9 5 C4 9, -4 9, -9 5 Z" fill="#6B0F1A" stroke="#060508" stroke-width="1.9" />
+                <path d="M-5 3 C-7 -5, -4 -14, 2 -17 C7 -13, 8 -3, 5 3 C2 6, -2 6, -5 3 Z" fill="#B01828" stroke="#060508" stroke-width="1.6" />
+                <path d="M-2 -15 C2 -17, 6 -13, 4 -5 C1 -2, -3 -5, -2 -15 Z" fill="#EAE3D9" stroke="#060508" stroke-width="1.3" />
+                <path d="M-7 8 C-11 2, -13 -3, -9 -6 C-6 -1, -5 4, -3 8" fill="#1F1526" stroke="#060508" stroke-width="1.4" />
+                <path d="M7 8 C11 2, 13 -3, 9 -6 C6 -1, 5 4, 3 8" fill="#1F1526" stroke="#060508" stroke-width="1.4" />
+              </g>
+              <g id="woodcutRose">
+                <!-- Outer sculpted gothic petals with bone-silver rim curls -->
+                <path d="M-4 -35 C12 -38, 28 -28, 33 -12 C38 2, 34 20, 20 30 C6 38, -16 36, -28 24 C-38 12, -38 -8, -28 -22 C-22 -30, -13 -34, -4 -35 Z" fill="#1A1120" stroke="#060508" stroke-width="2.4" stroke-linejoin="round" />
+                <path d="M-26 -20 C-18 -34, 4 -38, 20 -28 C12 -22, 0 -22, -12 -24 C-19 -24, -23 -22, -26 -20 Z" fill="#4A101C" stroke="#060508" stroke-width="2" />
+                <path d="M-22 -22 C-13 -31, 4 -34, 17 -27 C8 -25, -4 -26, -16 -23 Z" fill="#EAE3D9" stroke="#060508" stroke-width="1.2" />
+                <path d="M22 -25 C36 -14, 38 8, 26 24 C24 12, 26 -2, 22 -14 Z" fill="#5E0F1B" stroke="#060508" stroke-width="2" />
+                <path d="M25 -20 C34 -9, 34 9, 25 21 C26 10, 27 -4, 24 -15 Z" fill="#C8BCD0" stroke="#060508" stroke-width="1.1" />
+                <path d="M24 24 C10 38, -16 38, -28 23 C-16 25, -2 25, 12 22 Z" fill="#4A101C" stroke="#060508" stroke-width="2" />
+                <path d="M20 26 C7 35, -13 34, -24 23 C-13 27, 2 28, 15 24 Z" fill="#EAE3D9" stroke="#060508" stroke-width="1.1" />
+                <path d="M-30 20 C-38 6, -36 -14, -24 -24 C-23 -12, -25 2, -26 14 Z" fill="#5E0F1B" stroke="#060508" stroke-width="2" />
+                <path d="M-29 14 C-34 2, -32 -12, -24 -20 C-25 -10, -26 2, -26 10 Z" fill="#C8BCD0" stroke="#060508" stroke-width="1.1" />
+                <!-- Middle folded crimson-oxblood & silver petals -->
+                <path d="M-18 -14 C-8 -26, 14 -26, 22 -12 C27 0, 20 18, 6 22 C-8 26, -22 16, -23 2 C-24 -6, -21 -11, -18 -14 Z" fill="#7B1321" stroke="#060508" stroke-width="2.1" />
+                <path d="M-16 -13 C-6 -24, 13 -23, 20 -11 C11 -14, -3 -16, -15 -10 Z" fill="#EAE3D9" stroke="#060508" stroke-width="1.3" />
+                <path d="M19 -11 C25 2, 18 18, 4 21 C10 11, 13 0, 15 -8 Z" fill="#A81B2C" stroke="#060508" stroke-width="1.8" />
+                <path d="M-21 4 C-20 18, -4 25, 10 20 C0 16, -10 12, -17 4 Z" fill="#991828" stroke="#060508" stroke-width="1.8" />
+                <path d="M-18 7 C-14 18, -2 22, 8 19 C0 17, -9 13, -15 6 Z" fill="#EAE3D9" opacity="0.9" />
+                <!-- Inner curled heart & spiral -->
+                <path d="M-11 -6 C-4 -16, 11 -14, 14 -2 C16 8, 6 16, -4 14 C-13 12, -16 1, -11 -6 Z" fill="#261729" stroke="#060508" stroke-width="2" />
+                <path d="M-10 -5 C-3 -14, 10 -12, 12 -2 C5 -7, -4 -7, -10 -3 Z" fill="#EAE3D9" stroke="#060508" stroke-width="1.3" />
+                <path d="M11 -2 C13 7, 5 14, -4 12 C2 7, 6 2, 8 -2 Z" fill="#B61E2F" stroke="#060508" stroke-width="1.5" />
+                <path d="M-5 -1 C-1 -7, 7 -6, 7 1 C7 6, 0 8, -4 5 C-7 3, -7 -1, -5 -1 Z" fill="#E83B4A" stroke="#060508" stroke-width="1.7" />
+                <path d="M-2 -1 C1 -4, 5 -2, 4 2 C2 4, -2 3, -2 0" stroke="#060508" stroke-width="1.8" stroke-linecap="round" fill="none" />
+                <path d="M-4 -2 C-1 -6, 5 -5, 6 -1" stroke="#EAE3D9" stroke-width="1.3" stroke-linecap="round" fill="none" />
+              </g>
+            </defs>
           </svg>
 
-          <!-- Bottom-Left Crimson Rosebud & Thorny Vine -->
-          <svg class="emo-rose emo-rose-bl" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-            <!-- Curved thorny stem -->
-            <path d="M12 18 C16 42, 28 62, 46 74 C60 83, 76 88, 92 88" stroke="#060508" stroke-width="5.5" stroke-linecap="round" />
-            <path d="M12 18 C16 42, 28 62, 46 74 C60 83, 76 88, 92 88" stroke="#3D223E" stroke-width="2.6" stroke-linecap="round" />
-            <!-- Thorns -->
-            <path d="M18 44 L10 49 L21 51 Z" fill="#27192C" stroke="#060508" stroke-width="1.2" />
-            <path d="M64 83 L69 92 L72 84 Z" fill="#27192C" stroke="#060508" stroke-width="1.2" />
-            <!-- Leaves -->
-            <path d="M22 52 C8 54, 4 66, 12 72 C22 72, 28 62, 26 52 Z" fill="#27192C" stroke="#060508" stroke-width="1.7" />
-            <path d="M48 72 C52 58, 64 52, 70 60 C66 70, 56 76, 48 72 Z" fill="#27192C" stroke="#060508" stroke-width="1.7" />
-            <!-- Crimson rosebud -->
-            <path d="M26 42 C34 32, 48 36, 52 48 C54 59, 44 68, 32 64 C22 60, 20 49, 26 42 Z" fill="#6B0F1A" stroke="#060508" stroke-width="1.9" />
-            <path d="M30 43 C38 37, 47 42, 47 52 C43 58, 33 59, 28 52 C27 48, 28 45, 30 43 Z" fill="#B01828" stroke="#060508" stroke-width="1.6" />
-            <path d="M34 45 C39 42, 44 46, 42 52 C39 55, 33 54, 32 49 C32 47, 33 46, 34 45 Z" fill="#E83B4A" stroke="#060508" stroke-width="1.4" />
-            <path d="M34 45 C37 43, 41 44, 42 47" stroke="#F4C6CB" stroke-width="1.1" stroke-linecap="round" opacity="0.85" />
+          <!-- Top-Right Lush Woodcut Rose Cluster Garland -->
+          <svg class="emo-rose emo-rose-tr" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+            <!-- Twisting double thorny stem -->
+            <path d="M36 22 C84 20, 142 28, 172 52 C196 72, 198 134, 194 198" stroke="#060508" stroke-width="7.5" stroke-linecap="round" />
+            <path d="M36 22 C84 20, 142 28, 172 52 C196 72, 198 134, 194 198" stroke="#2D1E32" stroke-width="3.6" stroke-linecap="round" />
+            <path d="M58 26 C104 34, 148 38, 170 62 C188 86, 188 128, 186 170" stroke="#060508" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M58 26 C104 34, 148 38, 170 62 C188 86, 188 128, 186 170" stroke="#C8BCD0" stroke-width="1.4" stroke-linecap="round" opacity="0.7" />
+            <!-- 7 Sharp thorns -->
+            <path d="M54 22 L47 13 L61 20 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
+            <path d="M78 24 L84 35 L86 24 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
+            <path d="M128 30 L124 20 L135 28 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
+            <path d="M180 76 L191 72 L183 83 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
+            <path d="M192 104 L182 109 L192 112 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
+            <path d="M195 148 L205 144 L196 156 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
+            <path d="M193 176 L184 182 L194 185 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
+            <!-- 6 Veined woodcut leaves -->
+            <use href="#woodcutLeaf" transform="translate(88, 28) rotate(-145) scale(1.05)" />
+            <use href="#woodcutLeaf" transform="translate(128, 36) rotate(-42) scale(1.1)" />
+            <use href="#woodcutLeaf" transform="translate(154, 72) rotate(138) scale(1.0)" />
+            <use href="#woodcutLeaf" transform="translate(182, 92) rotate(22) scale(1.08)" />
+            <use href="#woodcutLeaf" transform="translate(184, 150) rotate(148) scale(0.95)" />
+            <use href="#woodcutLeaf" transform="translate(194, 168) rotate(56) scale(0.9)" />
+            <!-- 3 Clustered roses & trailing bud -->
+            <use href="#woodcutRose" transform="translate(106, 36) rotate(-22) scale(0.76)" />
+            <use href="#woodcutRose" transform="translate(162, 54) rotate(10) scale(1.12)" />
+            <use href="#woodcutBud" transform="translate(186, 128) rotate(118) scale(0.95)" />
+          </svg>
+
+          <!-- Bottom-Left Sweeping Woodcut Rose Garland (Photo 2 Frame) -->
+          <svg class="emo-rose emo-rose-bl" viewBox="0 0 260 260" fill="none" aria-hidden="true">
+            <!-- Thick twisting double thorny vine sweeping left & bottom -->
+            <path d="M28 30 C24 94, 28 164, 48 206 C68 232, 146 232, 236 224" stroke="#060508" stroke-width="8" stroke-linecap="round" />
+            <path d="M28 30 C24 94, 28 164, 48 206 C68 232, 146 232, 236 224" stroke="#2D1E32" stroke-width="3.8" stroke-linecap="round" />
+            <path d="M38 56 C42 114, 40 164, 62 198 C92 222, 164 218, 218 214" stroke="#060508" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M38 56 C42 114, 40 164, 62 198 C92 222, 164 218, 218 214" stroke="#C8BCD0" stroke-width="1.5" stroke-linecap="round" opacity="0.72" />
+            <!-- 10 Sharp thorns along vine -->
+            <path d="M28 74 L17 69 L27 81 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
+            <path d="M30 98 L40 93 L31 105 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
+            <path d="M28 152 L17 148 L27 160 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
+            <path d="M34 176 L44 170 L36 182 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
+            <path d="M84 223 L78 234 L91 225 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
+            <path d="M104 226 L108 216 L112 226 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
+            <path d="M156 227 L150 238 L163 228 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
+            <path d="M174 224 L178 214 L182 224 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
+            <path d="M196 223 L202 233 L205 222 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
+            <path d="M222 220 L230 212 L226 224 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
+            <!-- 8 Veined woodcut leaves -->
+            <use href="#woodcutLeaf" transform="translate(30, 86) rotate(-135) scale(1.05)" />
+            <use href="#woodcutLeaf" transform="translate(42, 102) rotate(-32) scale(0.95)" />
+            <use href="#woodcutLeaf" transform="translate(30, 166) rotate(-142) scale(1.1)" />
+            <use href="#woodcutLeaf" transform="translate(64, 174) rotate(-42) scale(1.05)" />
+            <use href="#woodcutLeaf" transform="translate(94, 224) rotate(138) scale(1.0)" />
+            <use href="#woodcutLeaf" transform="translate(154, 218) rotate(-36) scale(1.1)" />
+            <use href="#woodcutLeaf" transform="translate(178, 226) rotate(42) scale(1.0)" />
+            <use href="#woodcutLeaf" transform="translate(216, 216) rotate(-52) scale(0.92)" />
+            <!-- 5 Staggered gothic roses & buds -->
+            <use href="#woodcutBud" transform="translate(36, 56) rotate(-145) scale(0.85)" />
+            <use href="#woodcutRose" transform="translate(38, 126) rotate(18) scale(0.84)" />
+            <use href="#woodcutRose" transform="translate(54, 206) rotate(-12) scale(1.15)" />
+            <use href="#woodcutRose" transform="translate(126, 222) rotate(-28) scale(0.66)" />
+            <use href="#woodcutBud" transform="translate(206, 214) rotate(-32) scale(0.95)" />
           </svg>
 
           <div class="dossier-card overflow-hidden rounded-[2px]">
