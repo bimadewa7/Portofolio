@@ -2014,11 +2014,97 @@
         }
       }
 
+      let activeSlideIdx = 0;
+      let suppressSlideClickUntil = 0;
+
+      function syncMobileCarousel() {
+        const grid = document.getElementById('expertiseScratchGrid') || document.querySelector('[data-cms-list="expertise.domains"]');
+        if (!grid) return;
+        const cards = Array.from(grid.querySelectorAll('.veil-card'));
+        const n = cards.length;
+        if (!n) return;
+        if (activeSlideIdx < 0 || activeSlideIdx >= n) activeSlideIdx = 0;
+
+        cards.forEach((cardEl, idx) => {
+          cardEl.classList.remove('is-slide-active', 'is-slide-prev', 'is-slide-next', 'is-slide-hidden');
+          const rel = (idx - activeSlideIdx + n) % n;
+          if (rel === 0) {
+            cardEl.classList.add('is-slide-active');
+          } else if (n === 2) {
+            cardEl.classList.add(idx < activeSlideIdx ? 'is-slide-prev' : 'is-slide-next');
+          } else if (n >= 3) {
+            if (rel === n - 1) cardEl.classList.add('is-slide-prev');
+            else if (rel === 1) cardEl.classList.add('is-slide-next');
+            else cardEl.classList.add('is-slide-hidden');
+          }
+        });
+
+        const dotsWrap = document.getElementById('expertiseCarouselDots');
+        if (dotsWrap) {
+          dotsWrap.querySelectorAll('.veil-carousel-dot').forEach((dotEl, idx) => {
+            const isAct = idx === activeSlideIdx;
+            dotEl.classList.toggle('is-active', isAct);
+            dotEl.setAttribute('aria-current', isAct ? 'true' : 'false');
+          });
+        }
+      }
+
+      window.stepExpertiseSlide = function (step) {
+        const grid = document.getElementById('expertiseScratchGrid') || document.querySelector('[data-cms-list="expertise.domains"]');
+        if (!grid) return;
+        const n = grid.querySelectorAll('.veil-card').length;
+        if (!n) return;
+        activeSlideIdx = (activeSlideIdx + step + n) % n;
+        syncMobileCarousel();
+      };
+
+      window.jumpExpertiseSlide = function (idx) {
+        const grid = document.getElementById('expertiseScratchGrid') || document.querySelector('[data-cms-list="expertise.domains"]');
+        if (!grid) return;
+        const n = grid.querySelectorAll('.veil-card').length;
+        if (!n) return;
+        activeSlideIdx = ((idx % n) + n) % n;
+        syncMobileCarousel();
+      };
+
+      function bindMobileCarouselSwipe(grid) {
+        if (!grid || grid._swipeBound) return;
+        grid._swipeBound = true;
+        let startX = 0;
+        let startY = 0;
+        let tracking = false;
+
+        grid.addEventListener('pointerdown', (e) => {
+          if (window.innerWidth >= 640) return;
+          if (e.button !== 0 && e.pointerType === 'mouse') return;
+          if (!e.target.closest('.veil-card.is-slide-active')) return;
+          startX = e.clientX;
+          startY = e.clientY;
+          tracking = true;
+        });
+
+        grid.addEventListener('pointerup', (e) => {
+          if (!tracking) return;
+          tracking = false;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+            suppressSlideClickUntil = Date.now() + 260;
+            window.stepExpertiseSlide(dx < 0 ? 1 : -1);
+          }
+        });
+
+        grid.addEventListener('pointercancel', () => {
+          tracking = false;
+        });
+      }
+
       window.renderExpertiseScratchDeck = function (domains) {
         const grid = document.getElementById('expertiseScratchGrid') || document.querySelector('[data-cms-list="expertise.domains"]');
         if (!grid) return;
 
         const source = Array.isArray(domains) && domains.length ? domains : defaultDomains;
+        if (activeSlideIdx >= source.length) activeSlideIdx = 0;
 
         grid.innerHTML = source.map((dom, i) => {
           const slotNum = i + 1;
@@ -2049,12 +2135,24 @@
                   ${skillsHtml}
                 </ul>
                 <div class="veil-curtain" aria-hidden="true">
-                  <span class="veil-seal-pill">✦ TAP TO UNVEIL</span>
+                  <span class="veil-seal-pill">✦ TAP FOIL TO UNVEIL</span>
                 </div>
               </div>
             </div>
           `;
         }).join('');
+
+        const dotsWrap = document.getElementById('expertiseCarouselDots');
+        if (dotsWrap) {
+          dotsWrap.innerHTML = source.map((dom, i) => {
+            const numStr = String(i + 1).padStart(2, '0');
+            return `
+              <button type="button" class="veil-carousel-dot" onclick="jumpExpertiseSlide(${i})" aria-label="Go to domain ${numStr}">
+                <span class="veil-carousel-dot-bar"></span>
+              </button>
+            `;
+          }).join('');
+        }
 
         if (window._expertiseResizeObserver) {
           window._expertiseResizeObserver.disconnect();
@@ -2083,6 +2181,11 @@
           });
 
           cardEl.addEventListener('click', (e) => {
+            if (Date.now() < suppressSlideClickUntil) return;
+            if (window.innerWidth < 640 && !cardEl.classList.contains('is-slide-active')) {
+              window.jumpExpertiseSlide(idx);
+              return;
+            }
             const nextState = !cardEl.classList.contains('is-unveiled');
             setCardUnveiled(cardEl, nextState, e.clientX, e.clientY, slotNum);
             updateScratchStatus();
@@ -2098,6 +2201,8 @@
           });
         });
 
+        bindMobileCarouselSwipe(grid);
+        syncMobileCarousel();
         updateScratchStatus();
       };
 

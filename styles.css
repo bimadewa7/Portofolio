@@ -556,7 +556,7 @@ a.nav-link.is-active::after {
 }
 
 /* Universal Interactive Button Hover Effects */
-button:not(.poker-card):not(.dossier-card):not(.dossier-list-row):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame):not(#musicBoxRoot button):not(:disabled) {
+button:not(.poker-card):not(.dossier-card):not(.dossier-list-row):not(.veil-carousel-dot):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame):not(#musicBoxRoot button):not(:disabled) {
   transition: transform 0.16s var(--ease-editorial), box-shadow 0.16s var(--ease-editorial), border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
 }
 
@@ -578,7 +578,7 @@ button:not(.poker-card):not(.dossier-card):not(.dossier-list-row):not(.arcana-ti
     transform: translate3d(280%, 0, 0) skewX(-22deg);
   }
 
-  button:not(.poker-card):not(.dossier-card):not(.dossier-list-row):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame):not(#musicBoxRoot button):not(:disabled):hover {
+  button:not(.poker-card):not(.dossier-card):not(.dossier-list-row):not(.veil-carousel-dot):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame):not(#musicBoxRoot button):not(:disabled):hover {
     transform: translate3d(-1px, -2px, 0);
     border-color: #CFC9C2;
     box-shadow: 3px 3px 0 var(--accent-solid);
@@ -589,7 +589,7 @@ button:not(.poker-card):not(.dossier-card):not(.dossier-list-row):not(.arcana-ti
     box-shadow: 4px 4px 0 var(--accent-alt-solid);
   }
 
-  button:not(.poker-card):not(.dossier-card):not(.dossier-list-row):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame):not(#musicBoxRoot button):not(:disabled):active {
+  button:not(.poker-card):not(.dossier-card):not(.dossier-list-row):not(.veil-carousel-dot):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame):not(#musicBoxRoot button):not(:disabled):active {
     transform: translate3d(1px, 1px, 0);
     box-shadow: 1px 1px 0 var(--accent-solid);
   }
@@ -1912,8 +1912,19 @@ footer a:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px dashed rgba(207, 201, 194, 0.22);
-  background: radial-gradient(circle 88px at var(--spot-x, 50%) var(--spot-y, 50%), rgba(17, 11, 14, 0.28) 0%, rgba(9, 8, 12, 0.92) 72%);
+  border: 1.5px solid rgba(207, 201, 194, 0.28);
+  box-shadow: inset 0 0 0 2px rgba(4, 4, 5, 0.65), inset 0 0 0 3px rgba(217, 70, 84, 0.35);
+  background-color: #242029;
+  background-image:
+    radial-gradient(circle 96px at var(--spot-x, 50%) var(--spot-y, 50%), rgba(228, 223, 217, 0.18) 0%, transparent 70%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(207, 201, 194, 0.09) 0 1px,
+      transparent 1px 6px,
+      rgba(4, 4, 5, 0.24) 6px 7px,
+      transparent 7px 12px
+    ),
+    linear-gradient(135deg, #28242E 0%, #403A48 22%, #1D1A22 46%, #36313E 68%, #17141B 86%, #2D2834 100%);
   transition: opacity 0.45s var(--ease-editorial), transform 0.45s var(--ease-editorial);
 }
 
@@ -1951,6 +1962,70 @@ footer a:hover {
   .veil-skills-zone {
     min-height: 4.75rem;
   }
+  #expertiseScratchGrid.is-mobile-carousel {
+    position: relative;
+    display: block;
+    margin-inline: -1.25rem;
+    padding: 0.25rem 0 0.75rem;
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+  #expertiseScratchGrid.is-mobile-carousel .veil-card {
+    width: 78%;
+    transition: transform 0.36s var(--ease-editorial), opacity 0.32s ease, border-color 0.2s ease;
+  }
+  #expertiseScratchGrid.is-mobile-carousel .veil-card.is-slide-active {
+    position: relative;
+    margin-inline: auto;
+    z-index: 20;
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  #expertiseScratchGrid.is-mobile-carousel .veil-card.is-slide-prev {
+    position: absolute;
+    top: 0.25rem;
+    left: 50%;
+    z-index: 10;
+    opacity: 0.48;
+    transform: translate3d(-150%, 0, 0) scale(0.92);
+  }
+  #expertiseScratchGrid.is-mobile-carousel .veil-card.is-slide-next {
+    position: absolute;
+    top: 0.25rem;
+    left: 50%;
+    z-index: 10;
+    opacity: 0.48;
+    transform: translate3d(50%, 0, 0) scale(0.92);
+  }
+  #expertiseScratchGrid.is-mobile-carousel .veil-card.is-slide-hidden {
+    display: none;
+  }
+}
+
+.veil-carousel-dot {
+  min-width: 32px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.veil-carousel-dot-bar {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #46404D;
+  transition: width 0.28s var(--ease-editorial), background-color 0.2s ease;
+}
+
+.veil-carousel-dot.is-active .veil-carousel-dot-bar {
+  width: 24px;
+  background: var(--accent);
 }
 
 /* Achievements: Gothic Dossier Deck & Editorial Archive List */

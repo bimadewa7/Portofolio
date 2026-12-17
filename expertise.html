@@ -134,9 +134,9 @@
         </div>
       </div>
 
-      <!-- 2x2 Ink-Bleed / Seal Unveil Domain Deck -->
-      <div id="expertiseScratchGrid" class="grid gap-5 sm:grid-cols-2" data-cms-list="expertise.domains">
-        <div class="veil-card" tabindex="0" role="button" aria-pressed="false">
+      <!-- 2x2 Ink-Bleed / Seal Unveil Domain Deck (Mobile Swipe-Loop Carousel) -->
+      <div id="expertiseScratchGrid" class="is-mobile-carousel grid gap-5 sm:grid-cols-2" data-cms-list="expertise.domains">
+        <div class="veil-card is-slide-active" tabindex="0" role="button" aria-pressed="false">
           <div>
             <div class="flex items-center justify-between border-b border-[#1F1C22] pb-2.5">
               <span class="font-arcade-score text-[9px] text-[var(--accent)]">DOMAIN 01</span>
@@ -154,10 +154,15 @@
               <li class="flex items-start gap-2 text-[#CFC9C2]"><span class="mt-1.5 size-1 shrink-0 bg-[var(--accent)]"></span><span>Data reconciliation</span></li>
             </ul>
             <div class="veil-curtain" aria-hidden="true">
-              <span class="veil-seal-pill">✦ TAP TO UNVEIL</span>
+              <span class="veil-seal-pill">✦ TAP FOIL TO UNVEIL</span>
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- Mobile Swipe-Loop Pagination Dots -->
+      <div id="expertiseCarouselDots" class="mt-2 flex items-center justify-center gap-1 sm:hidden" role="group" aria-label="Skill domain slides">
+        <!-- Populated dynamically by music-player.js -->
       </div>
     </section>
 
