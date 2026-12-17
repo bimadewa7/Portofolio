@@ -1,5 +1,5 @@
 /**
- * Bima Arya Dewa — Editorial Continuous Music Box & Seamless SPA Engine
+ * Bima Arya Dewa: Editorial Continuous Music Box & Seamless SPA Engine
  * Provides nonstop background audio across all pages, shuffle, pause, skip,
  * progress scrubber, volume, playlist drawer, and state persistence.
  */
@@ -384,19 +384,19 @@
         animation-play-state: paused !important;
       }
 
-      /* Animated equalizer bars — monochrome */
+      /* Animated equalizer bars */
       .mb-eq-bar {
         width: 3px;
-        border-radius: 2px;
-        background-color: #F2F2F0;
+        border-radius: 1px;
+        background-color: var(--accent, #F05252);
         transition: height 0.15s ease;
       }
       .mb-eq-active .mb-eq-bar:nth-child(1) { animation: mb-equalizer-1 0.75s ease-in-out infinite; }
       .mb-eq-active .mb-eq-bar:nth-child(2) { animation: mb-equalizer-2 0.65s ease-in-out infinite; }
-      .mb-eq-active .mb-eq-bar:nth-child(3) { animation:  mb-equalizer-3 0.85s ease-in-out infinite; }
+      .mb-eq-active .mb-eq-bar:nth-child(3) { animation: mb-equalizer-3 0.85s ease-in-out infinite; }
       .mb-eq-active .mb-eq-bar:nth-child(4) { animation: mb-equalizer-4 0.70s ease-in-out infinite; }
 
-      /* Vinyl Grooves — dark monochrome concentric rings */
+      /* Vinyl Grooves: concentric dark rings */
       .vinyl-record {
         background: radial-gradient(
           circle,
@@ -407,19 +407,19 @@
           #1E1E20 23%,
           #0F0F11 38%,
           #1A1A1C 39%,
-          #0B0B0C 55%,
+          #070709 55%,
           #181818 56%,
-          #0B0B0C 72%,
+          #070709 72%,
           #161618 73%,
-          #0B0B0C 100%
+          #070709 100%
         );
-        box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(255,255,255,0.08);
+        box-shadow: 0 10px 28px -5px rgba(0, 0, 0, 0.85), inset 0 0 0 1px rgba(255,255,255,0.12);
       }
       .vinyl-sheen {
         background: linear-gradient(135deg, rgba(255,255,255,0.14) 0%, transparent 40%, rgba(255,255,255,0.06) 60%, transparent 100%);
       }
 
-      /* Scrubber range styling — monochrome */
+      /* Scrubber range styling */
       input[type=range].mb-range {
         -webkit-appearance: none;
         appearance: none;
@@ -430,46 +430,47 @@
         -webkit-appearance: none;
         height: 14px;
         width: 14px;
-        border-radius: 50%;
-        background: #F2F2F0;
-        border: 2px solid #0B0B0C;
-        box-shadow: 0 1px 6px rgba(0,0,0,0.6);
+        border-radius: 2px;
+        background: var(--accent, #F05252);
+        border: 2px solid #070709;
         cursor: pointer;
         transition: transform 0.1s;
       }
       input[type=range].mb-range:hover::-webkit-slider-thumb {
-        transform: scale(1.25);
+        transform: scale(1.2);
       }
       input[type=range].mb-range::-moz-range-thumb {
         height: 14px;
         width: 14px;
-        border-radius: 50%;
-        background: #F2F2F0;
-        border: 2px solid #0B0B0C;
+        border-radius: 2px;
+        background: var(--accent, #F05252);
+        border: 2px solid #070709;
         cursor: pointer;
       }
 
-      /* Floating music box glow */
-      #musicBoxRoot {
-        filter: drop-shadow(0 8px 32px rgba(0,0,0,0.7));
-      }
-
-      /* Solid Opaque Music Box Styles (Non-transparent) */
+      /* Solid Opaque Music Box Styles */
       #mbExpandedCard {
-        background: #141416 !important;
-        background-color: #141416 !important;
+        background: var(--bg-surface, #111114) !important;
+        background-color: var(--bg-surface, #111114) !important;
         opacity: 1 !important;
-        box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.12) !important;
+        border-color: var(--border-interactive, #5E5B66) !important;
+        box-shadow: 0 24px 55px -10px rgba(0, 0, 0, 0.92) !important;
       }
       #mbMiniDock {
-        background: #141416 !important;
-        background-color: #141416 !important;
+        background: var(--bg-surface, #111114) !important;
+        background-color: var(--bg-surface, #111114) !important;
         opacity: 1 !important;
-        box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.1) !important;
+        border-color: var(--border-interactive, #5E5B66) !important;
+        box-shadow: 0 14px 32px -6px rgba(0, 0, 0, 0.9) !important;
       }
       #mbPlaylistDrawer {
-        background: #111113 !important;
-        background-color: #111113 !important;
+        background: var(--bg-plum, #17131D) !important;
+        background-color: var(--bg-plum, #17131D) !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .mb-spinning, .mb-eq-bar {
+          animation: none !important;
+        }
       }
 
       /* --- Navigation-flash fix ---
@@ -507,15 +508,10 @@
         pointer-events: none !important;
       }
 
-      /* --- Stable nav active-state (independent of Tailwind's runtime JIT) ---
-         updateActiveNavLinks() used to overwrite the whole className string on
-         every <a>. Any brand-new utility combination has to be compiled by the
-         Tailwind CDN script on the fly, which can paint one frame unstyled.
-         These two plain-CSS classes are always present from the first full
-         page load, so toggling them never requires new compilation. */
-      a.nav-link { color: #9A9A9E; transition: color .15s ease; }
-      a.nav-link:hover { color: #F2F2F0; }
-      a.nav-link.is-active { color: #F2F2F0; font-weight: 500; }
+      /* --- Stable nav active-state (independent of Tailwind's runtime JIT) --- */
+      a.nav-link { color: var(--text-muted, #A8A6AE); transition: color .15s ease; }
+      a.nav-link:hover { color: var(--text-primary, #F2F0EB); }
+      a.nav-link.is-active { color: var(--text-primary, #F2F0EB); font-weight: 600; }
     `;
     document.head.appendChild(style);
   }
@@ -526,37 +522,36 @@
     // Main root container
     const root = document.createElement('div');
     root.id = 'musicBoxRoot';
-    root.className = 'fixed bottom-6 right-6 z-50 select-none font-sans text-foreground';
+    root.className = 'fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 select-none font-sans text-foreground';
 
     root.innerHTML = `
       <!-- ================= 1. RESUME TOAST (IF AUTOPLAY BLOCKED) ================= -->
       <div id="mbResumeToast" class="hidden mb-3 transform transition-all duration-300">
-        <button id="mbResumeBtn" class="flex items-center gap-2.5 rounded-full border border-white/20 bg-[#141416] px-4 py-2.5 text-xs font-semibold text-[#F2F2F0] shadow-lg hover:bg-[#1C1C1E] transition-colors">
-          <span class="size-2 rounded-full bg-[#F2F2F0] animate-ping"></span>
-          <span>Click to resume audio 🎵</span>
+        <button id="mbResumeBtn" type="button" class="flex min-h-[44px] items-center gap-2.5 rounded-[2px] border border-[var(--accent)] bg-[#111114] px-4 py-2.5 text-xs font-semibold text-[#F2F0EB] hover:bg-[#17131D] transition-colors">
+          <span class="font-mono text-[10px] uppercase tracking-wider text-[var(--accent)]">PLAY</span>
+          <span>Click to resume audio</span>
         </button>
       </div>
 
       <!-- ================= 2. COLLAPSED MINI DOCK ================= -->
-      <div id="mbMiniDock" class="flex items-center gap-3 rounded-full border border-[#2E2E30] p-2 pr-4 transition-all duration-300 hover:border-white/20" style="background: #141416 !important; background-color: #141416 !important; opacity: 1 !important;">
+      <div id="mbMiniDock" class="flex items-center gap-2.5 rounded-[2px] border border-[#5E5B66] p-2 pr-3 transition-all duration-200 hover:border-[#F2F0EB]" style="background: #111114 !important; opacity: 1 !important;">
         
         <!-- Vinyl disc avatar (click to expand) -->
-        <button id="mbExpandBtn" type="button" aria-label="Expand Music Box" class="group relative flex size-11 items-center justify-center rounded-full overflow-hidden focus:outline-none">
+        <button id="mbExpandBtn" type="button" aria-label="Expand Music Box" class="group relative flex size-11 shrink-0 items-center justify-center rounded-full overflow-hidden">
           <div id="mbMiniVinyl" class="vinyl-record size-11 rounded-full p-2 flex items-center justify-center transition-transform group-hover:scale-105 mb-spinning mb-paused">
             <div class="vinyl-sheen absolute inset-0 rounded-full pointer-events-none"></div>
-            <!-- Center label —monochrome -->
-            <div class="size-4 rounded-full bg-[#F2F2F0] flex items-center justify-center text-[7px] font-bold text-[#0B0B0C] shadow-inner">
+            <!-- Center label -->
+            <div class="size-4 rounded-full flex items-center justify-center text-[7px] font-bold shadow-inner" style="background: var(--accent-solid, #B81D24); color: var(--accent-fg, #FFFFFF);">
               Dv
             </div>
           </div>
-          <!-- Playing glow ring -->
-          <div id="mbMiniPulse" class="absolute -inset-0.5 rounded-full border border-white/30 opacity-0 transition-opacity"></div>
+          <div id="mbMiniPulse" class="absolute -inset-0.5 rounded-full border border-[var(--accent)] opacity-0 transition-opacity"></div>
         </button>
 
         <!-- Song info & waveform -->
-        <div class="cursor-pointer max-w-[140px] sm:max-w-[170px]" id="mbInfoClickArea">
+        <div class="cursor-pointer max-w-[125px] sm:max-w-[165px]" id="mbInfoClickArea">
           <div class="flex items-center gap-1.5">
-            <p id="mbMiniTitle" class="truncate text-sm font-semibold text-[#F2F2F0] leading-tight">
+            <p id="mbMiniTitle" class="truncate text-sm font-semibold text-[#F2F0EB] leading-tight">
               ${PLAYLIST[state.currentIndex].title}
             </p>
           </div>
@@ -568,25 +563,22 @@
               <span class="mb-eq-bar h-3"></span>
               <span class="mb-eq-bar h-1"></span>
             </div>
-            <span id="mbMiniTime" class="font-mono text-[11px] text-[#9A9A9E]">00:00</span>
+            <span id="mbMiniTime" class="font-mono text-[11px] text-[#A8A6AE]">00:00</span>
           </div>
         </div>
 
         <!-- Mini Controls -->
-        <div class="flex items-center gap-1.5 pl-1 border-l border-white/10">
-          <!-- Play / Pause -->
-          <button id="mbMiniPlayBtn" type="button" aria-label="Play or pause" class="grid size-9 place-items-center rounded-full bg-[#F2F2F0] text-[#0B0B0C] transition-transform hover:scale-105 shadow-sm">
+        <div class="flex items-center gap-1 pl-1.5 border-l border-[#2B2933]">
+          <button id="mbMiniPlayBtn" type="button" aria-label="Play or pause" class="grid size-11 place-items-center rounded-[2px] transition-colors" style="background: var(--accent-solid, #B81D24); color: var(--accent-fg, #FFFFFF);">
             <svg id="mbMiniPlayIcon" class="size-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             <svg id="mbMiniPauseIcon" class="size-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
           </button>
 
-          <!-- Next -->
-          <button id="mbMiniNextBtn" type="button" aria-label="Next song" class="grid size-8 place-items-center rounded-full text-[#9A9A9E] hover:bg-[#1C1C1E] hover:text-[#F2F2F0] transition-colors">
+          <button id="mbMiniNextBtn" type="button" aria-label="Next song" class="grid size-11 place-items-center rounded-[2px] text-[#A8A6AE] hover:bg-[#17131D] hover:text-[#F2F0EB] transition-colors">
             <svg class="size-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
           </button>
 
-          <!-- Expand Chevron -->
-          <button id="mbMiniOpenChevron" type="button" aria-label="Open controls" class="grid size-8 place-items-center rounded-full text-[#9A9A9E] hover:bg-[#1C1C1E] hover:text-[#F2F2F0] transition-colors">
+          <button id="mbMiniOpenChevron" type="button" aria-label="Open controls" class="grid size-11 place-items-center rounded-[2px] text-[#A8A6AE] hover:bg-[#17131D] hover:text-[#F2F0EB] transition-colors">
             <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
           </button>
         </div>
@@ -594,141 +586,128 @@
       </div>
 
       <!-- ================= 3. EXPANDED FULL CARD ================= -->
-      <div id="mbExpandedCard" class="hidden mb-2 w-[340px] sm:w-[370px] overflow-hidden rounded-3xl border border-[#2E2E30] transition-all duration-300" style="background: #141416 !important; background-color: #141416 !important; opacity: 1 !important; box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.12) !important;">
+      <div id="mbExpandedCard" class="hidden mb-2 w-[330px] sm:w-[370px] overflow-hidden rounded-[2px] border border-[#5E5B66] transition-all duration-200" style="background: #111114 !important; opacity: 1 !important;">
         
         <!-- Header bar -->
-        <div class="flex items-center justify-between border-b border-white/8 px-5 py-3.5" style="background: #1A1A1E !important; background-color: #1A1A1E !important;">
+        <div class="flex items-center justify-between border-b border-[#2B2933] px-4 py-2.5" style="background: #17131D !important;">
           <div class="flex items-center gap-2">
-            <span class="size-2 rounded-full bg-[#F2F2F0]"></span>
-            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#F2F2F0]">Music Box · Studio Audio</span>
+            <span class="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--accent)]">SIDE B</span>
+            <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#F2F0EB]">STUDIO AUDIO</span>
           </div>
           
           <div class="flex items-center gap-1">
-            <!-- Playlist drawer trigger -->
-            <button id="mbPlaylistToggleBtn" type="button" aria-label="Toggle playlist" title="Playlist" class="grid size-8 place-items-center rounded-lg text-[#9A9A9E] hover:bg-[#1C1C1E] hover:text-[#F2F2F0] transition-colors">
+            <button id="mbPlaylistToggleBtn" type="button" aria-label="Toggle playlist" title="Playlist" class="grid size-11 place-items-center rounded-[2px] text-[#A8A6AE] hover:bg-[#111114] hover:text-[#F2F0EB] transition-colors">
               <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"/></svg>
             </button>
-            <!-- Minimize card -->
-            <button id="mbMinimizeBtn" type="button" aria-label="Minimize" class="grid size-8 place-items-center rounded-lg text-[#9A9A9E] hover:bg-[#1C1C1E] hover:text-[#F2F2F0] transition-colors">
+            <button id="mbMinimizeBtn" type="button" aria-label="Minimize" class="grid size-11 place-items-center rounded-[2px] text-[#A8A6AE] hover:bg-[#111114] hover:text-[#F2F0EB] transition-colors">
               <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
             </button>
           </div>
         </div>
 
         <!-- Middle: Vinyl Showcase & Track Info -->
-        <div class="p-6 text-center" style="background: #141416 !important; background-color: #141416 !important;">
+        <div class="p-6 text-center" style="background: #111114 !important;">
           
           <!-- Vinyl Disc Art -->
           <div class="relative mx-auto my-2 size-36 sm:size-40 flex items-center justify-center">
             <!-- Rotating Vinyl -->
             <div id="mbBigVinyl" class="vinyl-record relative size-full rounded-full p-4 flex items-center justify-center shadow-2xl mb-spinning mb-paused transition-transform">
               <div class="vinyl-sheen absolute inset-0 rounded-full pointer-events-none"></div>
-              <!-- Vinyl Center Label — monochrome -->
-              <div class="size-16 rounded-full flex flex-col items-center justify-center shadow-md p-1" style="background: #F2F2F0; border: 3px solid rgba(255,255,255,0.2);">
-                <span id="mbVinylCoverCode" class="text-[8px] font-bold tracking-widest uppercase" style="color: #0B0B0C;">${(PLAYLIST[state.currentIndex] && PLAYLIST[state.currentIndex].coverCode) || 'BIMA'}</span>
-                <span class="text-[6px] font-mono" style="color: #555;">33⅓ RPM</span>
-                <div class="size-2 rounded-full mt-0.5" style="background: #0B0B0C;"></div>
+              <!-- Vinyl Center Label -->
+              <div class="size-16 rounded-full flex flex-col items-center justify-center shadow-md p-1" style="background: var(--accent-solid, #B81D24); border: 2px solid rgba(255,255,255,0.22);">
+                <span id="mbVinylCoverCode" class="text-[8px] font-bold tracking-widest uppercase" style="color: var(--accent-fg, #FFFFFF);">${(PLAYLIST[state.currentIndex] && PLAYLIST[state.currentIndex].coverCode) || 'BIMA'}</span>
+                <span class="text-[6px] font-mono" style="color: var(--accent-fg, #FFFFFF); opacity: 0.85;">33 RPM</span>
+                <div class="size-2 rounded-full mt-0.5" style="background: #070709;"></div>
               </div>
             </div>
 
-            <!-- Stylized turntable arm needle — monochrome -->
+            <!-- Stylized turntable arm needle -->
             <div class="pointer-events-none absolute -right-2 -top-2 w-12 h-14 origin-top-right transition-transform duration-500" id="mbTurntableArm">
               <svg class="w-full h-full drop-shadow" viewBox="0 0 50 60" fill="currentColor">
-                <circle cx="45" cy="5" r="4" fill="#2E2E30"/>
-                <path d="M45 5 L20 40 L16 52" stroke="#F2F2F0" stroke-width="2" fill="none" stroke-linecap="round" stroke-opacity="0.7"/>
-                <rect x="12" y="50" width="8" height="5" rx="1" fill="#2E2E30"/>
+                <circle cx="45" cy="5" r="4" fill="#5E5B66"/>
+                <path d="M45 5 L20 40 L16 52" stroke="#F2F0EB" stroke-width="2" fill="none" stroke-linecap="round" stroke-opacity="0.75"/>
+                <rect x="12" y="50" width="8" height="5" rx="1" fill="#F05252"/>
               </svg>
             </div>
           </div>
 
           <!-- Track titles -->
           <div class="mt-4">
-            <h4 id="mbFullTitle" class="text-xl font-bold text-[#F2F2F0] truncate">
+            <h4 id="mbFullTitle" class="text-xl font-bold text-[#F2F0EB] truncate">
               ${PLAYLIST[state.currentIndex].title}
             </h4>
-            <p id="mbFullArtist" class="text-xs text-[#9A9A9E] mt-1">
-              ${PLAYLIST[state.currentIndex].artist} &nbsp;·&nbsp; <span class="text-[#C7C7C9] font-medium">${PLAYLIST[state.currentIndex].tag}</span>
+            <p id="mbFullArtist" class="text-xs text-[#A8A6AE] mt-1">
+              ${PLAYLIST[state.currentIndex].artist} &nbsp;·&nbsp; <span class="text-[var(--accent)] font-medium">${PLAYLIST[state.currentIndex].tag}</span>
             </p>
           </div>
 
           <!-- Progress scrubber -->
           <div class="mt-5">
             <div class="relative flex items-center">
-              <div class="absolute h-1.5 w-full rounded-full overflow-hidden pointer-events-none" style="background: #1C1C1E;">
-                <div id="mbScrubberFill" class="h-full rounded-full w-0 transition-all" style="background: #F2F2F0;"></div>
+              <div class="absolute h-1.5 w-full rounded-[2px] overflow-hidden pointer-events-none" style="background: #23212A;">
+                <div id="mbScrubberFill" class="h-full rounded-[2px] w-0 transition-all" style="background: var(--accent, #F05252);"></div>
               </div>
-              <input id="mbScrubber" type="range" min="0" max="100" value="0" step="0.1" class="mb-range relative z-10 w-full h-4" aria-label="Seek time" />
+              <input id="mbScrubber" type="range" min="0" max="100" value="0" step="0.1" class="mb-range relative z-10 w-full h-5" aria-label="Seek time" />
             </div>
             
-            <div class="flex justify-between text-[11px] font-mono mt-1.5" style="color: #9A9A9E;">
+            <div class="flex justify-between text-[11px] font-mono mt-1.5" style="color: #A8A6AE;">
               <span id="mbCurrentTime">00:00</span>
               <span id="mbTotalTime">00:00</span>
             </div>
           </div>
 
           <!-- Main Player Controls -->
-          <div class="mt-4 flex items-center justify-between px-2">
+          <div class="mt-4 flex items-center justify-between px-1">
             
-            <!-- Shuffle toggle -->
-            <button id="mbShuffleBtn" type="button" aria-label="Shuffle" title="Shuffle" class="group relative grid size-10 place-items-center rounded-xl transition-colors hover:bg-[#1C1C1E] ${state.isShuffle ? 'text-[#F2F2F0]' : 'text-[#9A9A9E]'}">
+            <button id="mbShuffleBtn" type="button" aria-label="Shuffle" title="Shuffle" class="group relative grid size-11 place-items-center rounded-[2px] transition-colors hover:bg-[#17131D] ${state.isShuffle ? 'text-[#F2F0EB]' : 'text-[#A8A6AE]'}">
               <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 4l4 4m0 0l-4 4m4-4H15a4 4 0 00-3.465 2M6 20l-4-4m0 0l4-4m-4 4h9a4 4 0 003.465-2M4 4h4a4 4 0 013.465 2M20 20h-4a4 4 0 01-3.465-2"/></svg>
-              <span id="mbShuffleDot" class="absolute bottom-1.5 size-1 rounded-full bg-[#F2F2F0] ${state.isShuffle ? 'block' : 'hidden'}"></span>
+              <span id="mbShuffleDot" class="absolute bottom-1 h-0.5 w-3 bg-[var(--accent)] ${state.isShuffle ? 'block' : 'hidden'}"></span>
             </button>
 
-            <!-- Previous -->
-            <button id="mbPrevBtn" type="button" aria-label="Previous track" title="Previous" class="grid size-11 place-items-center rounded-2xl text-[#F2F2F0] hover:bg-[#1C1C1E] hover:scale-105 transition-all">
+            <button id="mbPrevBtn" type="button" aria-label="Previous track" title="Previous" class="grid size-11 place-items-center rounded-[2px] text-[#F2F0EB] hover:bg-[#17131D] transition-colors">
               <svg class="size-6" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
             </button>
 
-            <!-- Play / Pause (Large center) -->
-            <button id="mbPlayBtn" type="button" aria-label="Play or pause" class="grid size-14 place-items-center rounded-full bg-[#F2F2F0] text-[#0B0B0C] shadow-lg hover:scale-105 active:scale-95 transition-transform">
-              <svg id="mbPlayIcon" class="size-7 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              <svg id="mbPauseIcon" class="size-7 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            <button id="mbPlayBtn" type="button" aria-label="Play or pause" class="grid size-12 place-items-center rounded-[2px] transition-transform active:translate-y-[1px]" style="background: var(--accent-solid, #B81D24); color: var(--accent-fg, #FFFFFF);">
+              <svg id="mbPlayIcon" class="size-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="mbPauseIcon" class="size-6 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
             </button>
 
-            <!-- Next -->
-            <button id="mbNextBtn" type="button" aria-label="Next track" title="Next" class="grid size-11 place-items-center rounded-2xl text-[#F2F2F0] hover:bg-[#1C1C1E] hover:scale-105 transition-all">
+            <button id="mbNextBtn" type="button" aria-label="Next track" title="Next" class="grid size-11 place-items-center rounded-[2px] text-[#F2F0EB] hover:bg-[#17131D] transition-colors">
               <svg class="size-6" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
             </button>
 
-            <!-- Loop / Repeat toggle -->
-            <button id="mbRepeatBtn" type="button" aria-label="Repeat mode" title="Repeat" class="group relative grid size-10 place-items-center rounded-xl transition-colors hover:bg-[#1C1C1E] ${state.repeatMode !== 'off' ? 'text-[#F2F2F0]' : 'text-[#9A9A9E]'}">
+            <button id="mbRepeatBtn" type="button" aria-label="Repeat mode" title="Repeat" class="group relative grid size-11 place-items-center rounded-[2px] transition-colors hover:bg-[#17131D] ${state.repeatMode !== 'off' ? 'text-[#F2F0EB]' : 'text-[#A8A6AE]'}">
               <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-              <span id="mbRepeatBadge" class="absolute -top-1 -right-1 flex size-3.5 items-center justify-center rounded-full text-[8px] font-bold ${state.repeatMode === 'one' ? 'flex' : 'hidden'}" style="background:#F2F2F0; color:#0B0B0C;">1</span>
+              <span id="mbRepeatBadge" class="absolute top-1 right-1 flex size-3.5 items-center justify-center rounded-[2px] text-[8px] font-bold ${state.repeatMode === 'one' ? 'flex' : 'hidden'}" style="background: var(--accent-solid, #B81D24); color: var(--accent-fg, #FFFFFF);">1</span>
             </button>
 
           </div>
 
           <!-- Bottom: Volume Bar & Mode -->
-          <div class="mt-5 pt-3 flex items-center gap-3" style="border-top: 1px solid rgba(255,255,255,0.08);">
-            <!-- Mute button -->
-            <button id="mbMuteBtn" type="button" aria-label="Mute or unmute" class="transition-colors" style="color: #9A9A9E;" onmouseover="this.style.color='#F2F2F0'" onmouseout="this.style.color='#9A9A9E'">
+          <div class="mt-5 pt-3 flex items-center gap-3" style="border-top: 1px solid #2B2933;">
+            <button id="mbMuteBtn" type="button" aria-label="Mute or unmute" class="grid size-11 shrink-0 place-items-center rounded-[2px] transition-colors hover:bg-[#17131D]" style="color: #A8A6AE;">
               <svg id="mbVolumeHighIcon" class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
               <svg id="mbVolumeMutedIcon" class="size-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l4-4m0 4l-4-4"/></svg>
             </button>
 
-            <!-- Volume Slider -->
-            <input id="mbVolumeSlider" type="range" min="0" max="1" step="0.02" value="${state.volume}" class="mb-range w-full h-3" aria-label="Volume slider" />
+            <input id="mbVolumeSlider" type="range" min="0" max="1" step="0.02" value="${state.volume}" class="mb-range w-full h-4" aria-label="Volume slider" />
 
-            <!-- Nonstop Badge — monochrome -->
-            <span class="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[9px] font-semibold" style="background: #1C1C1E; color: #9A9A9E; border: 1px solid rgba(255,255,255,0.1);">
-              <span class="size-1.5 rounded-full animate-pulse" style="background: #C7C7C9;"></span>
-              Nonstop
+            <span class="inline-flex items-center rounded-[2px] px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider shrink-0" style="background: #17131D; color: #A8A6AE; border: 1px solid #2B2933;">
+              NONSTOP
             </span>
           </div>
 
         </div>
 
         <!-- ================= 4. SLIDE-OUT PLAYLIST DRAWER ================= -->
-        <div id="mbPlaylistDrawer" class="px-5 py-4 ${state.playlistOpen ? 'block' : 'hidden'}" style="border-top: 1px solid rgba(255,255,255,0.08); background: #111113 !important; background-color: #111113 !important;">
-          <div class="flex items-center justify-between pb-2 mb-2" style="border-bottom: 1px solid rgba(255,255,255,0.08);">
-            <span id="mbTrackCount" class="text-xs font-bold uppercase tracking-wider" style="color: #9A9A9E;">Soundtracks (${PLAYLIST.length})</span>
-            <span class="text-[10px]" style="color: #9A9A9E;">Click track to play</span>
+        <div id="mbPlaylistDrawer" class="px-5 py-4 ${state.playlistOpen ? 'block' : 'hidden'}" style="border-top: 1px solid #2B2933; background: #17131D !important;">
+          <div class="flex items-center justify-between pb-2 mb-2" style="border-bottom: 1px solid #2B2933;">
+            <span id="mbTrackCount" class="text-xs font-mono font-bold uppercase tracking-wider" style="color: #A8A6AE;">Soundtracks (${PLAYLIST.length})</span>
+            <span class="text-[10px] font-mono" style="color: #A8A6AE;">Click track to play</span>
           </div>
 
-          <div class="space-y-1.5" id="mbTrackListItems">
-            <!-- Dynamically filled in updatePlaylistUI() -->
-          </div>
+          <div class="space-y-1.5" id="mbTrackListItems"></div>
         </div>
 
       </div>
@@ -917,17 +896,17 @@
     list.innerHTML = PLAYLIST.map((track, idx) => {
       const isActive = idx === state.currentIndex;
       return `
-        <button type="button" data-index="${idx}" class="mb-track-item w-full flex items-center justify-between rounded-xl p-2 text-left transition-all" style="${isActive ? 'background:#F2F2F0; color:#0B0B0C;' : 'color:#F2F2F0;'} font-weight: ${isActive ? '600' : '400'};">
+        <button type="button" data-index="${idx}" class="mb-track-item w-full min-h-[44px] flex items-center justify-between rounded-[2px] border px-2.5 py-2 text-left transition-colors" style="${isActive ? 'background: var(--accent-solid, #B81D24); color: var(--accent-fg, #FFFFFF); border-color: var(--accent-solid, #B81D24);' : 'background: #111114; color: #F2F0EB; border-color: #2B2933;'} font-weight: ${isActive ? '600' : '400'};">
           <div class="flex items-center gap-2.5 truncate">
-            <span class="grid size-6 place-items-center rounded-lg text-[10px]" style="${isActive ? 'background:#0B0B0C; color:#F2F2F0;' : 'background:#1C1C1E; color:#9A9A9E;'} font-family: monospace;">
-              ${isActive && state.isPlaying ? '▶' : (idx + 1)}
+            <span class="grid size-6 shrink-0 place-items-center rounded-[2px] text-[10px]" style="${isActive ? 'background: #070709; color: #F2F0EB;' : 'background: #17131D; color: #A8A6AE;'} font-family: monospace;">
+              ${isActive && state.isPlaying ? 'PLAY' : String(idx + 1).padStart(2, '0')}
             </span>
             <div class="truncate">
               <p class="truncate text-xs leading-tight">${track.title}</p>
-              <p class="text-[10px]" style="color: ${isActive ? 'rgba(11,11,12,0.6)' : '#9A9A9E'};">${track.tag}</p>
+              <p class="text-[10px]" style="color: ${isActive ? 'rgba(255,255,255,0.8)' : '#A8A6AE'};">${track.tag}</p>
             </div>
           </div>
-          ${isActive ? '<span class="size-2 rounded-full animate-pulse" style="background:#0B0B0C;"></span>' : ''}
+          ${isActive ? '<span class="font-mono text-[10px] uppercase tracking-wider">NOW</span>' : ''}
         </button>
       `;
     }).join('');
@@ -1166,7 +1145,7 @@
 
       // 5. Scroll to top.
       // Using 'smooth' here used to animate the scroll over many frames
-      // immediately after the large <main> innerHTML swap — two reflow
+      // immediately after the large <main> innerHTML swap, two reflow
       // sources overlapping is what produced the stray :hover flash on the
       // fixed music widget. An instant scroll collapses this to one reflow.
       window.scrollTo({ top: 0, behavior: 'auto' });
@@ -1230,29 +1209,31 @@
     mobileLinks.forEach(a => {
       const href = a.getAttribute('href');
       if (!href) return;
-      // Skip the "Get in Touch" button inside mobile drawer
-      if (a.textContent && a.textContent.trim().includes('Get in Touch') && a.classList.contains('bg-primary')) {
+      if (a.classList.contains('mobile-cta')) {
         return;
       }
       const linkTarget = getCurrentPageTarget(href);
       const isTarget = linkTarget === currentTarget;
 
       if (isTarget) {
-        a.className = 'rounded-lg px-3 py-3 text-base font-medium bg-secondary text-primary';
+        a.className = 'min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base font-semibold bg-[#17131D] text-[#F2F0EB] border border-[#2B2933]';
       } else {
-        a.className = 'rounded-lg px-3 py-3 text-base text-muted-foreground transition-colors hover:bg-secondary hover:text-primary';
+        a.className = 'min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base text-[#A8A6AE] transition-colors hover:bg-[#111114] hover:text-[#F2F0EB]';
       }
     });
   }
 
   function closeMobileDrawer() {
     const mobileDrawer = document.getElementById('mobileDrawer');
+    const menuBtn = document.getElementById('menuBtn');
     const hamburgerIcon = document.getElementById('hamburgerIcon');
     const closeIcon = document.getElementById('closeIcon');
     if (mobileDrawer) {
       mobileDrawer.classList.add('max-h-0', 'opacity-0');
-      mobileDrawer.classList.remove('max-h-96', 'opacity-100');
+      mobileDrawer.classList.remove('max-h-[30rem]', 'opacity-100');
+      mobileDrawer.dataset.open = 'false';
     }
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
     if (hamburgerIcon) hamburgerIcon.classList.remove('hidden');
     if (closeIcon) closeIcon.classList.add('hidden');
   }
@@ -1272,19 +1253,17 @@
     const closeIcon = document.getElementById('closeIcon');
     if (menuBtn && mobileDrawer && !menuBtn._hasHandler) {
       menuBtn._hasHandler = true;
-      let menuOpen = false;
       menuBtn.addEventListener('click', () => {
-        menuOpen = !menuOpen;
-        if (menuOpen) {
+        const isOpen = mobileDrawer.dataset.open === 'true';
+        if (!isOpen) {
           mobileDrawer.classList.remove('max-h-0', 'opacity-0');
-          mobileDrawer.classList.add('max-h-96', 'opacity-100');
+          mobileDrawer.classList.add('max-h-[30rem]', 'opacity-100');
+          mobileDrawer.dataset.open = 'true';
+          menuBtn.setAttribute('aria-expanded', 'true');
           if (hamburgerIcon) hamburgerIcon.classList.add('hidden');
           if (closeIcon) closeIcon.classList.remove('hidden');
         } else {
-          mobileDrawer.classList.add('max-h-0', 'opacity-0');
-          mobileDrawer.classList.remove('max-h-96', 'opacity-100');
-          if (hamburgerIcon) hamburgerIcon.classList.remove('hidden');
-          if (closeIcon) closeIcon.classList.add('hidden');
+          closeMobileDrawer();
         }
       });
     }
@@ -1335,28 +1314,34 @@
     window.toggleAccordion = function (id) {
       const content = document.getElementById('content-' + id);
       const chevron = document.getElementById('chevron-' + id);
+      const signEl = document.getElementById('toggle-sign-' + id);
+      const btnEl = document.getElementById('btn-acc-' + id);
       if (!content) return;
       const isHidden = content.classList.contains('hidden');
       if (isHidden) {
         content.classList.remove('hidden');
         if (chevron) chevron.classList.add('rotate-180');
+        if (signEl) signEl.textContent = '-';
+        if (btnEl) btnEl.setAttribute('aria-expanded', 'true');
       } else {
         content.classList.add('hidden');
         if (chevron) chevron.classList.remove('rotate-180');
+        if (signEl) signEl.textContent = '+';
+        if (btnEl) btnEl.setAttribute('aria-expanded', 'false');
       }
     };
 
     window.setFilter = function (category) {
       const buttons = document.querySelectorAll('.filter-btn');
       buttons.forEach(btn => {
-        btn.classList.remove('border-primary', 'bg-primary', 'text-primary-foreground');
-        btn.classList.add('border-border', 'bg-card', 'text-muted-foreground');
+        btn.classList.remove('border-[var(--accent-solid)]', 'bg-[var(--accent-solid)]', 'text-[var(--accent-fg)]');
+        btn.classList.add('border-[#5E5B66]', 'bg-[#111114]', 'text-[#A8A6AE]');
       });
 
       const activeBtn = document.getElementById('btn-' + category);
       if (activeBtn) {
-        activeBtn.classList.remove('border-border', 'bg-card', 'text-muted-foreground');
-        activeBtn.classList.add('border-primary', 'bg-primary', 'text-primary-foreground');
+        activeBtn.classList.remove('border-[#5E5B66]', 'bg-[#111114]', 'text-[#A8A6AE]');
+        activeBtn.classList.add('border-[var(--accent-solid)]', 'bg-[var(--accent-solid)]', 'text-[var(--accent-fg)]');
       }
 
       const items = document.querySelectorAll('.timeline-item');
@@ -1369,11 +1354,10 @@
       });
     };
 
-    // 5. Gallery Lightbox re-init & Filter Removal
+    // 5. Gallery Lightbox re-init
     const lightboxEl = document.getElementById('lightboxModal');
     if (lightboxEl || window.location.pathname.includes('gallery.html')) {
-      // Ensure all images on gallery page are 100% full color without any grayscale filter
-      document.querySelectorAll('main img, #lightboxModal img, .paper-grid img').forEach(img => {
+      document.querySelectorAll('#lightboxModal img').forEach(img => {
         img.style.setProperty('filter', 'none', 'important');
         img.style.setProperty('-webkit-filter', 'none', 'important');
       });

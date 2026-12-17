@@ -1,8 +1,9 @@
 {
   "site": {
+    "themePreset": "crimson",
     "titleSuffix": "Portfolio & CV",
     "footerNote": "Curriculum vitae.",
-    "accentColor": "#A0938A",
+    "accentColor": "#F05252",
     "watermarkEnabled": true,
     "watermarkText": "阮梅",
     "watermarkSeal": "梅",

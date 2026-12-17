@@ -116,7 +116,7 @@
 
   // Render dynamic list elements based on page
   function renderLists(data) {
-    // 1. Bio Page: Coursework List
+    // 1. Bio Page: Coursework Tracklist
     const courseworkContainer = document.querySelector('[data-cms-list="education.coursework"]');
     if (courseworkContainer && data.education && Array.isArray(data.education.coursework)) {
       courseworkContainer.innerHTML = data.education.coursework.map((c, index) => {
@@ -124,36 +124,45 @@
         const name = escapeHtml(c.name);
         const isLast = index === data.education.coursework.length - 1;
         return `
-          <li class="flex items-baseline gap-4 border-b border-border/60 pb-4 ${isLast ? 'last:border-0 last:pb-0' : ''}">
-            <span class="font-mono text-xs text-gold font-bold">${id}</span>
-            <span class="text-foreground/85 font-medium">${name}</span>
+          <li class="flex items-baseline justify-between gap-4 border-b border-[#2B2933] py-3.5 ${isLast ? 'border-b-0 pb-0' : ''}">
+            <div class="flex items-baseline gap-4 min-w-0">
+              <span class="font-mono text-xs font-semibold text-[var(--accent)] shrink-0">A${id}</span>
+              <span class="text-[#F2F0EB] font-medium truncate">${name}</span>
+            </div>
+            <span class="font-mono text-[11px] text-[#A8A6AE] shrink-0">CORE</span>
           </li>
         `;
       }).join('');
     }
 
-    // 2. Expertise Page: 4 Domains Grid
+    // 2. Expertise Page: 2x2 Architectural Ledger Grid
     const domainsContainer = document.querySelector('[data-cms-list="expertise.domains"]');
     if (domainsContainer && data.expertise && Array.isArray(data.expertise.domains)) {
       domainsContainer.innerHTML = data.expertise.domains.map((dom, i) => {
-        const delay = (0.05 + i * 0.1).toFixed(2);
+        const delay = (0.05 + i * 0.08).toFixed(2);
+        const num = String(i + 1).padStart(2, '0');
+        const surfaceClass = i % 2 === 1 ? 'bg-[var(--bg-plum)]' : 'bg-[#111114]';
         const skillsHtml = (dom.skills || []).map((s) => `
-          <li class="flex gap-2.5 text-[#F2F2F0]">
-            <span class="mt-2 size-1.5 shrink-0 rounded-full bg-[#A0938A]"></span>
-            ${escapeHtml(s)}
+          <li class="flex items-start gap-2.5 text-[#F2F0EB]">
+            <span class="mt-2 size-1.5 shrink-0 rounded-[1px] bg-[var(--accent)]"></span>
+            <span>${escapeHtml(s)}</span>
           </li>
         `).join('');
 
         return `
           <div class="reveal is-visible" style="--delay: ${delay}s">
-            <div class="h-full border-t border-[#2E2E30] pt-6 text-left flex flex-col justify-between">
+            <div class="h-full rounded-[2px] border border-[#2B2933] ${surfaceClass} p-6 sm:p-7 flex flex-col justify-between card-hover-effect">
               <div>
-                <h3 class="font-display text-xl text-[#F2F2F0] font-semibold">${escapeHtml(dom.title)}</h3>
-                <p class="mt-3 text-sm leading-relaxed text-[#9A9A9E]">
+                <div class="flex items-baseline justify-between border-b border-[#2B2933] pb-4">
+                  <span class="font-display text-3xl font-extrabold text-[var(--accent)]">${num}</span>
+                  <span class="font-mono text-[11px] uppercase tracking-widest text-[#A8A6AE]">Domain</span>
+                </div>
+                <h3 class="mt-5 font-display text-xl text-[#F2F0EB] font-bold">${escapeHtml(dom.title)}</h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-[#A8A6AE]">
                   ${escapeHtml(dom.description)}
                 </p>
               </div>
-              <ul class="mt-5 space-y-2 border-t border-[#2E2E30] pt-5 text-sm">
+              <ul class="mt-6 space-y-2.5 border-t border-[#2B2933] pt-5 text-sm">
                 ${skillsHtml}
               </ul>
             </div>
@@ -162,7 +171,7 @@
       }).join('');
     }
 
-    // 3. Expertise Page: Technical Proficiency
+    // 3. Expertise Page: Technical Proficiency (EQ Studio Meters)
     const techContainer = document.querySelector('[data-cms-list="expertise.technicalProficiency"]');
     if (techContainer && data.expertise && Array.isArray(data.expertise.technicalProficiency)) {
       techContainer.innerHTML = data.expertise.technicalProficiency.map((item) => {
@@ -171,17 +180,11 @@
         return `
         <div>
           <div class="mb-2 flex items-center justify-between text-sm">
-            <span class="flex items-center gap-2 text-[#F2F2F0] font-medium">
-              <svg class="size-4 text-[#C7C7C9]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <rect width="16" height="20" x="4" y="2" rx="2" stroke-width="2" />
-                <line x1="8" x2="16" y1="6" y2="6" stroke-width="2" />
-              </svg>
-              ${name}
-            </span>
-            <span class="font-mono text-xs text-[#C7C7C9] font-semibold">${percent}%</span>
+            <span class="text-[#F2F0EB] font-medium">${name}</span>
+            <span class="font-mono text-xs text-[var(--accent)] font-semibold">${percent}%</span>
           </div>
-          <div class="h-2 overflow-hidden rounded-full bg-[#2E2E30]">
-            <div class="h-full rounded-full bg-[#F2F2F0] transition-all duration-1000" style="width: ${percent}%;"></div>
+          <div class="eq-meter">
+            <div class="eq-meter-fill" style="width: ${percent}%;"></div>
           </div>
         </div>
       `;
@@ -192,10 +195,10 @@
     const certsContainer = document.querySelector('[data-cms-list="expertise.certifications"]');
     if (certsContainer && data.expertise && Array.isArray(data.expertise.certifications)) {
       certsContainer.innerHTML = data.expertise.certifications.map((cert) => `
-        <div class="border-l-2 border-[#C7C7C9] pl-4 py-1">
-          <p class="font-medium text-[#F2F2F0]">${escapeHtml(cert.title)}</p>
-          <p class="mt-1 text-sm text-[#9A9A9E]">${escapeHtml(cert.issuer)}</p>
-          ${cert.score ? `<p class="mt-1 font-mono text-sm text-[#F2F2F0] font-semibold">${escapeHtml(cert.score)}</p>` : ''}
+        <div class="rounded-[2px] border border-[#2B2933] bg-[#070709] p-4">
+          <p class="font-semibold text-[#F2F0EB]">${escapeHtml(cert.title)}</p>
+          <p class="mt-1 text-sm text-[#A8A6AE]">${escapeHtml(cert.issuer)}</p>
+          ${cert.score ? `<p class="mt-2 inline-flex rounded-[2px] border border-[var(--accent)] px-2.5 py-0.5 font-mono text-xs text-[var(--accent)] font-semibold">${escapeHtml(cert.score)}</p>` : ''}
         </div>
       `).join('');
     }
@@ -210,32 +213,32 @@
         return `
         <div>
           <div class="mb-2 flex items-baseline justify-between text-sm">
-            <span class="text-[#F2F2F0] font-medium">${name}</span>
-            <span class="text-sm text-[#9A9A9E]">${level}</span>
+            <span class="text-[#F2F0EB] font-medium">${name}</span>
+            <span class="font-mono text-xs text-[#A8A6AE]">${level}</span>
           </div>
-          <div class="h-2 overflow-hidden rounded-full bg-[#2E2E30]">
-            <div class="h-full rounded-full bg-[#F2F2F0] transition-all duration-1000" style="width: ${percent}%;"></div>
+          <div class="eq-meter">
+            <div class="eq-meter-fill" style="width: ${percent}%;"></div>
           </div>
         </div>
       `;
       }).join('');
     }
 
-    // 6. Achievements Page: Timeline Items
+    // 6. Achievements Page: Concert Ticket Stubs
     const timelineContainer = document.querySelector('[data-cms-list="achievements.items"]');
     if (timelineContainer && data.achievements && Array.isArray(data.achievements.items)) {
       if (data.achievements.items.length === 0) {
         timelineContainer.innerHTML = `
-          <li class="rounded-3xl border border-dashed border-[#2E2E30] bg-[#141416]/50 p-8 text-center text-muted-foreground">
-            <svg class="size-8 mx-auto text-[#A0938A] mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
-            <p class="font-medium text-[#F2F2F0]">Belum ada data pencapaian.</p>
-            <p class="text-xs text-[#9A9A9E] mt-1">Kelola dan tambahkan pencapaian melalui <a href="admin.html#achievements" class="underline text-gold hover:text-white">Admin Dashboard</a>.</p>
+          <li class="rounded-[2px] border border-dashed border-[#5E5B66] bg-[#111114] p-8 text-center">
+            <p class="font-display text-lg font-semibold text-[#F2F0EB]">No achievements recorded yet.</p>
+            <p class="text-sm text-[#A8A6AE] mt-1">Add competition or training records from <a href="admin.html#achievements" class="underline text-[var(--accent)] hover:text-[#F2F0EB]">CMS Editor</a>.</p>
           </li>
         `;
       } else {
         timelineContainer.innerHTML = data.achievements.items.map((item, index) => {
-          const delay = (0.05 + index * 0.1).toFixed(2);
+          const delay = (0.05 + index * 0.08).toFixed(2);
           const isFirst = index === 0;
+          const serial = 'TKT-' + String(index + 1).padStart(2, '0');
           const itemId = escapeHtml(item.id || 'item-' + index);
           const category = escapeHtml(item.category);
           const badge = escapeHtml(item.badge);
@@ -243,39 +246,43 @@
           const organizer = escapeHtml(item.organizer);
           const period = escapeHtml(item.period);
           const description = escapeHtml(item.description);
-          const iconSvg = item.category === 'Training'
-            ? `<circle cx="12" cy="8" r="6" stroke-width="2"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.477 12.89L17 21.416a.5.5 0 01-.81.47l-3.58-2.687a1 1 0 00-1.197 0l-3.586 2.686a.5.5 0 01-.81-.469l1.514-8.526"/>`
-            : `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 9H4.5a1 1 0 010-5H6M18 9h1.5a1 1 0 000-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0012 0V2z"/>`;
 
           return `
-            <li class="timeline-item reveal is-visible relative" data-category="${category}" style="--delay: ${delay}s">
-              <span class="absolute -left-[1.9rem] top-7 grid size-8 place-items-center rounded-sm border border-border bg-[#141416] text-[#F2F2F0] sm:-left-[3.15rem]">
-                <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">${iconSvg}</svg>
-              </span>
-              <div onclick="toggleAccordion('${itemId}')" class="cursor-pointer w-full rounded-sm border border-border bg-[#141416] p-6 text-left card-hover-effect">
-                <div class="flex items-start justify-between gap-4">
+            <li class="timeline-item reveal is-visible" data-category="${category}" style="--delay: ${delay}s">
+              <div class="ticket-stub grid md:grid-cols-[210px_1fr] overflow-hidden">
+                <div class="ticket-stub-seam bg-[var(--bg-plum)] p-5 flex flex-col justify-between gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-[11px] tracking-widest text-[#A8A6AE]">${serial}</span>
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-[#A8A6AE]">${category}</span>
+                  </div>
                   <div>
-                    <span class="inline-flex rounded-sm bg-[#1C1C1E] px-3 py-1 text-xs font-semibold text-[#F2F2F0]">
+                    <span class="inline-flex rounded-[2px] border border-[var(--accent)] bg-[#070709] px-2.5 py-1 font-mono text-xs font-semibold text-[var(--accent)]">
                       ${badge}
                     </span>
-                    <h3 class="mt-3 font-display text-xl leading-snug text-primary font-semibold">
-                      ${title}
-                    </h3>
-                    <p class="mt-2 text-sm text-muted-foreground font-medium">
-                      ${organizer}
-                    </p>
-                    <p class="mt-1 font-mono text-xs text-leaf font-semibold">
-                      ${period}
+                  </div>
+                  <p class="font-mono text-xs text-[#F2F0EB]">${period}</p>
+                </div>
+
+                <div>
+                  <button type="button" id="btn-acc-${itemId}" onclick="toggleAccordion('${itemId}')" aria-expanded="${isFirst ? 'true' : 'false'}" aria-controls="content-${itemId}"
+                    class="w-full min-h-[44px] p-5 sm:p-6 text-left flex items-start justify-between gap-4 hover:bg-[#17171C] transition-colors">
+                    <div>
+                      <h3 class="font-display text-xl leading-snug text-[#F2F0EB] font-bold">
+                        ${title}
+                      </h3>
+                      <p class="mt-2 text-sm text-[#A8A6AE] font-medium">
+                        ${organizer}
+                      </p>
+                    </div>
+                    <span id="toggle-sign-${itemId}" class="grid size-8 shrink-0 place-items-center rounded-[2px] border border-[#5E5B66] font-mono text-sm font-bold text-[#F2F0EB]" aria-hidden="true">
+                      ${isFirst ? '-' : '+'}
+                    </span>
+                  </button>
+                  <div id="content-${itemId}" class="accordion-content px-5 sm:px-6 pb-5 sm:pb-6 ${isFirst ? 'block' : 'hidden'}">
+                    <p class="text-sm leading-relaxed text-[#D8D6D0] border-t border-[#2B2933] pt-4">
+                      ${description}
                     </p>
                   </div>
-                  <svg id="chevron-${itemId}" class="chevron-icon mt-1 size-5 shrink-0 text-muted-foreground transition-transform ${isFirst ? 'rotate-180' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                  </svg>
-                </div>
-                <div id="content-${itemId}" class="accordion-content mt-4 ${isFirst ? 'block' : 'hidden'}">
-                  <p class="text-sm leading-relaxed text-foreground/80 border-t border-border/70 pt-3">
-                    ${description}
-                  </p>
                 </div>
               </div>
             </li>
@@ -284,26 +291,27 @@
       }
     }
 
-    // 7. Gallery Page: Bento Grid & window.photos update
+    // 7. Gallery Page: Darkroom Contact Sheet
     const galleryContainer = document.querySelector('[data-cms-list="gallery.photos"]');
     if (galleryContainer && Array.isArray(data.gallery)) {
       window.photos = data.gallery;
       galleryContainer.innerHTML = data.gallery.map((photo, index) => {
         const delay = (0.05 + (index % 6) * 0.05).toFixed(2);
-        // Special bento spans: 0 is row-span-2, 3 is col-span-2
-        const spanClass = index === 0 ? 'sm:row-span-2' : (index === 3 ? 'sm:col-span-2' : '');
+        const frameNo = String(index + 1).padStart(2, '0') + 'A';
         const src = escapeHtml(photo.src);
         const alt = escapeHtml(photo.alt || photo.caption || '');
         const caption = escapeHtml(photo.caption || photo.alt || 'View photo');
 
         return `
-          <div class="reveal is-visible ${spanClass}" style="--delay: ${delay}s">
-            <button type="button" onclick="openLightbox(${index})" class="card-hover-effect group relative h-full w-full overflow-hidden rounded-sm border border-border bg-[#141416] focus:outline-none">
-              <img src="${src}" alt="${alt}" class="h-full w-full object-cover" style="filter: none !important; -webkit-filter: none !important;" loading="lazy" />
-              <span class="absolute inset-0 bg-gradient-to-t from-[#0B0B0C]/85 via-[#0B0B0C]/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"></span>
-              <span class="absolute bottom-4 left-5 flex items-center gap-2 text-sm font-medium text-[#F2F2F0] opacity-0 transition-all duration-300 group-hover:opacity-100">
-                <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
-                ${caption}
+          <div class="reveal is-visible" style="--delay: ${delay}s">
+            <button type="button" onclick="openLightbox(${index})" class="card-hover-effect group relative block aspect-[4/3] w-full overflow-hidden rounded-[2px] border border-[#2B2933] bg-[#111114] text-left">
+              <img src="${src}" alt="${alt}" class="noir-photo h-full w-full object-cover" loading="lazy" />
+              <span class="absolute top-3 left-3 rounded-[2px] bg-[#070709]/85 border border-[#5E5B66] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#F2F0EB]">
+                ${frameNo}
+              </span>
+              <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#070709] via-[#070709]/80 to-transparent px-4 pb-3.5 pt-10 flex items-center justify-between gap-2">
+                <span class="text-sm font-semibold text-[#F2F0EB] truncate">${caption}</span>
+                <span class="font-mono text-[11px] text-[var(--accent)] shrink-0">OPEN</span>
               </span>
             </button>
           </div>
@@ -340,14 +348,13 @@
     if (!badge) {
       badge = document.createElement('div');
       badge.id = 'cms-draft-indicator';
-      badge.className = 'fixed bottom-5 left-5 z-[9999] flex items-center gap-3 rounded-2xl border border-amber-500/40 bg-[#141416]/95 px-4 py-2.5 shadow-2xl backdrop-blur-md text-xs text-white transition-all';
+      badge.className = 'fixed bottom-5 left-5 z-[9999] flex items-center gap-3 rounded-[2px] border border-[var(--accent)] bg-[#111114] px-4 py-2.5 text-xs text-[#F2F0EB]';
       document.body.appendChild(badge);
     }
     badge.innerHTML = `
-      <span class="size-2.5 rounded-full bg-amber-400 animate-pulse"></span>
-      <span class="font-medium tracking-wide">CMS Draft Preview</span>
-      <a href="admin.html#achievements" class="rounded-lg bg-white/10 px-2.5 py-1 text-white hover:bg-white/20 transition-colors font-medium">Edit in Admin</a>
-      <button id="cmsClearDraftBtn" class="text-[#9A9A9E] hover:text-white transition-colors ml-1" title="Reset ke data awal">✕</button>
+      <span class="font-mono text-[10px] uppercase tracking-wider text-[var(--accent)] font-semibold">DRAFT</span>
+      <a href="admin.html#achievements" class="rounded-[2px] border border-[#5E5B66] bg-[#17131D] px-2.5 py-1.5 text-[#F2F0EB] hover:border-[#F2F0EB] transition-colors font-medium">Edit in Admin</a>
+      <button id="cmsClearDraftBtn" type="button" aria-label="Reset draft preview" class="min-w-[32px] min-h-[32px] text-[#A8A6AE] hover:text-[#F2F0EB] transition-colors">X</button>
     `;
 
     document.getElementById('cmsClearDraftBtn')?.addEventListener('click', () => {
@@ -381,17 +388,22 @@
       document.title = `${name} - ${role}`;
     }
 
-    // 2. Dynamic SVG Favicon from profile.monogram
+    // 2. Dynamic SVG Favicon from profile.monogram (sharp 2px style)
     const monogram = escapeHtml(profile.monogram || 'Dv');
     const faviconEl = document.querySelector('link[rel="icon"]');
     if (faviconEl) {
-      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23141416' stroke='%232E2E30' stroke-width='4'/><text x='50%' y='55%' dominant-baseline='central' text-anchor='middle' fill='%23F2F2F0' font-family='sans-serif' font-size='46' font-weight='bold' letter-spacing='-1.5'>${monogram}</text></svg>`;
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='6' fill='%23070709' stroke='%23F05252' stroke-width='5'/><text x='50%' y='55%' dominant-baseline='central' text-anchor='middle' fill='%23F2F0EB' font-family='sans-serif' font-size='44' font-weight='bold' letter-spacing='-1.5'>${monogram}</text></svg>`;
       faviconEl.setAttribute('href', 'data:image/svg+xml,' + encodeURIComponent(svg));
     }
 
-    // 3. Theme Accent Color
-    if (site.accentColor) {
-      document.documentElement.style.setProperty('--accent-moody', site.accentColor);
+    // 3. Theme Preset + Optional Custom Accent Override
+    const presetDefaults = { crimson: '#F05252', violet: '#B794F4', noir: '#F2F0EB' };
+    const preset = ['crimson', 'violet', 'noir'].includes(site.themePreset) ? site.themePreset : 'crimson';
+    document.documentElement.setAttribute('data-theme', preset);
+    if (site.accentColor && site.accentColor.toUpperCase() !== presetDefaults[preset]) {
+      document.documentElement.style.setProperty('--accent', site.accentColor);
+    } else {
+      document.documentElement.style.removeProperty('--accent');
     }
 
     // 4. Watermark Controls (#ruanmeiWatermark)
@@ -421,8 +433,8 @@
       }
     }
 
-    // 5. Music Widget Visibility (#bimaMusicBoxRoot)
-    const musicRoot = document.getElementById('bimaMusicBoxRoot');
+    // 5. Music Widget Visibility (#musicBoxRoot)
+    const musicRoot = document.getElementById('musicBoxRoot');
     if (musicRoot) {
       musicRoot.style.display = site.musicEnabled === false ? 'none' : '';
     }

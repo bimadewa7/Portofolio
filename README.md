@@ -1,6 +1,6 @@
 # Editorial Dark Portfolio & Modular Static CMS
 
-Template portofolio statis (HTML + Tailwind CDN + Vanilla JS) dengan **CMS Editor (`admin.html`)**, pemutar musik persisten lintas-halaman, dan konfigurasi penuh melalui satu file JSON (`data/content.json`) — tanpa perlu proses build atau backend.
+Template portofolio statis (HTML + Tailwind CDN + Vanilla JS) dengan **CMS Editor (`admin.html`)**, pemutar musik persisten lintas-halaman, dan konfigurasi penuh melalui satu file JSON (`data/content.json`), tanpa perlu proses build atau backend.
 
 ## Cara Pakai Untuk Siapa Saja (Clone & Customize)
 

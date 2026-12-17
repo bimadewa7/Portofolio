@@ -1,25 +1,36 @@
-@import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Ma+Shan+Zheng&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap');
 
-/* ==========================================================================
-   BIMA ARYA DEWA — MOODY INDIE AESTHETICS (THE NEIGHBOURHOOD & ARCTIC MONKEYS)
-   Core Design System: Film Grain, Ambient Glow, Kinetic Typography, Smooth Transitions
-   ========================================================================== */
-
-/* 1. Global Reset & Typography Baseline */
+/* Alt-Rock Editorial Design System (Vinyl Liner Notes & Zine) */
 :root {
-  --bg-deep: #0B0B0C;
-  --bg-surface: #141416;
-  --bg-surface-elevated: #1C1C1E;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(255, 255, 255, 0.2);
-  --text-primary: #F2F2F0;
-  --text-muted: #9A9A9E;
-  --accent-moody: #A0938A; /* Warm dusty rose-clay / vinyl jacket */
-  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --bg-void: #070709;
+  --bg-surface: #111114;
+  --bg-plum: #17131D;
+  --border-subtle: #2B2933;
+  --border-interactive: #5E5B66;
+  --text-primary: #F2F0EB;
+  --text-muted: #A8A6AE;
+  --accent: #F05252;
+  --accent-solid: #B81D24;
+  --accent-fg: #FFFFFF;
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root[data-theme="violet"] {
+  --bg-plum: #14101D;
+  --accent: #B794F4;
+  --accent-solid: #6D28D9;
+  --accent-fg: #FFFFFF;
+}
+
+:root[data-theme="noir"] {
+  --bg-plum: #141416;
+  --accent: #F2F0EB;
+  --accent-solid: #F2F0EB;
+  --accent-fg: #070709;
 }
 
 html {
-  background-color: var(--bg-deep);
+  background-color: var(--bg-void);
   color: var(--text-primary);
   scroll-behavior: smooth;
   text-rendering: optimizeLegibility;
@@ -28,16 +39,16 @@ html {
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: var(--bg-deep);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bg-void);
   color: var(--text-primary);
-  line-height: 1.7;
+  line-height: 1.65;
   overflow-x: hidden;
   position: relative;
-  min-height: 100vh;
+  min-height: 100dvh;
 }
 
-/* 2. Film Grain Overlay (The Neighbourhood Noir Aesthetic) */
+/* Analog vinyl sleeve film grain overlay */
 body::after {
   content: "";
   position: fixed;
@@ -51,128 +62,94 @@ body::after {
   background-repeat: repeat;
 }
 
-/* 3. Selection Styling */
 ::selection {
-  background-color: var(--accent-moody);
-  color: #0B0B0C;
+  background-color: var(--accent-solid);
+  color: var(--accent-fg);
 }
 
-::-moz-selection {
-  background-color: var(--accent-moody);
-  color: #0B0B0C;
+/* Global accessible focus ring (R-32) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
-/* 4. Sleek Dark Scrollbar */
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-deep);
+  background: var(--bg-void);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #252528;
-  border-radius: 9999px;
-  border: 2px solid var(--bg-deep);
+  background: #2B2933;
+  border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3A3A3E;
+  background: var(--border-interactive);
 }
 
-/* 5. Ambient Floating Fog Orbs (Arctic Monkeys Moody Atmosphere) */
-.fog-orb {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-  filter: blur(90px);
-  opacity: 0.12;
-  z-index: 0;
-  will-change: transform, opacity;
-  animation: floatFog 22s ease-in-out infinite alternate;
+/* Typography Families */
+h1, h2, h3, .font-display {
+  font-family: 'Syne', sans-serif !important;
+  letter-spacing: -0.025em;
 }
 
-.fog-orb-1 {
-  width: 480px;
-  height: 480px;
-  background: radial-gradient(circle, rgba(160, 147, 138, 0.4) 0%, rgba(20, 20, 24, 0) 70%);
-  top: 5%;
-  right: -5%;
-  animation-duration: 25s;
+.font-mono,
+code,
+pre {
+  font-family: 'JetBrains Mono', monospace !important;
 }
 
-.fog-orb-2 {
-  width: 550px;
-  height: 550px;
-  background: radial-gradient(circle, rgba(100, 100, 120, 0.3) 0%, rgba(11, 11, 12, 0) 70%);
-  top: 40%;
-  left: -10%;
-  animation-duration: 30s;
-  animation-delay: -7s;
+.eyebrow,
+.accent-text {
+  color: var(--accent);
+  letter-spacing: 0.14em;
+  font-weight: 600;
 }
 
-.fog-orb-3 {
-  width: 420px;
-  height: 420px;
-  background: radial-gradient(circle, rgba(160, 147, 138, 0.25) 0%, rgba(11, 11, 12, 0) 70%);
-  bottom: 10%;
-  right: 15%;
-  animation-duration: 22s;
-  animation-delay: -14s;
-}
-
-@keyframes floatFog {
-  0% {
-    transform: translate(0, 0) scale(1);
-    opacity: 0.09;
-  }
-  50% {
-    transform: translate(30px, -25px) scale(1.08);
-    opacity: 0.16;
-  }
-  100% {
-    transform: translate(-25px, 20px) scale(0.95);
-    opacity: 0.11;
-  }
-}
-
-/* 6. Header Glassmorphism */
+/* Header & Tracklist Navigation */
 #siteHeader {
-  background: rgba(11, 11, 12, 0.82) !important;
-  backdrop-filter: blur(20px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
-  transition: border-color 0.3s ease, background-color 0.3s ease;
+  background: rgba(7, 7, 9, 0.94);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 
-/* 7. Enhanced Navigation Links with Kinetic Underline */
 a.nav-link {
   position: relative;
-  display: inline-block;
-  color: #9A9A9E !important;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  transition: color 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-muted);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: color 0.2s ease;
   text-decoration: none;
 }
 
 a.nav-link::after {
   content: '';
   position: absolute;
-  bottom: 0;
+  bottom: 6px;
   left: 0;
   width: 100%;
-  height: 1.5px;
-  background: #F2F2F0;
+  height: 2px;
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: right;
-  transition: transform 0.35s var(--ease-cinematic);
+  transition: transform 0.3s var(--ease-editorial);
 }
 
 a.nav-link:hover {
-  color: #F2F2F0 !important;
+  color: var(--text-primary);
 }
 
 a.nav-link:hover::after {
@@ -181,85 +158,168 @@ a.nav-link:hover::after {
 }
 
 a.nav-link.is-active {
-  color: #F2F2F0 !important;
-  font-weight: 500 !important;
+  color: var(--text-primary);
+  font-weight: 600;
 }
 
 a.nav-link.is-active::after {
   transform: scaleX(1);
-  background: #F2F2F0;
+  background: var(--accent);
 }
 
-/* 8. Cinematic Scroll Reveal Animations (Clean Fade-In) */
+/* Scroll Reveals */
 .reveal {
   opacity: 0;
-  transition: opacity 0.6s var(--ease-cinematic);
-  will-change: opacity;
+  transform: translateY(10px);
+  transition: opacity 0.5s var(--ease-editorial), transform 0.5s var(--ease-editorial);
+  will-change: opacity, transform;
 }
 
 .reveal.is-visible {
   opacity: 1;
+  transform: translateY(0);
 }
 
-/* Delay modifiers for staggered reveals */
 .reveal[style*="--delay"] {
   transition-delay: var(--delay);
 }
 
-/* 9. Card & Interactive Flat Border Effects */
+/* Zine & Ledger Surface Hover */
 .card-hover-effect {
-  transition: border-color 0.25s ease, background-color 0.25s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .card-hover-effect:hover {
-  border-color: #F2F2F0 !important;
+  border-color: var(--text-primary) !important;
 }
 
-/* 10. Moody Eyebrows & Accents */
-.eyebrow,
-.text-gold,
-.accent-text {
-  color: var(--accent-moody) !important;
-  letter-spacing: 0.05em;
-  font-weight: 500;
+/* Kinetic Zine Marquee (used once on Overview page) */
+.zine-marquee {
+  overflow: hidden;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-plum);
+  user-select: none;
 }
 
-/* 11. Headings Style Polish */
-h1, h2, h3, .font-display {
-  font-family: 'Space Grotesk', sans-serif !important;
-  letter-spacing: -0.02em;
+.zine-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+  padding: 0.9rem 0;
+  animation: zineScroll 32s linear infinite;
 }
 
-/* 12. Monospace Elements */
-.font-mono,
-code,
-pre {
-  font-family: 'JetBrains Mono', monospace !important;
+.zine-marquee:hover .zine-marquee-track {
+  animation-play-state: paused;
 }
 
-/* 13. Page Transitions (Motion Blur & Scale) */
-.transition-page {
-  transition: opacity 0.45s var(--ease-cinematic), transform 0.45s var(--ease-cinematic), filter 0.45s var(--ease-cinematic);
+@keyframes zineScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
-.is-transitioning {
-  opacity: 0;
-  transform: scale(0.97);
-  filter: blur(8px);
+/* Vinyl Sleeve Noir Photo Filter */
+.noir-photo {
+  filter: grayscale(100%) contrast(1.08);
+  transition: filter 0.35s var(--ease-editorial), transform 0.5s var(--ease-editorial);
 }
 
-/* 14. Subtle Photo Parallax & Vignette Polish */
-.vignette {
-  position: fixed;
-  inset: 0;
-  background: radial-gradient(circle at 50% 40%, transparent 45%, rgba(11, 11, 12, 0.75) 100%);
-  pointer-events: none;
-  z-index: 10;
+.group:hover .noir-photo,
+.group:focus-visible .noir-photo,
+.photo-hero-card:hover .noir-photo {
+  filter: grayscale(0%) contrast(1.04);
 }
 
-/* 15. Lightbox Modal Transitions */
+@media (hover: none) {
+  .noir-photo {
+    filter: grayscale(0%) contrast(1.04);
+  }
+}
+
+/* Editorial Corner Stamp */
+.zine-stamp {
+  background: var(--bg-void);
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  transform: rotate(-2deg);
+}
+
+/* Concert Ticket Stub (Achievements) */
+.ticket-stub {
+  position: relative;
+  border: 1px solid var(--border-subtle);
+  border-radius: 2px;
+  background: var(--bg-surface);
+  transition: border-color 0.2s ease;
+}
+
+.ticket-stub:hover {
+  border-color: var(--border-interactive);
+}
+
+.ticket-stub-seam {
+  border-bottom: 1px dashed var(--border-interactive);
+}
+
+@media (min-width: 768px) {
+  .ticket-stub-seam {
+    border-bottom: 0;
+    border-right: 1px dashed var(--border-interactive);
+  }
+}
+
+/* EQ Studio Meter Bar */
+.eq-meter {
+  height: 6px;
+  border-radius: 2px;
+  background: #23212A;
+  overflow: hidden;
+}
+
+.eq-meter-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--accent);
+  transition: width 0.8s var(--ease-editorial);
+}
+
+/* Form Input */
+.form-input {
+  width: 100%;
+  background: var(--bg-void);
+  border: 1px solid var(--border-interactive);
+  border-radius: 2px;
+  padding: 0.75rem 0.95rem;
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.form-input::placeholder {
+  color: #8E8C96;
+}
+
+.form-input:focus {
+  border-color: var(--text-primary);
+  background-color: var(--bg-surface);
+}
+
+/* Tactile Press */
+button,
+a.inline-flex,
+a.group {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.12s ease;
+}
+
+button:active,
+a.inline-flex:active {
+  transform: translateY(1px);
+}
+
+/* Lightbox Modal */
 #lightboxModal {
-  transition: opacity 0.3s var(--ease-cinematic);
+  transition: opacity 0.25s var(--ease-editorial);
 }
 
 #lightboxModal.hidden {
@@ -271,78 +331,34 @@ pre {
   opacity: 1;
 }
 
-#lightboxImg {
-  transition: transform 0.4s var(--ease-cinematic), opacity 0.3s ease;
+/* Page Transition */
+.transition-page {
+  transition: opacity 0.4s var(--ease-editorial), transform 0.4s var(--ease-editorial);
 }
 
-/* 16. Unified Moody Indie Footer */
+.is-transitioning {
+  opacity: 0;
+  transform: scale(0.985);
+}
+
+/* Unified Editorial Footer */
 footer {
-  background-color: #0E0E10 !important;
-  color: #F2F2F0 !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background-color: #09090B;
+  color: var(--text-primary);
+  border-top: 1px solid var(--border-subtle);
 }
 
 footer p,
 footer a {
-  color: rgba(242, 242, 240, 0.7) !important;
+  color: var(--text-muted);
   transition: color 0.2s ease;
 }
 
 footer a:hover {
-  color: #F2F2F0 !important;
+  color: var(--text-primary);
 }
 
-footer .eyebrow {
-  color: var(--accent-moody) !important;
-}
-
-footer .font-display {
-  color: #F2F2F0 !important;
-}
-
-footer .border-t {
-  border-color: rgba(255, 255, 255, 0.06) !important;
-}
-
-/* 17. Profile Card Raw Styling */
-.photo-hero-card > div:first-child {
-  transition: border-color 0.25s ease;
-}
-
-.photo-hero-card:hover > div:first-child {
-  border-color: #F2F2F0 !important;
-}
-
-/* 18. Modern Form Input Flat Focus */
-.form-input {
-  transition: border-color 0.2s ease, background-color 0.2s ease !important;
-}
-
-.form-input:focus {
-  border-color: #F2F2F0 !important;
-  box-shadow: none !important;
-  background-color: #161619 !important;
-}
-
-/* 19. Solid Button Transitions */
-button,
-a.inline-flex,
-a.group {
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-/* 20. Form Validation Shake Animation */
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  20%, 60% { transform: translateX(-4px); }
-  40%, 80% { transform: translateX(4px); }
-}
-
-.animate-shake {
-  animation: shake 0.35s ease-in-out;
-}
-
-/* 21. Ruan Mei Calligraphy Background Watermark */
+/* Ruan Mei Calligraphy Background Watermark */
 .ruanmei-watermark {
   position: fixed;
   right: clamp(0.5rem, 2.2vw, 2.5rem);
@@ -365,7 +381,7 @@ a.group {
   font-size: clamp(6.5rem, 14vw, 13.5rem);
   line-height: 0.95;
   letter-spacing: 0.06em;
-  color: #F2F2F0;
+  color: var(--text-primary);
   opacity: 0.048;
 }
 
@@ -377,11 +393,11 @@ a.group {
   height: clamp(1.9rem, 2.6vw, 2.5rem);
   font-size: clamp(1.05rem, 1.45vw, 1.35rem);
   line-height: 1;
-  color: rgba(242, 242, 240, 0.55);
-  background: rgba(185, 58, 58, 0.16);
-  border: 1.5px solid rgba(185, 58, 58, 0.35);
-  border-radius: 4px;
-  opacity: 0.5;
+  color: rgba(242, 240, 235, 0.72);
+  background: rgba(184, 29, 36, 0.22);
+  border: 1.5px solid rgba(240, 82, 82, 0.48);
+  border-radius: 2px;
+  opacity: 0.65;
   transform: rotate(-3deg);
 }
 
@@ -400,9 +416,20 @@ a.group {
     width: 1.6rem;
     height: 1.6rem;
     font-size: 0.9rem;
-    opacity: 0.35;
+    opacity: 0.45;
   }
 }
 
-
-
+@media (prefers-reduced-motion: reduce) {
+  .zine-marquee-track {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .noir-photo {
+    transition: none;
+  }
+}

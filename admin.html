@@ -130,10 +130,10 @@
   </style>
 </head>
 
-<body class="min-h-screen bg-[#0B0B0C] font-sans text-[#F2F2F0] antialiased">
+<body class="min-h-[100dvh] bg-[#0B0B0C] font-sans text-[#F2F2F0] antialiased">
 
   <!-- ================= LAYOUT SPLIT-PANE ================= -->
-  <div class="flex min-h-screen">
+  <div class="flex min-h-[100dvh]">
 
     <!-- SIDEBAR KIRI (Tetap) -->
     <aside class="w-64 border-r border-[#2E2E30] bg-[#0B0B0C] flex flex-col justify-between p-5 shrink-0 fixed inset-y-0 left-0 z-40 overflow-y-auto">
@@ -212,7 +212,7 @@
     </aside>
 
     <!-- AREA KONTEN KANAN -->
-    <div class="flex-1 ml-64 flex flex-col min-h-screen bg-[#141416]">
+    <div class="flex-1 ml-64 flex flex-col min-h-[100dvh] bg-[#141416]">
       
       <!-- Top Action Bar (Sticky) -->
       <header class="sticky top-0 z-30 bg-[#0B0B0C] border-b border-[#2E2E30] px-8 py-4 flex items-center justify-between">
@@ -521,14 +521,23 @@
             </div>
 
             <div class="grid gap-4 sm:grid-cols-2">
+              <div class="sm:col-span-2">
+                <label class="admin-label">Theme Preset (Vibe Situs)</label>
+                <select id="site-themePreset" class="admin-input cursor-pointer" onchange="updateSiteThemePreset(this.value)">
+                  <option value="crimson">Crimson Liner Notes (MCR / PTV - Dried Crimson)</option>
+                  <option value="violet">After Hours Violet (Chase Atlantic - Smoky Violet)</option>
+                  <option value="noir">Wiped Out Monochrome (The Neighbourhood - High-Contrast Noir)</option>
+                </select>
+                <span class="admin-hint">Mengubah palet warna, permukaan bruised-plum, dan kontras tombol utama secara menyeluruh.</span>
+              </div>
               <div>
-                <label class="admin-label">Warna Aksen (--accent-moody)</label>
+                <label class="admin-label">Warna Aksen (--accent)</label>
                 <div class="flex items-center gap-2.5">
-                  <input type="color" id="site-accentColorPicker" value="#A0938A"
+                  <input type="color" id="site-accentColorPicker" value="#F05252"
                     oninput="updateSiteAccent(this.value)"
                     class="h-10 w-12 shrink-0 cursor-pointer rounded border border-[#2E2E30] bg-[#0B0B0C] p-1" />
                   <input type="text" id="site-accentColor" class="admin-input font-mono text-xs"
-                    placeholder="#A0938A" oninput="updateSiteAccent(this.value)" />
+                    placeholder="#F05252" oninput="updateSiteAccent(this.value)" />
                 </div>
               </div>
               <div>
@@ -610,7 +619,7 @@
               </div>
             </div>
             <textarea id="rawJsonTextarea" rows="22" spellcheck="false"
-              class="w-full rounded border border-[#2E2E30] bg-[#0B0B0C] p-4 font-mono text-xs text-[#F2F2F0] outline-none focus:border-[#F2F2F0] leading-relaxed"></textarea>
+              class="w-full rounded border border-[#2E2E30] bg-[#0B0B0C] p-4 font-mono text-xs text-[#F2F2F0] focus:border-[#F2F2F0] leading-relaxed"></textarea>
           </div>
         </section>
 
@@ -753,6 +762,17 @@
       if (pickerEl && /^#[0-9a-fA-F]{6}$/.test(clean)) pickerEl.value = clean;
     }
 
+    function updateSiteThemePreset(preset) {
+      const presetMap = {
+        crimson: '#F05252',
+        violet: '#B794F4',
+        noir: '#F2F0EB'
+      };
+      const safePreset = presetMap[preset] ? preset : 'crimson';
+      updateField('site.themePreset', safePreset);
+      updateSiteAccent(presetMap[safePreset]);
+    }
+
     function updateWatermarkOpacity(val) {
       const num = parseFloat(val);
       const safe = isNaN(num) ? 0.048 : num;
@@ -844,7 +864,9 @@
 
       // 9. Site & Appearance
       const site = CMS_DATA.site || {};
-      const accent = site.accentColor || '#A0938A';
+      const preset = ['crimson', 'violet', 'noir'].includes(site.themePreset) ? site.themePreset : 'crimson';
+      document.getElementById('site-themePreset').value = preset;
+      const accent = site.accentColor || '#F05252';
       document.getElementById('site-accentColor').value = accent;
       if (/^#[0-9a-fA-F]{6}$/.test(accent)) {
         document.getElementById('site-accentColorPicker').value = accent;
@@ -1311,9 +1333,10 @@
       }
       CMS_DATA = {
         site: {
+          themePreset: 'crimson',
           titleSuffix: 'Portfolio & CV',
           footerNote: 'Personal Portfolio.',
-          accentColor: '#A0938A',
+          accentColor: '#F05252',
           watermarkEnabled: false,
           watermarkText: 'YN',
           watermarkSeal: '',
