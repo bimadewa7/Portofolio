@@ -1607,6 +1607,124 @@
       counters.forEach(c => countObserver.observe(c));
     }
 
+    // 3.2 Bio Portrait: Monochrome -> Color Ink-Bleed Reveal on Press
+    const portraitToggle = document.getElementById('bioPortraitToggle');
+    if (portraitToggle && !portraitToggle._hasBleedHandler) {
+      portraitToggle._hasBleedHandler = true;
+      const colorImg = document.getElementById('bioPortraitColor');
+      const bwImg = document.getElementById('bioPortraitBw');
+      const hintEl = document.getElementById('bioPortraitHint');
+      const railTextEl = document.getElementById('bioFilmRailText');
+
+      const syncBwSrc = () => {
+        if (colorImg && bwImg) {
+          const nextSrc = colorImg.getAttribute('src') || '';
+          if (nextSrc && bwImg.getAttribute('src') !== nextSrc) {
+            bwImg.setAttribute('src', nextSrc);
+          }
+        }
+      };
+      syncBwSrc();
+
+      if (colorImg && typeof MutationObserver === 'function') {
+        const srcObserver = new MutationObserver(syncBwSrc);
+        srcObserver.observe(colorImg, { attributes: true, attributeFilter: ['src'] });
+      }
+
+      let isColor = false;
+      let bleedProgress = 0;
+      let bleedRaf = null;
+
+      const applyBleedFrame = (progress, pctX, pctY) => {
+        if (!bwImg) return;
+        const p = Math.max(0, Math.min(1, progress));
+        if (p <= 0.001) {
+          bwImg.style.opacity = '1';
+          bwImg.style.webkitMaskImage = '';
+          bwImg.style.maskImage = '';
+          return;
+        }
+        if (p >= 0.999) {
+          bwImg.style.opacity = '0';
+          bwImg.style.webkitMaskImage = '';
+          bwImg.style.maskImage = '';
+          return;
+        }
+        const holeEnd = p * 148;
+        const edgeEnd = Math.min(165, holeEnd + 28);
+        const maskVal = `radial-gradient(circle at ${pctX}% ${pctY}%, transparent 0%, transparent ${holeEnd.toFixed(1)}%, #000 ${edgeEnd.toFixed(1)}%, #000 100%)`;
+        bwImg.style.opacity = (1 - p * 0.65).toFixed(3);
+        bwImg.style.webkitMaskImage = maskVal;
+        bwImg.style.maskImage = maskVal;
+      };
+
+      const triggerBleedToggle = (clientX, clientY) => {
+        const rect = portraitToggle.getBoundingClientRect();
+        const pctX = (typeof clientX === 'number' && rect.width > 0)
+          ? Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100))
+          : 50;
+        const pctY = (typeof clientY === 'number' && rect.height > 0)
+          ? Math.max(0, Math.min(100, ((clientY - rect.top) / rect.height) * 100))
+          : 42;
+
+        isColor = !isColor;
+        portraitToggle.setAttribute('aria-pressed', String(isColor));
+        portraitToggle.classList.toggle('is-color-active', isColor);
+        if (hintEl) {
+          hintEl.textContent = isColor ? '❖ COLOR DEVELOPED' : '❖ TAP PHOTO // BLEED COLOR';
+        }
+        if (railTextEl) {
+          railTextEl.textContent = isColor ? 'NEG.05A ◈ COLOR' : 'NEG.05A ◈ MONO';
+        }
+        if (typeof window.triggerComicPop === 'function') {
+          const popX = typeof clientX === 'number' ? clientX : rect.left + rect.width / 2;
+          const popY = typeof clientY === 'number' ? clientY : rect.top + 32;
+          window.triggerComicPop(popX, popY, isColor ? 'DEVELOPED!' : 'MONO!', !isColor);
+        }
+
+        if (bleedRaf) {
+          cancelAnimationFrame(bleedRaf);
+          bleedRaf = null;
+        }
+
+        const startP = bleedProgress;
+        const targetP = isColor ? 1 : 0;
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reducedMotion || !bwImg) {
+          bleedProgress = targetP;
+          applyBleedFrame(targetP, pctX, pctY);
+          return;
+        }
+
+        const duration = 820;
+        const t0 = performance.now();
+        const step = (now) => {
+          const t = Math.min(1, (now - t0) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          bleedProgress = startP + (targetP - startP) * eased;
+          applyBleedFrame(bleedProgress, pctX, pctY);
+          if (t < 1) {
+            bleedRaf = requestAnimationFrame(step);
+          } else {
+            bleedRaf = null;
+            bleedProgress = targetP;
+            applyBleedFrame(targetP, pctX, pctY);
+          }
+        };
+        bleedRaf = requestAnimationFrame(step);
+      };
+
+      portraitToggle.addEventListener('click', (e) => {
+        triggerBleedToggle(e.clientX, e.clientY);
+      });
+      portraitToggle.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          triggerBleedToggle(null, null);
+        }
+      });
+    }
+
     // 3.5 Expertise: Slim Shuffled Scratch Cards (deranged order per visit)
     const scratchGridEl = document.getElementById('expertiseScratchGrid') || document.querySelector('[data-cms-list="expertise.domains"]');
     if (scratchGridEl || window.location.pathname.includes('expertise.html')) {
@@ -2914,15 +3032,17 @@
               const caption = escHtml(photo.caption || photo.alt || `Frame ${frameNo}`);
               return `
                 <div class="album-card" data-photo-index="${idx}">
-                  <img src="${src}" alt="${alt}" draggable="false" class="noir-photo h-full w-full object-cover pointer-events-none" loading="eager" />
-                  <span class="absolute top-3 left-3 rounded-[2px] bg-[#040405]/90 border border-[#46404D] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#CFC9C2]">
-                    ${frameNo}
-                  </span>
-                  <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#040405] via-[#040405]/85 to-transparent px-5 pb-4 pt-12 flex items-end justify-between gap-3">
-                    <div>
-                      <p class="font-display text-lg font-bold text-[#CFC9C2] leading-tight">${caption}</p>
-                      <p class="font-mono text-[11px] text-[#8E8891] mt-1">DRAG SLEEVE OR TAP TO EXPAND</p>
+                  <div class="polaroid-photo-well">
+                    <img src="${src}" alt="${alt}" draggable="false" class="noir-photo h-full w-full object-cover pointer-events-none" loading="eager" />
+                  </div>
+                  <div class="polaroid-chin">
+                    <div class="min-w-0">
+                      <p class="font-emo-italic text-xl font-bold text-[#141018] leading-tight truncate">${caption}</p>
+                      <p class="font-mono text-[10px] uppercase tracking-wider text-[#47404F] mt-0.5">SWIPE OR TAP TO EXPAND</p>
                     </div>
+                    <span class="shrink-0 border border-[#5C0A12]/45 bg-[#5C0A12]/10 px-2 py-1 font-arcade-score text-[9px] text-[#5C0A12]">
+                      ${frameNo}
+                    </span>
                   </div>
                 </div>
               `;
@@ -2944,7 +3064,7 @@
               const alt = escHtml(photo.alt || photo.caption || '');
               const caption = escHtml(photo.caption || photo.alt || `Frame ${frameNo}`);
               return `
-                <button type="button" class="film-frame ${origIdx === activeStackIdx ? 'is-active' : ''}" data-frame-index="${origIdx}" data-comic-pop="SNAP!" aria-label="Select frame ${frameNo}: ${caption}">
+                <button type="button" class="film-frame ${origIdx === activeStackIdx ? 'is-active' : ''}" data-frame-index="${origIdx}" data-comic-pop="FRAME!" aria-label="Select frame ${frameNo}: ${caption}">
                   <div class="relative h-24 w-full overflow-hidden border-b border-[#1F1C22]">
                     <img src="${src}" alt="${alt}" draggable="false" class="noir-photo h-full w-full object-cover pointer-events-none" loading="lazy" />
                     <span class="absolute top-1.5 left-1.5 rounded-[2px] bg-[#040405]/85 px-1.5 py-0.5 font-mono text-[10px] text-[#CFC9C2]">${frameNo}</span>

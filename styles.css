@@ -13,6 +13,7 @@
   --accent-alt: #9E97A6;
   --accent-alt-solid: #232028;
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --film-grain-tile: url("data:image/png;base64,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");
 }
 
 :root[data-theme="crimson"] {
@@ -73,23 +74,21 @@ body::before {
     radial-gradient(circle at 90% 86%, rgba(35, 32, 40, 0.2) 0%, transparent 46%);
 }
 
-/* Filter 1: Global Goth Vignette & Feather-Light CRT Micro-Scanlines */
+/* Filter 1: Global Goth Vignette & Organic Film Grain */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 60;
-  background:
+  background-image:
     radial-gradient(ellipse 85% 78% at 50% 48%, transparent 55%, rgba(2, 1, 4, 0.56) 100%),
     radial-gradient(ellipse 72% 36% at 50% 0%, rgba(92, 10, 18, 0.09), transparent 70%),
-    repeating-linear-gradient(
-      180deg,
-      transparent 0px,
-      transparent 2px,
-      rgba(0, 0, 0, 0.11) 3px,
-      transparent 4px
-    );
+    var(--film-grain-tile),
+    var(--film-grain-tile);
+  background-size: 100% 100%, 100% 100%, 79px 79px, 131px 131px;
+  background-position: 0 0, 0 0, 0 0, 37px 53px;
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
 }
 
 .comic-fx-off body::after {
@@ -225,11 +224,8 @@ pre {
   border-radius: 0;
   border: 2px solid var(--border-interactive);
   background-color: #040405;
-  background-image: repeating-linear-gradient(
-    0deg,
-    rgba(255, 255, 255, 0.022) 0 2px,
-    transparent 2px 4px
-  );
+  background-image: var(--film-grain-tile);
+  background-size: 79px 79px;
   box-shadow:
     inset 0 0 0 2px #0A0A0D,
     4px 4px 0 var(--accent-alt-solid);
@@ -255,7 +251,7 @@ pre {
   text-shadow: -1.5px 0 rgba(217, 70, 84, 0.34), 1.5px 0 rgba(158, 151, 166, 0.25), 2px 2px 0 var(--accent-alt-solid), 0 0 26px rgba(92, 10, 18, 0.38);
 }
 
-/* Gothic Razor-Lattice & Nocturnal Mist Corners */
+/* Gothic Nocturnal Mist & Grain Corners */
 .halftone-corner-tr,
 .halftone-corner-bl {
   position: fixed;
@@ -268,11 +264,11 @@ pre {
 .halftone-corner-tr {
   top: 64px;
   right: 0;
-  opacity: 0.16;
+  opacity: 0.24;
   background-image:
-    radial-gradient(circle at top right, rgba(92, 10, 18, 0.42), transparent 65%),
-    repeating-linear-gradient(-45deg, rgba(217, 70, 84, 0.22) 0 1px, transparent 1px 11px),
-    repeating-linear-gradient(45deg, rgba(158, 151, 166, 0.14) 0 1px, transparent 1px 17px);
+    radial-gradient(circle at top right, rgba(92, 10, 18, 0.44), transparent 68%),
+    var(--film-grain-tile);
+  background-size: 100% 100%, 79px 79px;
   -webkit-mask-image: radial-gradient(circle at top right, #000 0%, transparent 72%);
   mask-image: radial-gradient(circle at top right, #000 0%, transparent 72%);
 }
@@ -280,11 +276,11 @@ pre {
 .halftone-corner-bl {
   bottom: 0;
   left: 0;
-  opacity: 0.15;
+  opacity: 0.22;
   background-image:
-    radial-gradient(circle at bottom left, rgba(46, 29, 66, 0.36), transparent 65%),
-    repeating-linear-gradient(45deg, rgba(158, 151, 166, 0.2) 0 1px, transparent 1px 11px),
-    repeating-linear-gradient(-45deg, rgba(217, 70, 84, 0.14) 0 1px, transparent 1px 17px);
+    radial-gradient(circle at bottom left, rgba(46, 29, 66, 0.38), transparent 68%),
+    var(--film-grain-tile);
+  background-size: 100% 100%, 89px 89px;
   -webkit-mask-image: radial-gradient(circle at bottom left, #000 0%, transparent 72%);
   mask-image: radial-gradient(circle at bottom left, #000 0%, transparent 72%);
 }
@@ -692,11 +688,8 @@ button:not(.poker-card):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame
   align-items: center;
   justify-content: center;
   background-color: var(--bg-void);
-  background-image: repeating-linear-gradient(
-    0deg,
-    rgba(255, 255, 255, 0.025) 0 2px,
-    transparent 2px 4px
-  );
+  background-image: var(--film-grain-tile);
+  background-size: 97px 97px;
   border-top: 3px solid var(--accent);
   border-bottom: 3px solid var(--accent-alt);
   transform: translate3d(-102%, 0, 0);
@@ -816,11 +809,10 @@ button:not(.poker-card):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame
   z-index: 1;
   pointer-events: none;
   background-color: #100608;
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(217, 70, 84, 0.14) 0 4px,
-    transparent 4px 12px
-  );
+  background-image:
+    radial-gradient(circle at top right, rgba(217, 70, 84, 0.2), transparent 70%),
+    var(--film-grain-tile);
+  background-size: 100% 100%, 79px 79px;
   border: 1.5px solid rgba(217, 70, 84, 0.38);
   transform: rotate(4.6deg) translate3d(10px, 8px, 0);
 }
@@ -906,6 +898,56 @@ button:not(.poker-card):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame
 .photo-border-stage {
   position: relative;
   z-index: 16;
+}
+
+/* Bio Portrait B&W -> Color Ink-Bleed Reveal */
+.bio-portrait-frame {
+  position: relative;
+  background: #070609;
+  cursor: pointer;
+}
+
+.bio-portrait-color {
+  display: block;
+  filter: contrast(1.03) saturate(1.04);
+}
+
+.bio-portrait-bw {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  filter: grayscale(100%) contrast(1.14) brightness(0.92);
+  will-change: opacity;
+}
+
+.bio-portrait-hint {
+  position: absolute;
+  bottom: 0.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  pointer-events: none;
+  white-space: nowrap;
+  padding: 0.24rem 0.6rem;
+  background: rgba(4, 4, 5, 0.86);
+  border: 1px solid rgba(207, 201, 194, 0.28);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #CFC9C2;
+  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+}
+
+.bio-portrait-frame:hover .bio-portrait-hint {
+  border-color: var(--accent);
+  color: #E4DFD9;
+}
+
+.bio-portrait-frame.is-color-active .bio-portrait-hint {
+  border-color: rgba(217, 70, 84, 0.65);
+  color: var(--accent);
 }
 
 .zine-stamp {
@@ -1041,10 +1083,9 @@ button:not(.poker-card):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame
   border-radius: 0;
   background-color: #050507;
   background-image:
-    repeating-linear-gradient(180deg, transparent 0 2px, rgba(0, 0, 0, 0.24) 3px, transparent 4px),
-    linear-gradient(rgba(207, 201, 194, 0.015) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(207, 201, 194, 0.015) 1px, transparent 1px);
-  background-size: auto, 16px 16px, 16px 16px;
+    radial-gradient(ellipse at 50% 35%, rgba(92, 10, 18, 0.14), transparent 72%),
+    var(--film-grain-tile);
+  background-size: 100% 100%, 89px 89px;
   box-shadow:
     inset 0 0 0 3px #040405,
     inset 0 0 0 4px rgba(207, 201, 194, 0.1),
@@ -1131,10 +1172,9 @@ button:not(.poker-card):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame
   border: 2px solid #1F1C22;
   background-color: #040405;
   background-image:
-    repeating-linear-gradient(180deg, transparent 0 2px, rgba(0, 0, 0, 0.3) 3px, transparent 4px),
-    linear-gradient(rgba(207, 201, 194, 0.022) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(207, 201, 194, 0.022) 1px, transparent 1px);
-  background-size: auto, 8px 8px, 8px 8px;
+    radial-gradient(ellipse at 50% 35%, rgba(92, 10, 18, 0.14), transparent 72%),
+    var(--film-grain-tile);
+  background-size: 100% 100%, 89px 89px;
   overflow: hidden;
 }
 
@@ -1397,40 +1437,85 @@ button:not(.poker-card):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame
   box-shadow: 5px 5px 0 var(--accent-solid);
 }
 
-/* Gallery: Swipeable Album Stack */
+/* Gallery: Swipeable Polaroid Album Stack */
 .album-stack-stage {
   position: relative;
   width: 100%;
-  height: 390px;
+  max-width: 392px;
+  height: 432px;
+  margin-inline: auto;
   touch-action: pan-y;
 }
 
 @media (min-width: 640px) {
   .album-stack-stage {
-    height: 450px;
+    height: 472px;
   }
 }
 
 .album-card {
   position: absolute;
   inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 14px 0 14px;
   border-radius: 2px;
-  border: 1.5px solid var(--border-interactive);
-  background: var(--bg-surface);
+  border: 1.5px solid #2A2530;
+  background: linear-gradient(180deg, #D2CBC2 0%, #C4BDB4 100%);
+  box-shadow: inset 0 0 24px rgba(20, 16, 22, 0.14);
   overflow: hidden;
-  transition: transform 0.44s var(--ease-editorial), opacity 0.34s ease;
+  transition: transform 0.44s var(--ease-editorial), opacity 0.34s ease, filter 0.34s ease;
   user-select: none;
   -webkit-user-select: none;
   backface-visibility: hidden;
   will-change: transform, opacity;
 }
 
+@media (min-width: 640px) {
+  .album-card {
+    padding: 16px 16px 0 16px;
+  }
+}
+
+.polaroid-photo-well {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  background: #08070A;
+  border: 1.5px solid #1C1820;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+.polaroid-photo-well::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 22px rgba(4, 4, 5, 0.42);
+}
+
+.polaroid-chin {
+  min-height: 74px;
+  padding: 0.65rem 0.2rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.polaroid-chin .font-arcade-score {
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.35);
+}
+
 .album-card.is-top {
   z-index: 30;
   cursor: grab;
-  border-color: var(--text-primary);
+  border-color: #3A3342;
   transform: translate3d(0, 0, 0) scale(1);
-  box-shadow: 6px 6px 0 var(--accent-solid);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.75), 6px 6px 0 var(--accent-solid);
+  filter: brightness(1);
 }
 
 .album-card.is-dragging {
@@ -1443,6 +1528,7 @@ button:not(.poker-card):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame
   transform: translate3d(-10px, 8px, 0) rotate(-3.2deg) scale(0.96);
   box-shadow: 4px 4px 0 var(--accent-alt-solid);
   opacity: 0.86;
+  filter: brightness(0.78);
   pointer-events: none;
 }
 
@@ -1450,6 +1536,7 @@ button:not(.poker-card):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame
   z-index: 10;
   transform: translate3d(12px, 14px, 0) rotate(2.8deg) scale(0.92);
   opacity: 0.6;
+  filter: brightness(0.58);
   pointer-events: none;
 }
 

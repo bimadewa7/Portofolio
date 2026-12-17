@@ -196,11 +196,18 @@
             </svg>
             <div class="flex items-stretch">
               <div class="dossier-film-rail hidden sm:flex" aria-hidden="true">
-                <span>NEG.05A ◈ RAW</span>
+                <span id="bioFilmRailText">NEG.05A ◈ MONO</span>
               </div>
               <div class="photo-border-stage flex-1 p-2 sm:p-2.5 bg-[#09080C] relative">
-                <img src="images/photo-portrait.jpg" data-cms-src="profile.avatar" data-cms-alt="profile.name" alt="Portrait of Bima Arya Dewa"
-                  class="h-[20rem] sm:h-[22rem] w-full object-cover object-top border border-[#46404D]" loading="eager" />
+                <div id="bioPortraitToggle" role="button" tabindex="0" aria-pressed="false"
+                  aria-label="Portrait of Bima Arya Dewa. Press to bleed color into monochrome photo."
+                  class="bio-portrait-frame relative overflow-hidden border border-[#46404D]">
+                  <img id="bioPortraitColor" src="images/photo-portrait.jpg" data-cms-src="profile.avatar" data-cms-alt="profile.name" alt="Portrait of Bima Arya Dewa"
+                    class="bio-portrait-color h-[20rem] sm:h-[22rem] w-full object-cover object-top" loading="eager" />
+                  <img id="bioPortraitBw" src="images/photo-portrait.jpg" alt="" aria-hidden="true"
+                    class="bio-portrait-bw h-[20rem] sm:h-[22rem] w-full object-cover object-top" loading="eager" />
+                  <span id="bioPortraitHint" class="bio-portrait-hint">❖ TAP PHOTO // BLEED COLOR</span>
+                </div>
                 <img src="images/gothic-rose-border.svg" alt="" aria-hidden="true" class="emo-rose emo-rose-bl" loading="eager" />
                 <img src="images/gothic-rose-border.svg" alt="" aria-hidden="true" class="emo-rose emo-rose-tr" loading="eager" />
               </div>
