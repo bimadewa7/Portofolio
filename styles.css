@@ -15,15 +15,6 @@
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-:root[data-theme="split-duotone"][data-side="b"] {
-  --bg-plum: #0D0D11;
-  --accent: #A9A2B2;
-  --accent-solid: #2A2630;
-  --accent-fg: #E4DFD9;
-  --accent-alt: #D94654;
-  --accent-alt-solid: #5C0A12;
-}
-
 :root[data-theme="crimson"] {
   --bg-plum: #110B0E;
   --accent: #D94654;

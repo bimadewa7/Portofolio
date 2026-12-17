@@ -399,25 +399,22 @@
       document.title = `${name} - ${role}`;
     }
 
-    // 2. Split-LP Side & Theme Preset + Optional Custom Accent Override
-    const isSideB = path.includes('gallery.html') || path.includes('contact.html');
-    const side = isSideB ? 'b' : 'a';
-    document.documentElement.setAttribute('data-side', side);
+    // 2. Unified Noir-Goth Theme Preset + Optional Custom Accent Override
+    document.documentElement.setAttribute('data-side', 'a');
 
     const validPresets = ['split-duotone', 'crimson', 'violet', 'noir'];
     const preset = validPresets.includes(site.themePreset) ? site.themePreset : 'split-duotone';
     document.documentElement.setAttribute('data-theme', preset);
 
     const presetDefaults = {
-      'split-duotone': isSideB ? '#A9A2B2' : '#D94654',
+      'split-duotone': '#D94654',
       crimson: '#D94654',
       violet: '#9E8FB2',
       noir: '#CFC9C2'
     };
     const accentUpper = site.accentColor ? site.accentColor.toUpperCase() : '';
     const isLegacyDefaultCrimson = accentUpper === '#F05252' || accentUpper === '#E83B4A';
-    const isDefaultCrimsonCarryOver = preset === 'split-duotone' && isSideB && (accentUpper === '#D94654' || isLegacyDefaultCrimson);
-    if (site.accentColor && accentUpper !== presetDefaults[preset] && !isLegacyDefaultCrimson && !isDefaultCrimsonCarryOver) {
+    if (site.accentColor && accentUpper !== presetDefaults[preset] && !isLegacyDefaultCrimson) {
       document.documentElement.style.setProperty('--accent', site.accentColor);
     } else {
       document.documentElement.style.removeProperty('--accent');
@@ -428,7 +425,7 @@
     window.CMS_COMIC_FX = comicFx;
     document.documentElement.classList.toggle('comic-fx-off', !comicFx);
 
-    // 4. Dynamic 玄 Hanko Seal Crest SVG Favicon (matches Side A / Side B / Theme Preset)
+    // 4. Dynamic 玄 Hanko Seal Crest SVG Favicon (unified across all pages)
     const faviconEl = document.querySelector('link[rel="icon"]');
     if (faviconEl) {
       let c1 = '#B91C2C';
@@ -441,10 +438,6 @@
       } else if (preset === 'violet') {
         c1 = '#9E8FB2';
         c1Dark = '#2E1D42';
-        c2 = '#B91C2C';
-      } else if (preset === 'split-duotone' && isSideB) {
-        c1 = '#9E97A6';
-        c1Dark = '#2A2630';
         c2 = '#B91C2C';
       } else if (preset === 'crimson') {
         c2 = '#B91C2C';
