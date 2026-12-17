@@ -1618,14 +1618,6 @@
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
 
-      const STAGE_IMAGES = [
-        'images/photo-certificate.jpg',
-        'images/valo.jpg',
-        'images/photo-campus2.jpg',
-        'images/photo-campus.jpg',
-        'images/rc.jpg'
-      ];
-
       const defaultAchievements = [
         {
           id: 'item-1',
@@ -1634,8 +1626,7 @@
           title: 'National Youth Accounting Competition “ACCOUNTANT 2026”',
           organizer: 'Ikatan Akuntan Indonesia (IAI Muda Malang Raya)',
           period: 'January - February 2026',
-          description: 'Selected as a national finalist after multiple qualifying rounds covering financial accounting theory, case analysis, and applied reporting under time pressure.',
-          image: STAGE_IMAGES[0]
+          description: 'Selected as a national finalist after multiple qualifying rounds covering financial accounting theory, case analysis, and applied reporting under time pressure.'
         },
         {
           id: 'item-2',
@@ -1644,8 +1635,7 @@
           title: 'Dexagon War Competition (CONNECTION 2025)',
           organizer: 'Himpunan Mahasiswa Akuntansi, Politeknik Negeri Semarang',
           period: 'November 2025',
-          description: 'Placed third in a multi-stage accounting and business simulation contest judged on accuracy, speed, and the clarity of the final reporting output.',
-          image: STAGE_IMAGES[1]
+          description: 'Placed third in a multi-stage accounting and business simulation contest judged on accuracy, speed, and the clarity of the final reporting output.'
         },
         {
           id: 'item-3',
@@ -1654,8 +1644,7 @@
           title: 'Accounting Quiz Competition (Cerdas Cermat Akuntansi / CCA 2025)',
           organizer: 'Himpunan Mahasiswa Akuntansi, Politeknik Negeri Semarang',
           period: 'November 2025',
-          description: 'Team-based rapid-response quiz across financial accounting, cost accounting, and accounting information systems fundamentals.',
-          image: STAGE_IMAGES[2]
+          description: 'Team-based rapid-response quiz across financial accounting, cost accounting, and accounting information systems fundamentals.'
         },
         {
           id: 'item-4',
@@ -1664,14 +1653,30 @@
           title: 'TOEIC: Test of English for International Communication',
           organizer: 'ETS',
           period: 'Certification',
-          description: 'Certified intermediate English proficiency for professional and workplace communication contexts.',
-          image: STAGE_IMAGES[3]
+          description: 'Certified intermediate English proficiency for professional and workplace communication contexts.'
         }
       ];
 
       let activeCategory = 'All';
       let handIds = [];
       let modalCardId = null;
+
+      function getPowerUpIconSvg(iconKey, sizeClass) {
+        const cls = `poker-art-icon ${sizeClass || 'size-20'}`;
+        if (iconKey === 'trophy') {
+          return `<svg class="${cls}" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="3" width="12" height="2" fill="#F59E0B"/><rect x="4" y="5" width="2" height="5" fill="#F05252"/><rect x="18" y="5" width="2" height="5" fill="#F05252"/><rect x="6" y="5" width="12" height="6" fill="#B81D24"/><rect x="8" y="6" width="8" height="3" fill="#F05252"/><rect x="7" y="11" width="10" height="2" fill="#B81D24"/><rect x="10" y="13" width="4" height="4" fill="#F59E0B"/><rect x="8" y="17" width="8" height="2" fill="#F59E0B"/><rect x="6" y="19" width="12" height="2" fill="#F2F0EB"/></svg>`;
+        }
+        if (iconKey === 'swords') {
+          return `<svg class="${cls}" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="4" width="3" height="3" fill="#F2F0EB"/><rect x="6" y="6" width="3" height="3" fill="#F2F0EB"/><rect x="8" y="8" width="3" height="3" fill="#B794F4"/><rect x="17" y="4" width="3" height="3" fill="#F2F0EB"/><rect x="15" y="6" width="3" height="3" fill="#F2F0EB"/><rect x="13" y="8" width="3" height="3" fill="#B794F4"/><rect x="10" y="10" width="4" height="4" fill="#F59E0B"/><rect x="8" y="13" width="3" height="3" fill="#B794F4"/><rect x="13" y="13" width="3" height="3" fill="#B794F4"/><rect x="5" y="15" width="4" height="2" fill="#6D28D9"/><rect x="15" y="15" width="4" height="2" fill="#6D28D9"/><rect x="4" y="17" width="3" height="3" fill="#F05252"/><rect x="17" y="17" width="3" height="3" fill="#F05252"/></svg>`;
+        }
+        if (iconKey === 'bolt') {
+          return `<svg class="${cls}" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="12" y="2" width="4" height="3" fill="#F59E0B"/><rect x="10" y="5" width="5" height="3" fill="#F59E0B"/><rect x="8" y="8" width="6" height="3" fill="#F05252"/><rect x="6" y="11" width="12" height="2" fill="#F2F0EB"/><rect x="10" y="13" width="6" height="3" fill="#F05252"/><rect x="9" y="16" width="5" height="3" fill="#F59E0B"/><rect x="8" y="19" width="4" height="3" fill="#F59E0B"/></svg>`;
+        }
+        if (iconKey === 'crown') {
+          return `<svg class="${cls}" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="6" width="2" height="2" fill="#F59E0B"/><rect x="11" y="4" width="2" height="2" fill="#F59E0B"/><rect x="18" y="6" width="2" height="2" fill="#F59E0B"/><rect x="4" y="8" width="3" height="8" fill="#B794F4"/><rect x="10" y="6" width="4" height="10" fill="#B794F4"/><rect x="17" y="8" width="3" height="8" fill="#B794F4"/><rect x="7" y="11" width="3" height="5" fill="#6D28D9"/><rect x="14" y="11" width="3" height="5" fill="#6D28D9"/><rect x="4" y="16" width="16" height="3" fill="#F05252"/><rect x="6" y="14" width="2" height="2" fill="#F59E0B"/><rect x="11" y="14" width="2" height="2" fill="#F2F0EB"/><rect x="16" y="14" width="2" height="2" fill="#F59E0B"/></svg>`;
+        }
+        return `<svg class="${cls}" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="4" width="12" height="2" fill="#F2F0EB"/><rect x="5" y="6" width="14" height="11" fill="#17131D"/><rect x="5" y="6" width="2" height="11" fill="#F2F0EB"/><rect x="17" y="6" width="2" height="11" fill="#F2F0EB"/><rect x="8" y="8" width="8" height="2" fill="#B794F4"/><rect x="8" y="11" width="6" height="2" fill="#A8A6AE"/><rect x="6" y="17" width="12" height="2" fill="#F2F0EB"/><rect x="14" y="14" width="4" height="4" fill="#F05252"/><rect x="15" y="18" width="2" height="3" fill="#F59E0B"/></svg>`;
+      }
 
       function getCardMeta(item, cardIdx) {
         const badgeText = String(item.badge || '').toLowerCase();
@@ -1682,19 +1687,28 @@
 
         let rarity = 'rare';
         let perk = '+ Verified Credential';
-        if (badgeText.includes('finalist') || badgeText.includes('1st') || titleText.includes('national')) {
-          rarity = 'legendary';
-          perk = '+ National Case Analysis';
-        } else if (badgeText.includes('3rd') || badgeText.includes('2nd') || badgeText.includes('winner')) {
-          rarity = 'epic';
-          perk = catText.includes('quiz') || titleText.includes('quiz') ? '+ Rapid Accounting Recall' : '+ Accuracy & Speed Buff';
-        } else if (catText === 'training' || badgeText.includes('score')) {
+        let icon = 'scroll';
+
+        if (catText === 'training' || badgeText.includes('score') || titleText.includes('toeic')) {
           rarity = 'rare';
           perk = '+ Global Workplace Fluency';
+          icon = 'scroll';
+        } else if (badgeText.includes('finalist') || badgeText.includes('1st') || /\bnational\b/.test(titleText)) {
+          rarity = 'legendary';
+          perk = '+ National Case Analysis';
+          icon = 'trophy';
+        } else if (titleText.includes('quiz') || titleText.includes('cerdas') || titleText.includes('cca')) {
+          rarity = 'epic';
+          perk = '+ Rapid Accounting Recall';
+          icon = 'bolt';
+        } else if (badgeText.includes('3rd') || badgeText.includes('2nd') || titleText.includes('war') || catText === 'competition') {
+          rarity = 'epic';
+          perk = '+ Accuracy & Speed Buff';
+          icon = 'swords';
         }
 
         const shortTitle = (item.title || 'Card').split('(')[0].trim();
-        return { rarity, suit, perk, shortTitle };
+        return { rarity, suit, perk, icon, shortTitle };
       }
 
       function getBonusCard() {
@@ -1706,6 +1720,7 @@
           isBonus: true,
           rarity: 'bonus',
           suit: '★',
+          icon: 'crown',
           perk: '+ Open Challenger Slot',
           category: 'Open Challenger',
           badge: 'OPEN',
@@ -1714,8 +1729,7 @@
           organizer: 'Finance, Accounting & Data Reconciliation',
           period: 'Open Now',
           description: intern.description || 'Currently seeking a placement in finance, accounting operations, or data reconciliation, ideally with an organization focused on sustainability and social impact.',
-          ctaLink: intern.ctaLink || 'contact.html',
-          image: 'images/rc.jpg'
+          ctaLink: intern.ctaLink || 'contact.html'
         };
       }
 
@@ -1731,9 +1745,9 @@
             isBonus: false,
             rarity: meta.rarity,
             suit: meta.suit,
+            icon: meta.icon,
             perk: meta.perk,
-            shortTitle: meta.shortTitle,
-            image: item.image || STAGE_IMAGES[idx % STAGE_IMAGES.length]
+            shortTitle: meta.shortTitle
           };
         });
         baseCards.push(getBonusCard());
@@ -1785,16 +1799,7 @@
 
         bar.querySelectorAll('.rogue-direct-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
-            const targetId = btn.getAttribute('data-direct-id');
-            if (!handIds.includes(targetId)) {
-              if (handIds.length >= 3) {
-                handIds = [handIds[0], handIds[1], targetId];
-              } else {
-                handIds.push(targetId);
-              }
-              renderHand(false);
-            }
-            window.openAchievementModal(targetId);
+            window.openAchievementModal(btn.getAttribute('data-direct-id'));
           });
         });
       }
@@ -1851,7 +1856,7 @@
             const badge = escRogueHtml(card.badge || 'Cleared');
             const perk = escRogueHtml(card.perk || '+ Credential');
             const suit = escRogueHtml(card.suit);
-            const imgSrc = escRogueHtml(card.image);
+            const iconSvg = getPowerUpIconSvg(card.icon, 'size-20');
             const dealClass = animateDeal ? 'is-dealing' : '';
             const delayStyle = animateDeal ? `style="--deal-delay: ${slotIdx * 75}ms;"` : '';
             return `
@@ -1860,8 +1865,8 @@
                   <span class="font-arcade-score text-xs ${rarityColor}">${code}</span>
                   <span class="font-mono text-[10px] font-bold uppercase tracking-widest ${rarityColor}">${rarityUpper}</span>
                 </div>
-                <div class="relative my-2.5 h-32 w-full overflow-hidden border border-[#2B2933] bg-[#070709]">
-                  <img src="${imgSrc}" alt="${title}" class="h-full w-full object-cover" loading="lazy" />
+                <div class="poker-art-stage my-2.5 h-32 w-full" data-rarity="${escRogueHtml(card.rarity)}">
+                  ${iconSvg}
                 </div>
                 <div class="flex-1 flex flex-col justify-between gap-2 min-w-0">
                   <div class="min-w-0">
@@ -1891,7 +1896,7 @@
         const codeEl = document.getElementById('modalCardCode');
         const rarityEl = document.getElementById('modalCardRarity');
         const catEl = document.getElementById('modalCardCategory');
-        const imgEl = document.getElementById('modalCardImg');
+        const artEl = document.getElementById('modalCardArt');
         const badgeEl = document.getElementById('modalCardBadge');
         const perkEl = document.getElementById('modalCardPerk');
         const titleEl = document.getElementById('modalCardTitle');
@@ -1904,9 +1909,9 @@
         if (codeEl) codeEl.textContent = card.isBonus ? 'BONUS CARD' : `CARD ${card.codeLabel}`;
         if (rarityEl) rarityEl.textContent = card.rarity.toUpperCase();
         if (catEl) catEl.textContent = card.category || 'Achievement';
-        if (imgEl && card.image) {
-          imgEl.src = card.image;
-          imgEl.alt = card.title || 'Achievement artwork';
+        if (artEl) {
+          artEl.setAttribute('data-rarity', card.rarity || 'rare');
+          artEl.innerHTML = getPowerUpIconSvg(card.icon, 'size-28 sm:size-32');
         }
         if (badgeEl) badgeEl.textContent = card.badge || 'Cleared';
         if (perkEl) perkEl.textContent = card.perk || '+ Verified Buff';
@@ -1968,10 +1973,7 @@
 
       window.renderAchievementsStageSelect = function (items) {
         if (Array.isArray(items)) {
-          window.CMS_ACHIEVEMENTS = items.map((item, idx) => ({
-            ...item,
-            image: item.image || STAGE_IMAGES[idx % STAGE_IMAGES.length]
-          }));
+          window.CMS_ACHIEVEMENTS = items;
         }
         handIds = [];
         renderHand(false);

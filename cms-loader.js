@@ -240,25 +240,14 @@
 
     // 6. Achievements Page: Roguelike Power-Up Card Draft
     if (data.achievements && Array.isArray(data.achievements.items)) {
-      const stageDefaults = [
-        'images/photo-certificate.jpg',
-        'images/valo.jpg',
-        'images/photo-campus2.jpg',
-        'images/photo-campus.jpg',
-        'images/rc.jpg'
-      ];
-      const normalizedAchievements = data.achievements.items.map((item, idx) => ({
-        ...item,
-        image: normalizeImageUrl(item.image || stageDefaults[idx % stageDefaults.length])
-      }));
-      window.CMS_ACHIEVEMENTS = normalizedAchievements;
+      window.CMS_ACHIEVEMENTS = data.achievements.items;
 
       if (typeof window.renderAchievementsStageSelect === 'function') {
-        window.renderAchievementsStageSelect(normalizedAchievements);
+        window.renderAchievementsStageSelect(data.achievements.items);
       } else {
         const handContainer = document.querySelector('[data-cms-list="achievements.items"]');
         if (handContainer) {
-          if (normalizedAchievements.length === 0) {
+          if (data.achievements.items.length === 0) {
             handContainer.innerHTML = `
               <div class="col-span-full border border-dashed border-[#5E5B66] bg-[#111114] p-8 text-center">
                 <p class="font-display text-lg font-semibold text-[#F2F0EB]">No achievements recorded yet.</p>
@@ -266,20 +255,27 @@
               </div>
             `;
           } else {
-            handContainer.innerHTML = normalizedAchievements.slice(0, 3).map((item, index) => {
+            handContainer.innerHTML = data.achievements.items.slice(0, 3).map((item, index) => {
               const cardCode = String(index + 1).padStart(2, '0');
               const itemId = escapeHtml(item.id || 'item-' + index);
               const title = escapeHtml(item.title || 'Achievement Card');
               const badge = escapeHtml(item.badge || 'Cleared');
-              const imgSrc = escapeHtml(item.image);
               return `
                 <button type="button" class="poker-card" data-rarity="epic" data-card-id="${itemId}" data-comic-pop="INSPECT!">
                   <div class="flex items-center justify-between gap-2 border-b border-[#2B2933] pb-2">
                     <span class="font-arcade-score text-xs text-[var(--accent)]">${cardCode}</span>
                     <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--accent-alt)]">POWER-UP</span>
                   </div>
-                  <div class="relative my-2.5 h-32 w-full overflow-hidden border border-[#2B2933] bg-[#070709]">
-                    <img src="${imgSrc}" alt="${title}" class="h-full w-full object-cover" loading="lazy" />
+                  <div class="poker-art-stage my-2.5 h-32 w-full" data-rarity="epic">
+                    <svg class="poker-art-icon size-20" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true">
+                      <rect x="6" y="3" width="12" height="2" fill="#F59E0B" />
+                      <rect x="4" y="5" width="2" height="5" fill="#B794F4" />
+                      <rect x="18" y="5" width="2" height="5" fill="#B794F4" />
+                      <rect x="6" y="5" width="12" height="6" fill="#6D28D9" />
+                      <rect x="10" y="13" width="4" height="4" fill="#F59E0B" />
+                      <rect x="8" y="17" width="8" height="2" fill="#F59E0B" />
+                      <rect x="6" y="19" width="12" height="2" fill="#F2F0EB" />
+                    </svg>
                   </div>
                   <div class="flex-1 flex flex-col justify-between gap-2 min-w-0">
                     <h2 class="font-display text-sm font-bold text-[#F2F0EB] leading-snug line-clamp-2">${title}</h2>

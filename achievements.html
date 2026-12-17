@@ -149,8 +149,18 @@
               <span class="font-arcade-score text-xs text-[var(--accent)]">01</span>
               <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--accent)]">LEGENDARY</span>
             </div>
-            <div class="relative my-2.5 h-32 w-full overflow-hidden border border-[#2B2933] bg-[#070709]">
-              <img src="images/photo-certificate.jpg" alt="National Youth Accounting Competition" class="h-full w-full object-cover" />
+            <div class="poker-art-stage my-2.5 h-32 w-full" data-rarity="legendary">
+              <svg class="poker-art-icon size-20" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="6" y="3" width="12" height="2" fill="#F59E0B" />
+                <rect x="4" y="5" width="2" height="5" fill="#F05252" />
+                <rect x="18" y="5" width="2" height="5" fill="#F05252" />
+                <rect x="6" y="5" width="12" height="6" fill="#B81D24" />
+                <rect x="8" y="6" width="8" height="3" fill="#F05252" />
+                <rect x="7" y="11" width="10" height="2" fill="#B81D24" />
+                <rect x="10" y="13" width="4" height="4" fill="#F59E0B" />
+                <rect x="8" y="17" width="8" height="2" fill="#F59E0B" />
+                <rect x="6" y="19" width="12" height="2" fill="#F2F0EB" />
+              </svg>
             </div>
             <div class="flex-1 flex flex-col justify-between gap-2 min-w-0">
               <div class="min-w-0">
@@ -232,9 +242,18 @@
         <!-- Modal Body Split -->
         <div class="p-5 sm:p-7 grid gap-6 md:grid-cols-[0.44fr_0.56fr] items-start">
           <div class="space-y-4">
-            <div class="border-2 border-[#2B2933] bg-[#070709] overflow-hidden">
-              <img id="modalCardImg" src="images/photo-certificate.jpg" alt="Achievement card artwork"
-                class="w-full aspect-[4/3] md:aspect-[5/6] object-cover" />
+            <div id="modalCardArt" class="poker-art-stage w-full aspect-[4/3] md:aspect-[5/6]" data-rarity="legendary">
+              <svg class="poker-art-icon size-28 sm:size-32" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="6" y="3" width="12" height="2" fill="#F59E0B" />
+                <rect x="4" y="5" width="2" height="5" fill="#F05252" />
+                <rect x="18" y="5" width="2" height="5" fill="#F05252" />
+                <rect x="6" y="5" width="12" height="6" fill="#B81D24" />
+                <rect x="8" y="6" width="8" height="3" fill="#F05252" />
+                <rect x="7" y="11" width="10" height="2" fill="#B81D24" />
+                <rect x="10" y="13" width="4" height="4" fill="#F59E0B" />
+                <rect x="8" y="17" width="8" height="2" fill="#F59E0B" />
+                <rect x="6" y="19" width="12" height="2" fill="#F2F0EB" />
+              </svg>
             </div>
             <div class="flex items-center justify-between gap-3">
               <span id="modalCardBadge" class="stage-cleared-stamp inline-flex px-3 py-1.5 font-arcade-score text-[10px] uppercase">Finalist</span>

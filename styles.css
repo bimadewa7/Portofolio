@@ -735,6 +735,47 @@ button:not(.poker-card):not(.rogue-direct-btn):not(.film-frame):not(#musicBoxRoo
   box-shadow: 6px 6px 0 var(--accent-solid);
 }
 
+.poker-art-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 2px solid #2B2933;
+  background-color: #070709;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 8px 8px;
+  overflow: hidden;
+}
+
+.poker-art-stage[data-rarity="legendary"] {
+  background-color: #14080B;
+  border-color: rgba(240, 82, 82, 0.45);
+}
+
+.poker-art-stage[data-rarity="epic"],
+.poker-art-stage[data-rarity="bonus"] {
+  background-color: #120B1A;
+  border-color: rgba(183, 148, 244, 0.45);
+}
+
+.poker-art-stage[data-rarity="rare"] {
+  background-color: #0D0E14;
+  border-color: rgba(242, 240, 235, 0.35);
+}
+
+.poker-art-icon {
+  display: block;
+  filter: drop-shadow(3px 3px 0 #070709);
+  transition: transform 0.22s var(--ease-editorial);
+}
+
+@media (hover: hover) {
+  .poker-card:hover .poker-art-icon {
+    transform: translate3d(0, -3px, 0) scale(1.08);
+  }
+}
+
 @media (hover: hover) {
   .poker-card:hover {
     transform: translate3d(0, -10px, 0) rotate(-1deg);
