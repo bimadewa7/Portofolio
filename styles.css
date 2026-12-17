@@ -682,36 +682,174 @@ button:not(.poker-card):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame
   }
 }
 
-/* Editorial Corner Stamp & Emo-Zine Masking Tape */
+/* Editorial Corner Stamp & Messy Emo-Zine Collage Dossier */
+.photo-hero-card {
+  padding: 0.5rem 0.65rem;
+}
+
+.dossier-backsheet-1 {
+  position: absolute;
+  inset: 0.75rem;
+  z-index: 1;
+  pointer-events: none;
+  background-color: #18080D;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(232, 59, 74, 0.14) 0 4px,
+    transparent 4px 12px
+  );
+  border: 1.5px solid rgba(232, 59, 74, 0.55);
+  transform: rotate(3.4deg) translate3d(8px, 6px, 0);
+}
+
+.dossier-backsheet-2 {
+  position: absolute;
+  inset: 0.75rem;
+  z-index: 2;
+  pointer-events: none;
+  background-color: #130B1E;
+  border: 1.5px dashed rgba(177, 140, 245, 0.55);
+  transform: rotate(-3.8deg) translate3d(-8px, 10px, 0);
+}
+
+.dossier-card {
+  position: relative;
+  z-index: 10;
+  border: 2px solid #EAE3D9;
+  background: #0E0B12;
+  box-shadow: 7px 7px 0 var(--accent-solid), -4px 4px 0 var(--accent-alt-solid);
+  transform: rotate(-1.2deg);
+  transition: transform 0.28s var(--ease-editorial), box-shadow 0.28s var(--ease-editorial);
+}
+
+@media (hover: hover) {
+  .photo-hero-card:hover .dossier-card {
+    transform: rotate(-0.3deg) translate3d(0, -3px, 0);
+    box-shadow: 9px 9px 0 var(--accent-solid), -5px 6px 0 var(--accent-alt-solid);
+  }
+}
+
 .zine-stamp {
   background: var(--bg-void);
   border: 1.5px solid var(--accent);
-  box-shadow: 3px 3px 0 var(--accent-alt-solid);
+  box-shadow: 4px 4px 0 var(--accent-alt-solid);
   border-radius: 2px;
-  transform: rotate(-2deg);
+  transform: rotate(-6.5deg);
+  z-index: 25;
 }
 
 .emo-tape {
   position: absolute;
-  width: 66px;
-  height: 20px;
   background: linear-gradient(135deg, rgba(36, 30, 42, 0.92), rgba(20, 16, 24, 0.88));
   border: 1px solid rgba(234, 227, 217, 0.22);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+  clip-path: polygon(0% 8%, 4% 0%, 96% 4%, 100% 14%, 97% 50%, 100% 88%, 95% 100%, 3% 96%, 0% 82%, 3% 46%);
   pointer-events: none;
-  z-index: 20;
+  z-index: 22;
 }
 
 .emo-tape-tl {
-  top: -8px;
-  left: -14px;
-  transform: rotate(-18deg);
+  top: -4px;
+  left: -10px;
+  width: 78px;
+  height: 22px;
+  transform: rotate(-25deg);
+}
+
+.emo-tape-tl-cross {
+  top: 6px;
+  left: 10px;
+  width: 62px;
+  height: 18px;
+  transform: rotate(14deg);
+  background: linear-gradient(135deg, rgba(139, 20, 29, 0.82), rgba(88, 12, 20, 0.78));
+  border-color: rgba(232, 59, 74, 0.45);
 }
 
 .emo-tape-tr {
-  top: -8px;
-  right: -14px;
-  transform: rotate(16deg);
+  top: -2px;
+  right: -8px;
+  width: 74px;
+  height: 21px;
+  transform: rotate(22deg);
+}
+
+.emo-tape-br {
+  bottom: -4px;
+  right: -8px;
+  width: 70px;
+  height: 20px;
+  transform: rotate(-17deg);
+}
+
+.zine-torn-edge {
+  height: 10px;
+  width: 100%;
+  background: #0C0910;
+  margin-top: -8px;
+  position: relative;
+  z-index: 12;
+  clip-path: polygon(0 100%, 3% 35%, 7% 90%, 12% 20%, 17% 85%, 23% 30%, 29% 95%, 35% 25%, 41% 85%, 48% 20%, 54% 90%, 60% 35%, 66% 85%, 73% 15%, 79% 90%, 85% 30%, 91% 88%, 96% 25%, 100% 100%);
+}
+
+.dossier-ticket {
+  position: absolute;
+  right: -6px;
+  top: 20.5rem;
+  z-index: 25;
+  transform: rotate(6deg);
+  background: #8B141D;
+  color: #FFFFFF;
+  border: 1.5px solid #EAE3D9;
+  box-shadow: 3px 3px 0 #060508;
+  padding: 0.3rem 0.6rem;
+  pointer-events: none;
+}
+
+.dossier-barcode {
+  display: block;
+  width: 58px;
+  height: 10px;
+  margin-top: 3px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #EAE3D9 0 2px,
+    transparent 2px 4px,
+    #EAE3D9 4px 5px,
+    transparent 5px 8px
+  );
+}
+
+.zine-cutout-strip {
+  border: 1.5px solid #2A222E;
+  padding: 0.48rem 0.72rem;
+  box-shadow: 3px 3px 0 #060508;
+}
+
+.cutout-tilt-1 {
+  transform: rotate(-1.4deg);
+  background: #09070D;
+  border-color: #63546A;
+}
+
+.cutout-tilt-2 {
+  transform: rotate(1.3deg);
+  background: #EAE3D9;
+  color: #0A080E;
+  border-color: #0A080E;
+  box-shadow: 3px 3px 0 var(--accent-solid);
+}
+
+.cutout-tilt-3 {
+  transform: rotate(-0.9deg);
+  background: #19090F;
+  border-color: rgba(232, 59, 74, 0.55);
+}
+
+.cutout-tilt-4 {
+  transform: rotate(1.8deg);
+  background: #150C21;
+  border-color: rgba(177, 140, 245, 0.6);
 }
 
 /* Roguelike Gothic Tarot Power-Up Draft & Inspector Modal (Achievements) */
@@ -1385,6 +1523,7 @@ footer a:hover {
   }
   .noir-photo,
   .album-card,
+  .dossier-card,
   .poker-card,
   .poker-card::before,
   .arcana-tile,
