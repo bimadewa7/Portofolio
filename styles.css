@@ -1,54 +1,54 @@
-/* Scott Pilgrim Split-LP & Alt-Rock Editorial Design System */
+/* Gaya A Gothic-Romantic Emo (MCR / PTV) & Split-LP Editorial Design System */
 :root {
-  --bg-void: #070709;
-  --bg-surface: #111114;
-  --bg-plum: #17131D;
-  --border-subtle: #2B2933;
-  --border-interactive: #5E5B66;
-  --text-primary: #F2F0EB;
-  --text-muted: #A8A6AE;
-  --accent: #F05252;
-  --accent-solid: #B81D24;
+  --bg-void: #060508;
+  --bg-surface: #0F0D12;
+  --bg-plum: #180E1B;
+  --border-subtle: #2A222E;
+  --border-interactive: #63546A;
+  --text-primary: #EAE3D9;
+  --text-muted: #ACA2AB;
+  --accent: #E83B4A;
+  --accent-solid: #8B141D;
   --accent-fg: #FFFFFF;
-  --accent-alt: #B794F4;
-  --accent-alt-solid: #6D28D9;
+  --accent-alt: #B18CF5;
+  --accent-alt-solid: #5B21B6;
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root[data-theme="split-duotone"][data-side="b"] {
-  --bg-plum: #151021;
-  --accent: #B794F4;
-  --accent-solid: #6D28D9;
+  --bg-plum: #150D22;
+  --accent: #B18CF5;
+  --accent-solid: #5B21B6;
   --accent-fg: #FFFFFF;
-  --accent-alt: #F05252;
-  --accent-alt-solid: #B81D24;
+  --accent-alt: #E83B4A;
+  --accent-alt-solid: #8B141D;
 }
 
 :root[data-theme="crimson"] {
-  --bg-plum: #17131D;
-  --accent: #F05252;
-  --accent-solid: #B81D24;
+  --bg-plum: #180E1B;
+  --accent: #E83B4A;
+  --accent-solid: #8B141D;
   --accent-fg: #FFFFFF;
-  --accent-alt: #B794F4;
-  --accent-alt-solid: #6D28D9;
+  --accent-alt: #B18CF5;
+  --accent-alt-solid: #5B21B6;
 }
 
 :root[data-theme="violet"] {
-  --bg-plum: #14101D;
-  --accent: #B794F4;
-  --accent-solid: #6D28D9;
+  --bg-plum: #140D20;
+  --accent: #B18CF5;
+  --accent-solid: #5B21B6;
   --accent-fg: #FFFFFF;
-  --accent-alt: #F05252;
-  --accent-alt-solid: #B81D24;
+  --accent-alt: #E83B4A;
+  --accent-alt-solid: #8B141D;
 }
 
 :root[data-theme="noir"] {
-  --bg-plum: #141416;
-  --accent: #F2F0EB;
-  --accent-solid: #F2F0EB;
-  --accent-fg: #070709;
-  --accent-alt: #A8A6AE;
-  --accent-alt-solid: #5E5B66;
+  --bg-plum: #131116;
+  --accent: #EAE3D9;
+  --accent-solid: #EAE3D9;
+  --accent-fg: #060508;
+  --accent-alt: #ACA2AB;
+  --accent-alt-solid: #63546A;
 }
 
 html {
@@ -68,6 +68,18 @@ body {
   overflow-x: clip;
   position: relative;
   min-height: 100dvh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 82% 72% at 50% 42%, transparent 50%, rgba(6, 5, 8, 0.78) 100%),
+    radial-gradient(circle at 10% 14%, rgba(139, 20, 29, 0.16) 0%, transparent 44%),
+    radial-gradient(circle at 90% 86%, rgba(91, 33, 182, 0.16) 0%, transparent 46%);
 }
 
 
@@ -109,8 +121,21 @@ select:focus-visible,
 
 /* Typography Families */
 h1, h2, h3, .font-display {
-  font-family: 'Syne', sans-serif !important;
-  letter-spacing: -0.025em;
+  font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif !important;
+  letter-spacing: 0.015em;
+}
+
+.font-gothic {
+  font-family: 'UnifrakturMaguntia', 'Cinzel', Georgia, serif !important;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+
+.font-emo-italic {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }
 
 .font-mono,
@@ -172,7 +197,7 @@ pre {
 }
 
 .duotone-title {
-  text-shadow: 2px 2px 0 var(--accent-alt-solid);
+  text-shadow: 2px 2px 0 var(--accent-alt-solid), 0 0 26px rgba(139, 20, 29, 0.28);
 }
 
 /* Comic Halftone Corner Dots */
@@ -241,11 +266,11 @@ pre {
   flex-shrink: 0;
   border-radius: 0;
   border: 2px solid var(--accent);
-  background-color: #070709;
-  background-image: linear-gradient(135deg, rgba(184, 29, 36, 0.22) 0%, rgba(109, 40, 217, 0.18) 100%);
+  background-color: #060508;
+  background-image: linear-gradient(135deg, rgba(139, 20, 29, 0.28) 0%, rgba(91, 33, 182, 0.22) 100%);
   box-shadow:
-    inset 0 0 0 2px #070709,
-    inset 0 0 0 3px rgba(240, 82, 82, 0.28),
+    inset 0 0 0 2px #060508,
+    inset 0 0 0 3px rgba(232, 59, 74, 0.34),
     3px 3px 0 var(--accent-alt-solid);
   transition: transform 0.16s var(--ease-editorial), box-shadow 0.16s var(--ease-editorial), border-color 0.16s ease;
 }
@@ -254,7 +279,7 @@ pre {
   font-family: 'Ma Shan Zheng', 'KaiTi', 'STKaiti', serif;
   font-size: 1.55rem;
   line-height: 1;
-  color: #F2F0EB;
+  color: #EAE3D9;
   text-shadow: 1px 1px 0 var(--accent-solid);
   user-select: none;
   -webkit-user-select: none;
@@ -262,10 +287,10 @@ pre {
 
 #siteHeader a[href="bio.html"]:hover .brand-seal-logo {
   transform: translate3d(-1px, -2px, 0);
-  border-color: #F2F0EB;
+  border-color: #EAE3D9;
   box-shadow:
-    inset 0 0 0 2px #070709,
-    inset 0 0 0 3px rgba(242, 240, 235, 0.35),
+    inset 0 0 0 2px #060508,
+    inset 0 0 0 3px rgba(234, 227, 217, 0.35),
     4px 4px 0 var(--accent-solid);
 }
 
@@ -657,7 +682,7 @@ button:not(.poker-card):not(.rogue-direct-btn):not(.film-frame):not(#musicBoxRoo
   }
 }
 
-/* Editorial Corner Stamp */
+/* Editorial Corner Stamp & Emo-Zine Masking Tape */
 .zine-stamp {
   background: var(--bg-void);
   border: 1.5px solid var(--accent);
@@ -666,17 +691,40 @@ button:not(.poker-card):not(.rogue-direct-btn):not(.film-frame):not(#musicBoxRoo
   transform: rotate(-2deg);
 }
 
-/* Roguelike Power-Up Poker Card Draft & Inspector Modal (Achievements) */
+.emo-tape {
+  position: absolute;
+  width: 66px;
+  height: 20px;
+  background: linear-gradient(135deg, rgba(36, 30, 42, 0.92), rgba(20, 16, 24, 0.88));
+  border: 1px solid rgba(234, 227, 217, 0.22);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  z-index: 20;
+}
+
+.emo-tape-tl {
+  top: -8px;
+  left: -14px;
+  transform: rotate(-18deg);
+}
+
+.emo-tape-tr {
+  top: -8px;
+  right: -14px;
+  transform: rotate(16deg);
+}
+
+/* Roguelike Gothic Tarot Power-Up Draft & Inspector Modal (Achievements) */
 .rogue-table {
   position: relative;
   border: 2px solid var(--border-interactive);
   border-radius: 0;
-  background-color: #09090D;
+  background-color: #08060B;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    linear-gradient(rgba(234, 227, 217, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(234, 227, 217, 0.022) 1px, transparent 1px);
   background-size: 16px 16px;
-  box-shadow: 6px 6px 0 var(--accent-alt-solid);
+  box-shadow: inset 0 0 40px rgba(139, 20, 29, 0.14), 6px 6px 0 var(--accent-alt-solid);
   overflow: hidden;
 }
 
@@ -691,8 +739,8 @@ button:not(.poker-card):not(.rogue-direct-btn):not(.film-frame):not(#musicBoxRoo
   padding: 0.75rem;
   border: 2px solid var(--border-interactive);
   border-radius: 2px;
-  background: var(--bg-surface);
-  box-shadow: 6px 6px 0 var(--accent-alt-solid);
+  background: linear-gradient(180deg, #130F17 0%, #0B090E 100%);
+  box-shadow: inset 0 0 0 1px rgba(234, 227, 217, 0.14), 6px 6px 0 var(--accent-alt-solid);
   text-align: left;
   cursor: pointer;
   overflow: hidden;
@@ -708,60 +756,93 @@ button:not(.poker-card):not(.rogue-direct-btn):not(.film-frame):not(#musicBoxRoo
   height: 130%;
   pointer-events: none;
   z-index: 2;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+  background: linear-gradient(90deg, transparent, rgba(234, 227, 217, 0.14), transparent);
   transform: translate3d(-160%, 0, 0) skewX(-20deg);
   transition: transform 0.52s var(--ease-editorial);
 }
 
 .poker-card[data-rarity="legendary"] {
   border-color: var(--accent);
-  box-shadow: 6px 6px 0 var(--accent-solid);
+  box-shadow: inset 0 0 0 1px rgba(232, 59, 74, 0.22), 6px 6px 0 var(--accent-solid);
 }
 
 .poker-card[data-rarity="epic"] {
   border-color: var(--accent-alt);
-  box-shadow: 6px 6px 0 var(--accent-alt-solid);
+  box-shadow: inset 0 0 0 1px rgba(177, 140, 245, 0.22), 6px 6px 0 var(--accent-alt-solid);
 }
 
 .poker-card[data-rarity="rare"] {
-  border-color: #F2F0EB;
-  box-shadow: 6px 6px 0 var(--accent-alt-solid);
+  border-color: #EAE3D9;
+  box-shadow: inset 0 0 0 1px rgba(234, 227, 217, 0.2), 6px 6px 0 var(--accent-alt-solid);
 }
 
 .poker-card[data-rarity="bonus"] {
   border-style: dashed;
   border-color: var(--accent-alt);
   background: var(--bg-plum);
-  box-shadow: 6px 6px 0 var(--accent-solid);
+  box-shadow: inset 0 0 0 1px rgba(177, 140, 245, 0.22), 6px 6px 0 var(--accent-solid);
 }
 
 .poker-art-stage {
   position: relative;
   display: grid;
   place-items: center;
-  border: 2px solid #2B2933;
-  background-color: #070709;
+  border: 2px solid #2A222E;
+  background-color: #060508;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(234, 227, 217, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(234, 227, 217, 0.03) 1px, transparent 1px);
   background-size: 8px 8px;
   overflow: hidden;
 }
 
+.poker-art-stage::before,
+.poker-art-stage::after {
+  content: "✦";
+  position: absolute;
+  font-size: 10px;
+  line-height: 1;
+  opacity: 0.55;
+  pointer-events: none;
+  color: var(--accent);
+}
+
+.poker-art-stage::before {
+  top: 6px;
+  left: 7px;
+}
+
+.poker-art-stage::after {
+  bottom: 6px;
+  right: 7px;
+}
+
 .poker-art-stage[data-rarity="legendary"] {
-  background-color: #14080B;
-  border-color: rgba(240, 82, 82, 0.45);
+  background-color: #18070B;
+  border-color: rgba(232, 59, 74, 0.52);
 }
 
 .poker-art-stage[data-rarity="epic"],
 .poker-art-stage[data-rarity="bonus"] {
-  background-color: #120B1A;
-  border-color: rgba(183, 148, 244, 0.45);
+  background-color: #140A1F;
+  border-color: rgba(177, 140, 245, 0.5);
+}
+
+.poker-art-stage[data-rarity="epic"]::before,
+.poker-art-stage[data-rarity="epic"]::after,
+.poker-art-stage[data-rarity="bonus"]::before,
+.poker-art-stage[data-rarity="bonus"]::after {
+  color: var(--accent-alt);
 }
 
 .poker-art-stage[data-rarity="rare"] {
-  background-color: #0D0E14;
-  border-color: rgba(242, 240, 235, 0.35);
+  background-color: #0D0B12;
+  border-color: rgba(234, 227, 217, 0.36);
+}
+
+.poker-art-stage[data-rarity="rare"]::before,
+.poker-art-stage[data-rarity="rare"]::after {
+  color: #EAE3D9;
 }
 
 .poker-art-icon {
@@ -1082,9 +1163,25 @@ button:not(.poker-card):not(.rogue-direct-btn):not(.film-frame):not(#musicBoxRoo
 
 /* Unified Editorial Footer */
 footer {
-  background-color: #09090B;
+  position: relative;
+  background-color: #08060B;
   color: var(--text-primary);
   border-top: 1px solid var(--border-subtle);
+}
+
+footer::before {
+  content: "";
+  display: block;
+  height: 8px;
+  width: 100%;
+  background-color: #060508;
+  background-image:
+    linear-gradient(45deg, #EAE3D9 25%, transparent 25%, transparent 75%, #EAE3D9 75%, #EAE3D9),
+    linear-gradient(45deg, #EAE3D9 25%, transparent 25%, transparent 75%, #EAE3D9 75%, #EAE3D9);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+  opacity: 0.32;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 footer p,
@@ -1132,9 +1229,9 @@ footer a:hover {
   height: clamp(1.9rem, 2.6vw, 2.5rem);
   font-size: clamp(1.05rem, 1.45vw, 1.35rem);
   line-height: 1;
-  color: rgba(242, 240, 235, 0.72);
-  background: rgba(184, 29, 36, 0.22);
-  border: 1.5px solid rgba(240, 82, 82, 0.48);
+  color: rgba(234, 227, 217, 0.74);
+  background: rgba(139, 20, 29, 0.28);
+  border: 1.5px solid rgba(232, 59, 74, 0.45);
   border-radius: 2px;
   opacity: 0.65;
   transform: rotate(-3deg);

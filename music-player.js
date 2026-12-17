@@ -1851,7 +1851,7 @@
             const rarityUpper = escRogueHtml(card.rarity.toUpperCase());
             const rarityColor = card.rarity === 'legendary'
               ? 'text-[var(--accent)]'
-              : (card.rarity === 'epic' || card.rarity === 'bonus' ? 'text-[var(--accent-alt)]' : 'text-[#F2F0EB]');
+              : (card.rarity === 'epic' || card.rarity === 'bonus' ? 'text-[var(--accent-alt)]' : 'text-[#EAE3D9]');
             const title = escRogueHtml(card.title || 'Achievement Card');
             const badge = escRogueHtml(card.badge || 'Cleared');
             const perk = escRogueHtml(card.perk || '+ Credential');
@@ -1870,12 +1870,12 @@
                 </div>
                 <div class="flex-1 flex flex-col justify-between gap-2 min-w-0">
                   <div class="min-w-0">
-                    <h2 class="font-display text-sm font-bold text-[#F2F0EB] leading-snug line-clamp-2">${title}</h2>
-                    <p class="mt-1 font-mono text-[10px] uppercase tracking-wider text-[#A8A6AE] truncate">${perk}</p>
+                    <h2 class="font-display text-sm font-bold text-[#EAE3D9] leading-snug line-clamp-2">${title}</h2>
+                    <p class="mt-1 font-mono text-[10px] uppercase tracking-wider text-[#ACA2AB] truncate">${perk}</p>
                   </div>
                   <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#2B2933]">
-                    <span class="inline-flex border border-[var(--accent)] bg-[#070709] px-2 py-1 font-arcade-score text-[9px] text-[var(--accent)]">${badge}</span>
-                    <span class="font-arcade-score text-[9px] text-[#A8A6AE]">${code}${suit}</span>
+                    <span class="inline-flex border border-[var(--accent)] bg-[#060508] px-2 py-1 font-arcade-score text-[9px] text-[var(--accent)]">${badge}</span>
+                    <span class="font-arcade-score text-[9px] text-[#ACA2AB]">${code}${suit}</span>
                   </div>
                 </div>
               </button>
@@ -2649,7 +2649,7 @@
     const wipe = document.createElement('div');
     wipe.id = 'stageWipeOverlay';
     wipe.setAttribute('aria-hidden', 'true');
-    wipe.innerHTML = '<div class="text-center px-6"><p class="font-arcade-score text-[10px] sm:text-xs uppercase text-[var(--accent)] mb-3">LOADING TRACK</p><p id="stageWipeLabel" class="font-display text-3xl sm:text-5xl font-extrabold text-[#F2F0EB] duotone-title">STAGE 01 // BIO</p><div class="stage-wipe-bar" aria-hidden="true"><div class="stage-wipe-bar-fill"></div></div></div>';
+    wipe.innerHTML = '<div class="text-center px-6"><p class="font-arcade-score text-[10px] sm:text-xs uppercase text-[var(--accent)] mb-3">✦ LOADING TRACK ✦</p><p id="stageWipeLabel" class="font-display text-3xl sm:text-5xl font-extrabold text-[#EAE3D9] duotone-title">STAGE 01 // BIO</p><div class="stage-wipe-bar" aria-hidden="true"><div class="stage-wipe-bar-fill"></div></div></div>';
     document.body.appendChild(wipe);
   }
 

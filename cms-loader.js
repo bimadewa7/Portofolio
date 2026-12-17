@@ -404,13 +404,15 @@
     document.documentElement.setAttribute('data-theme', preset);
 
     const presetDefaults = {
-      'split-duotone': isSideB ? '#B794F4' : '#F05252',
-      crimson: '#F05252',
-      violet: '#B794F4',
-      noir: '#F2F0EB'
+      'split-duotone': isSideB ? '#B18CF5' : '#E83B4A',
+      crimson: '#E83B4A',
+      violet: '#B18CF5',
+      noir: '#EAE3D9'
     };
-    const isDefaultCrimsonCarryOver = preset === 'split-duotone' && isSideB && site.accentColor && site.accentColor.toUpperCase() === '#F05252';
-    if (site.accentColor && site.accentColor.toUpperCase() !== presetDefaults[preset] && !isDefaultCrimsonCarryOver) {
+    const accentUpper = site.accentColor ? site.accentColor.toUpperCase() : '';
+    const isLegacyDefaultCrimson = accentUpper === '#F05252';
+    const isDefaultCrimsonCarryOver = preset === 'split-duotone' && isSideB && (accentUpper === '#E83B4A' || isLegacyDefaultCrimson);
+    if (site.accentColor && accentUpper !== presetDefaults[preset] && !isLegacyDefaultCrimson && !isDefaultCrimsonCarryOver) {
       document.documentElement.style.setProperty('--accent', site.accentColor);
     } else {
       document.documentElement.style.removeProperty('--accent');
@@ -424,21 +426,21 @@
     // 4. Dynamic 玄 Hanko Seal Crest SVG Favicon (matches Side A / Side B / Theme Preset)
     const faviconEl = document.querySelector('link[rel="icon"]');
     if (faviconEl) {
-      let c1 = '#F05252';
-      let c1Dark = '#B81D24';
-      let c2 = '#B794F4';
+      let c1 = '#E83B4A';
+      let c1Dark = '#8B141D';
+      let c2 = '#B18CF5';
       if (preset === 'noir') {
-        c1 = '#F2F0EB';
-        c1Dark = '#5E5B66';
-        c2 = '#A8A6AE';
+        c1 = '#EAE3D9';
+        c1Dark = '#63546A';
+        c2 = '#ACA2AB';
       } else if (preset === 'violet' || (preset === 'split-duotone' && isSideB)) {
-        c1 = '#B794F4';
-        c1Dark = '#6D28D9';
-        c2 = '#F05252';
+        c1 = '#B18CF5';
+        c1Dark = '#5B21B6';
+        c2 = '#E83B4A';
       } else if (preset === 'crimson') {
-        c2 = '#F05252';
+        c2 = '#E83B4A';
       }
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="sealBorder" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" fill="#070709" stroke="url(#sealBorder)" stroke-width="2"/><rect x="4" y="4" width="24" height="24" fill="#180A10" stroke="${c1Dark}" stroke-opacity="0.45" stroke-width="1"/><g fill="none" stroke="#F2F0EB" stroke-width="2.3" stroke-linecap="square" stroke-linejoin="miter"><path d="M16 6 L16 8.8"/><path d="M7.5 10.8 L24.5 10.8"/><path d="M15.4 11.4 L10.4 16.8 L17.6 16"/><path d="M20.6 13.4 L10 24.4 L22.2 22.6"/><path d="M20.6 19.6 L24 25.4"/></g></svg>`;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="sealBorder" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" fill="#060508" stroke="url(#sealBorder)" stroke-width="2"/><rect x="4" y="4" width="24" height="24" fill="#180A10" stroke="${c1Dark}" stroke-opacity="0.45" stroke-width="1"/><g fill="none" stroke="#EAE3D9" stroke-width="2.3" stroke-linecap="square" stroke-linejoin="miter"><path d="M16 6 L16 8.8"/><path d="M7.5 10.8 L24.5 10.8"/><path d="M15.4 11.4 L10.4 16.8 L17.6 16"/><path d="M20.6 13.4 L10 24.4 L22.2 22.6"/><path d="M20.6 19.6 L24 25.4"/></g></svg>`;
       faviconEl.setAttribute('href', 'data:image/svg+xml,' + encodeURIComponent(svg));
     }
 

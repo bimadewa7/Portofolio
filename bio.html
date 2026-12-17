@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Ma+Shan+Zheng&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Press+Start+2P&family=Syne:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@400;500;600&family=Ma+Shan+Zheng&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Press+Start+2P&family=UnifrakturMaguntia&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 
@@ -24,31 +24,33 @@
         extend: {
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            display: ['"Syne"', 'sans-serif'],
+            display: ['"Cinzel"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            editorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            gothic: ['"UnifrakturMaguntia"', '"Cinzel"', 'serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
-            background: '#070709',
-            surface: '#111114',
-            plum: '#17131D',
-            foreground: '#F2F0EB',
+            background: '#060508',
+            surface: '#0F0D12',
+            plum: '#180E1B',
+            foreground: '#EAE3D9',
             primary: {
-              DEFAULT: '#F2F0EB',
-              foreground: '#070709',
+              DEFAULT: '#EAE3D9',
+              foreground: '#060508',
             },
             secondary: {
-              DEFAULT: '#17131D',
-              foreground: '#F2F0EB',
+              DEFAULT: '#180E1B',
+              foreground: '#EAE3D9',
             },
             muted: {
-              DEFAULT: '#A8A6AE',
-              foreground: '#A8A6AE',
+              DEFAULT: '#ACA2AB',
+              foreground: '#ACA2AB',
             },
             accent: {
-              DEFAULT: '#F05252',
+              DEFAULT: '#E83B4A',
               foreground: '#FFFFFF',
             },
-            border: '#2B2933',
+            border: '#2A222E',
           }
         }
       }
@@ -126,16 +128,16 @@
         <!-- Left Hero Details -->
         <div>
           <div class="reveal" style="--delay: 0.05s">
-            <span class="inline-flex items-center rounded-[2px] border border-[var(--accent)] bg-[#111114] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--accent)]">
-              <span data-cms="profile.statusBadge">Open to internship opportunities</span>
+            <span class="inline-flex items-center rounded-[2px] border border-[var(--accent)] bg-[#0F0D12] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--accent)]">
+              <span class="mr-1.5" aria-hidden="true">✦</span><span data-cms="profile.statusBadge">Open to internship opportunities</span>
             </span>
           </div>
 
           <div class="reveal mt-5" style="--delay: 0.12s">
-            <h1 data-cms="profile.name" class="duotone-title font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.03] text-[#F2F0EB] font-extrabold">
+            <h1 data-cms="profile.name" class="duotone-title font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.03] text-[#EAE3D9] font-extrabold">
               Bima Arya Dewa
             </h1>
-            <p data-cms="profile.role" class="mt-2.5 font-display text-xl sm:text-2xl italic leading-[1.18] pb-1 text-[#A8A6AE]">
+            <p data-cms="profile.role" class="mt-2.5 font-emo-italic text-2xl sm:text-3xl leading-[1.18] pb-1 text-[#ACA2AB]">
               Computerized Accounting Student
             </p>
           </div>
@@ -162,7 +164,9 @@
 
         <!-- Right: Scott Pilgrim Character Intro Panel -->
         <div class="reveal relative photo-hero-card mt-4 lg:mt-0" style="--delay: 0.18s">
-          <div class="comic-panel relative overflow-hidden rounded-[2px] bg-[#111114]">
+          <span class="emo-tape emo-tape-tl" aria-hidden="true"></span>
+          <span class="emo-tape emo-tape-tr" aria-hidden="true"></span>
+          <div class="comic-panel relative overflow-hidden rounded-[2px] bg-[#0F0D12]">
             <div class="flex items-center justify-between border-b border-[#2B2933] bg-[var(--bg-plum)] px-4 py-2.5">
               <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[var(--accent)]">CHARACTER INTRO</span>
               <span class="font-mono text-[11px] font-semibold text-[#F2F0EB]">LVL <span data-cms="stats.semesters">05</span> // GPA <span data-cms="profile.gpa">3.7</span></span>
@@ -194,8 +198,8 @@
 
           <!-- Editorial Zine Stamp -->
           <div class="zine-stamp absolute -left-2 sm:-left-4 top-12 px-3.5 py-2">
-            <p class="font-mono text-[10px] uppercase tracking-widest text-[#A8A6AE]">SIDE A</p>
-            <p class="font-display text-base leading-tight font-extrabold text-[#F2F0EB]">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-[#ACA2AB]"><span class="font-gothic text-xs tracking-normal text-[var(--accent)] mr-1" aria-hidden="true">✦</span>SIDE A</p>
+            <p class="font-display text-base leading-tight font-extrabold text-[#EAE3D9]">
               <span data-cms="profile.semester">5th</span> SEM · <span data-cms="profile.gpa">3.7</span>
             </p>
           </div>
@@ -206,27 +210,27 @@
 
     <!-- Single Kinetic Zine Tape Marquee -->
     <div class="zine-marquee relative z-10" aria-hidden="true">
-      <div class="zine-marquee-track font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#F2F0EB]">
+      <div class="zine-marquee-track font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#EAE3D9]">
         <span>FINANCIAL REPORTING</span>
-        <span class="text-[var(--accent)]">/</span>
+        <span class="text-[var(--accent)]">✦</span>
         <span>DATA RECONCILIATION</span>
-        <span class="text-[var(--accent)]">/</span>
+        <span class="text-[var(--accent)]">✦</span>
         <span>ERP SYSTEMS</span>
-        <span class="text-[var(--accent)]">/</span>
+        <span class="text-[var(--accent)]">✦</span>
         <span>EXPENSE VERIFICATION</span>
-        <span class="text-[var(--accent)]">/</span>
+        <span class="text-[var(--accent)]">✦</span>
         <span>SQL &amp; EXCEL AUTOMATION</span>
-        <span class="text-[var(--accent)]">/</span>
+        <span class="text-[var(--accent)]">✦</span>
         <span>FINANCIAL REPORTING</span>
-        <span class="text-[var(--accent)]">/</span>
+        <span class="text-[var(--accent)]">✦</span>
         <span>DATA RECONCILIATION</span>
-        <span class="text-[var(--accent)]">/</span>
+        <span class="text-[var(--accent)]">✦</span>
         <span>ERP SYSTEMS</span>
-        <span class="text-[var(--accent)]">/</span>
+        <span class="text-[var(--accent)]">✦</span>
         <span>EXPENSE VERIFICATION</span>
-        <span class="text-[var(--accent)]">/</span>
+        <span class="text-[var(--accent)]">✦</span>
         <span>SQL &amp; EXCEL AUTOMATION</span>
-        <span class="text-[var(--accent)]">/</span>
+        <span class="text-[var(--accent)]">✦</span>
       </div>
     </div>
 
@@ -237,7 +241,7 @@
         <!-- Left: Bruised-Plum Verified Metrics Ledger -->
         <div class="reveal comic-panel-primary rounded-[2px] bg-[var(--bg-plum)] p-6 sm:p-8 flex flex-col justify-between" style="--delay: 0.08s">
           <div>
-            <p class="eyebrow font-mono text-xs uppercase">Verified Record</p>
+            <p class="eyebrow font-mono text-xs uppercase">✦ Verified Record</p>
             <h2 class="mt-3 font-display text-3xl text-[#F2F0EB] font-bold">
               Academic Numbers
             </h2>
