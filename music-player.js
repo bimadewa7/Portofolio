@@ -2020,6 +2020,7 @@
       function syncMobileCarousel() {
         const grid = document.getElementById('expertiseScratchGrid') || document.querySelector('[data-cms-list="expertise.domains"]');
         if (!grid) return;
+        grid.scrollLeft = 0;
         const cards = Array.from(grid.querySelectorAll('.veil-card'));
         const n = cards.length;
         if (!n) return;

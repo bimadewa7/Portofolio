@@ -1967,7 +1967,7 @@ footer a:hover {
     display: block;
     margin-inline: -1.25rem;
     padding: 0.25rem 0 0.75rem;
-    overflow: hidden;
+    overflow: clip;
     touch-action: pan-y;
   }
   #expertiseScratchGrid.is-mobile-carousel .veil-card {
@@ -2036,7 +2036,7 @@ footer a:hover {
   justify-content: center;
   min-height: 19.5rem;
   touch-action: pan-y;
-  overflow: hidden;
+  overflow: clip;
   padding: 0.5rem 0;
 }
 
