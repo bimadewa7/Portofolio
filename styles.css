@@ -209,11 +209,54 @@ pre {
   display: none;
 }
 
-/* Header & Tracklist Navigation */
+/* Pixel / Tetris Header & Tracklist Navigation */
 #siteHeader {
-  background: rgba(7, 7, 9, 0.94);
-  border-bottom: 1px solid var(--border-subtle);
-  transition: border-color 0.25s ease, background-color 0.25s ease;
+  background-color: rgba(7, 7, 9, 0.96);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 8px 8px;
+  border-bottom: 2px solid var(--border-subtle);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+#siteHeader::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 3px;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--accent) 0 10px,
+    var(--accent-alt) 10px 20px,
+    #2B2933 20px 30px,
+    #070709 30px 36px
+  );
+  opacity: 0.78;
+}
+
+#siteHeader a[href="bio.html"] > span:first-child {
+  border-radius: 0 !important;
+  border-width: 2px !important;
+  box-shadow: 3px 3px 0 var(--accent-alt-solid);
+  transition: transform 0.16s var(--ease-editorial), box-shadow 0.16s var(--ease-editorial), border-color 0.16s ease, background-color 0.16s ease;
+}
+
+#siteHeader a[href="bio.html"]:hover > span:first-child {
+  transform: translate3d(-1px, -2px, 0);
+  border-color: #F2F0EB !important;
+  box-shadow: 4px 4px 0 var(--accent-solid);
+}
+
+#siteHeader [data-cms="profile.monogram"] {
+  font-family: 'Press Start 2P', 'JetBrains Mono', monospace !important;
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  -webkit-font-smoothing: none;
 }
 
 a.nav-link {
@@ -221,43 +264,98 @@ a.nav-link {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  padding: 0.45rem 0.72rem;
+  border: 2px solid transparent;
+  border-radius: 0;
   color: var(--text-muted);
   font-weight: 500;
   letter-spacing: 0.01em;
-  transition: color 0.2s ease;
   text-decoration: none;
+  transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, transform 0.16s var(--ease-editorial), box-shadow 0.16s ease;
+}
+
+a.nav-link > span {
+  font-family: 'Press Start 2P', 'JetBrains Mono', monospace !important;
+  font-size: 9px;
+  margin-right: 0.45rem;
+  -webkit-font-smoothing: none;
+}
+
+a.nav-link::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 5px;
+  height: 5px;
+  background: var(--accent-alt);
+  opacity: 0;
+  transform: translate3d(0, -5px, 0);
+  transition: opacity 0.16s ease, transform 0.18s steps(3, end);
 }
 
 a.nav-link::after {
   content: '';
   position: absolute;
-  bottom: 6px;
+  bottom: -2px;
   left: 0;
   width: 100%;
-  height: 2px;
-  background: var(--accent);
+  height: 4px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--accent) 0 7px,
+    #070709 7px 9px
+  );
   transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.3s var(--ease-editorial);
+  transform-origin: left;
+  transition: transform 0.22s steps(6, end);
 }
 
 a.nav-link:hover {
   color: var(--text-primary);
+  background: #111114;
+  border-color: var(--border-interactive);
+  box-shadow: 3px 3px 0 var(--accent-alt-solid);
+  transform: translate3d(-1px, -2px, 0);
+}
+
+a.nav-link:hover::before {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 a.nav-link:hover::after {
   transform: scaleX(1);
-  transform-origin: left;
 }
 
 a.nav-link.is-active {
   color: var(--text-primary);
   font-weight: 600;
+  background: var(--bg-plum);
+  border-color: var(--accent);
+  box-shadow: 3px 3px 0 var(--accent-solid);
+}
+
+a.nav-link.is-active::before {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  background: var(--accent);
 }
 
 a.nav-link.is-active::after {
   transform: scaleX(1);
-  background: var(--accent);
+}
+
+#mobileDrawer nav a:not(.mobile-cta) {
+  border-radius: 0;
+  border: 2px solid transparent;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s var(--ease-editorial), box-shadow 0.16s ease;
+}
+
+#mobileDrawer nav a:not(.mobile-cta):hover {
+  border-color: var(--border-interactive);
+  box-shadow: 3px 3px 0 var(--accent-alt-solid);
+  transform: translate3d(-1px, -1px, 0);
 }
 
 /* Scroll Reveals */
@@ -288,14 +386,32 @@ a.nav-link.is-active::after {
   box-shadow: 5px 5px 0 var(--accent-solid);
 }
 
-.btn-arcade {
-  box-shadow: 4px 4px 0 var(--accent-alt-solid);
-  transition: transform 0.18s var(--ease-editorial), box-shadow 0.18s var(--ease-editorial), background-color 0.2s ease, opacity 0.2s ease !important;
+.btn-arcade,
+.btn-arcade-secondary,
+.mobile-cta {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0 !important;
 }
 
-.btn-arcade:hover {
-  transform: translate3d(-1px, -1px, 0);
-  box-shadow: 5px 5px 0 var(--accent-alt-solid);
+.btn-arcade::before,
+.btn-arcade-secondary::before,
+.mobile-cta::before {
+  content: "";
+  position: absolute;
+  top: -10%;
+  left: 0;
+  width: 42%;
+  height: 120%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  transform: translate3d(-160%, 0, 0) skewX(-22deg);
+  transition: transform 0.42s var(--ease-editorial);
+}
+
+.btn-arcade {
+  box-shadow: 4px 4px 0 var(--accent-alt-solid);
+  transition: transform 0.16s var(--ease-editorial), box-shadow 0.16s var(--ease-editorial), background-color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease !important;
 }
 
 .btn-arcade:active {
@@ -305,17 +421,67 @@ a.nav-link.is-active::after {
 
 .btn-arcade-secondary {
   box-shadow: 4px 4px 0 var(--accent-solid);
-  transition: transform 0.18s var(--ease-editorial), box-shadow 0.18s var(--ease-editorial), border-color 0.2s ease, background-color 0.2s ease !important;
-}
-
-.btn-arcade-secondary:hover {
-  transform: translate3d(-1px, -1px, 0);
-  box-shadow: 5px 5px 0 var(--accent-solid);
+  transition: transform 0.16s var(--ease-editorial), box-shadow 0.16s var(--ease-editorial), border-color 0.18s ease, background-color 0.18s ease !important;
 }
 
 .btn-arcade-secondary:active {
   transform: translate3d(3px, 3px, 0) !important;
   box-shadow: 1px 1px 0 var(--accent-solid) !important;
+}
+
+/* Universal Interactive Button Hover Effects */
+button:not(.tekken-tile):not(.film-frame):not(#musicBoxRoot button):not(:disabled) {
+  transition: transform 0.16s var(--ease-editorial), box-shadow 0.16s var(--ease-editorial), border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+@media (hover: hover) {
+  .btn-arcade:hover {
+    transform: translate3d(-2px, -2px, 0);
+    box-shadow: 6px 6px 0 var(--accent-alt-solid);
+  }
+
+  .btn-arcade-secondary:hover {
+    transform: translate3d(-2px, -2px, 0);
+    border-color: #F2F0EB;
+    box-shadow: 6px 6px 0 var(--accent-solid);
+  }
+
+  .btn-arcade:hover::before,
+  .btn-arcade-secondary:hover::before,
+  .mobile-cta:hover::before {
+    transform: translate3d(280%, 0, 0) skewX(-22deg);
+  }
+
+  button:not(.tekken-tile):not(.film-frame):not(#musicBoxRoot button):not(:disabled):hover {
+    transform: translate3d(-1px, -2px, 0);
+    border-color: #F2F0EB;
+    box-shadow: 3px 3px 0 var(--accent-solid);
+  }
+
+  button.filter-btn:not(:disabled):hover,
+  button.btn-arcade:not(:disabled):hover {
+    box-shadow: 4px 4px 0 var(--accent-alt-solid);
+  }
+
+  button:not(.tekken-tile):not(.film-frame):not(#musicBoxRoot button):not(:disabled):active {
+    transform: translate3d(1px, 1px, 0);
+    box-shadow: 1px 1px 0 var(--accent-solid);
+  }
+
+  #musicBoxRoot button:not(:disabled) {
+    transition: transform 0.14s var(--ease-editorial), box-shadow 0.14s var(--ease-editorial), background-color 0.15s ease, color 0.15s ease;
+  }
+
+  #musicBoxRoot button:not(:disabled):hover {
+    transform: translate3d(0, -1px, 0);
+    box-shadow: 0 0 0 1px var(--accent), 2px 2px 0 #070709;
+  }
+
+  .film-frame:hover {
+    border-color: #F2F0EB;
+    transform: translate3d(0, -3px, 0);
+    box-shadow: 3px 3px 0 var(--accent-solid);
+  }
 }
 
 /* Zine & Ledger Surface Hover */
@@ -951,6 +1117,11 @@ footer a:hover {
   .album-card,
   .tekken-tile,
   .tekken-attr-tile,
+  .btn-arcade::before,
+  .btn-arcade-secondary::before,
+  .mobile-cta::before,
+  a.nav-link::before,
+  a.nav-link::after,
   #stageWipeOverlay {
     transition: none !important;
   }

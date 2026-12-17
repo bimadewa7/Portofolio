@@ -708,11 +708,6 @@
       #musicBoxRoot.mb-nav-lock * {
         pointer-events: none !important;
       }
-
-      /* --- Stable nav active-state (independent of Tailwind's runtime JIT) --- */
-      a.nav-link { color: var(--text-muted, #A8A6AE); transition: color .15s ease; }
-      a.nav-link:hover { color: var(--text-primary, #F2F0EB); }
-      a.nav-link.is-active { color: var(--text-primary, #F2F0EB); font-weight: 600; }
     `;
     document.head.appendChild(style);
   }
@@ -1488,7 +1483,7 @@
         // Base layout classes never change (already compiled by Tailwind on
         // first load); only the plain-CSS "is-active" class toggles, so no
         // new utility combination ever needs runtime compilation here.
-        a.className = 'nav-link group relative text-sm py-1';
+        a.className = 'nav-link group relative text-sm';
         a.classList.toggle('is-active', isTarget);
       });
     }
@@ -1505,9 +1500,9 @@
       const isTarget = linkTarget === currentTarget;
 
       if (isTarget) {
-        a.className = 'min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base font-semibold bg-[#17131D] text-[#F2F0EB] border border-[#2B2933]';
+        a.className = 'min-h-[44px] flex items-center rounded-none px-3 py-2.5 text-base font-semibold bg-[#17131D] text-[#F2F0EB] border-2 border-[var(--accent)]';
       } else {
-        a.className = 'min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base text-[#A8A6AE] transition-colors hover:bg-[#111114] hover:text-[#F2F0EB]';
+        a.className = 'min-h-[44px] flex items-center rounded-none border-2 border-transparent px-3 py-2.5 text-base text-[#A8A6AE] hover:bg-[#111114] hover:text-[#F2F0EB]';
       }
     });
   }
