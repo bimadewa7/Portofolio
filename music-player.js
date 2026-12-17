@@ -1764,50 +1764,77 @@
         ctx.globalCompositeOperation = 'source-over';
 
         const grad = ctx.createLinearGradient(0, 0, w, h);
-        grad.addColorStop(0, '#201829');
-        grad.addColorStop(0.38, '#14101B');
-        grad.addColorStop(0.7, '#29131C');
-        grad.addColorStop(1, '#15101F');
+        grad.addColorStop(0.0, '#C8CDD6');
+        grad.addColorStop(0.22, '#EAECEF');
+        grad.addColorStop(0.46, '#AEB5C2');
+        grad.addColorStop(0.68, '#E1E5EC');
+        grad.addColorStop(0.86, '#9DA4B2');
+        grad.addColorStop(1.0, '#C5CBD5');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, w, h);
 
-        // Diagonal metallic hatching
+        // Specular glare band across upper diagonal
+        const glare = ctx.createLinearGradient(0, 0, w * 0.85, h * 0.6);
+        glare.addColorStop(0.0, 'rgba(255, 255, 255, 0)');
+        glare.addColorStop(0.45, 'rgba(255, 255, 255, 0.16)');
+        glare.addColorStop(0.7, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = glare;
+        ctx.fillRect(0, 0, w, h);
+
+        // Brushed diagonal silver striations
         ctx.lineWidth = 1;
-        for (let x = -h; x < w + h; x += 10) {
-          ctx.strokeStyle = x % 20 === 0 ? 'rgba(234, 227, 217, 0.06)' : 'rgba(177, 140, 245, 0.05)';
+        for (let x = -h; x < w + h; x += 7) {
+          ctx.strokeStyle = x % 14 === 0 ? 'rgba(255, 255, 255, 0.24)' : 'rgba(18, 20, 28, 0.08)';
           ctx.beginPath();
           ctx.moveTo(x, 0);
           ctx.lineTo(x + h, h);
           ctx.stroke();
         }
 
-        // Inner gothic border
-        const accentHex = slotNum % 2 === 1 ? 'rgba(232, 59, 74, 0.55)' : 'rgba(177, 140, 245, 0.55)';
+        // Deterministic metallic latex micro-specks
+        let seed = (slotNum * 997 + 131) % 2147483647;
+        for (let i = 0; i < 140; i++) {
+          seed = (seed * 16807) % 2147483647;
+          const sx = (seed % Math.max(1, w));
+          seed = (seed * 16807) % 2147483647;
+          const sy = (seed % Math.max(1, h));
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(255, 255, 255, 0.35)' : 'rgba(45, 50, 62, 0.18)';
+          ctx.fillRect(sx, sy, 1.5, 1.5);
+        }
+
+        // Outer subtle dark border + inner gothic accent border
+        const accentHex = slotNum % 2 === 1 ? 'rgba(139, 20, 29, 0.65)' : 'rgba(91, 33, 182, 0.65)';
+        ctx.strokeStyle = 'rgba(15, 13, 18, 0.42)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(6, 6, Math.max(0, w - 12), Math.max(0, h - 12));
         ctx.strokeStyle = accentHex;
         ctx.lineWidth = 1.5;
-        ctx.strokeRect(8, 8, Math.max(0, w - 16), Math.max(0, h - 16));
+        ctx.strokeRect(10, 10, Math.max(0, w - 20), Math.max(0, h - 20));
 
-        // Slot header labels
+        // Slot header labels (high-contrast dark ink on silver)
         const slotLabel = `SLOT ${String(slotNum).padStart(2, '0')}`;
-        ctx.fillStyle = '#EAE3D9';
+        ctx.fillStyle = '#120F18';
         ctx.font = '600 10px "JetBrains Mono", monospace';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'top';
         ctx.fillText(slotLabel, 18, 18);
 
-        ctx.fillStyle = slotNum % 2 === 1 ? '#E83B4A' : '#B18CF5';
+        ctx.fillStyle = slotNum % 2 === 1 ? '#8B141D' : '#5B21B6';
         ctx.font = '12px Georgia, serif';
         ctx.textAlign = 'right';
         ctx.fillText('✦', w - 18, 16);
 
-        // Center etched seal badge
+        // Center etched dark obsidian seal badge
         const cx = w / 2;
         const cy = h / 2;
-        ctx.fillStyle = '#09070D';
-        ctx.fillRect(cx - 64, cy - 36, 128, 72);
+        ctx.fillStyle = '#100D16';
+        ctx.fillRect(cx - 66, cy - 37, 132, 74);
+        ctx.strokeStyle = '#100D16';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(cx - 66, cy - 37, 132, 74);
         ctx.strokeStyle = accentHex;
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(cx - 64, cy - 36, 128, 72);
+        ctx.lineWidth = 1;
+        ctx.strokeRect(cx - 62, cy - 33, 124, 66);
 
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
@@ -1819,12 +1846,12 @@
         ctx.font = '700 12px "Cinzel", Georgia, serif';
         ctx.fillText('SCRATCH', cx, cy + 2);
         ctx.font = '600 10px "JetBrains Mono", monospace';
-        ctx.fillStyle = '#ACA2AB';
+        ctx.fillStyle = '#C6BEC8';
         ctx.fillText('TO REVEAL', cx, cy + 20);
 
         // Bottom caption
-        ctx.fillStyle = '#ACA2AB';
-        ctx.font = '500 9px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#1B1722';
+        ctx.font = '600 9px "JetBrains Mono", monospace';
         ctx.textBaseline = 'bottom';
         ctx.fillText('RUB FOIL WITH CURSOR', cx, h - 18);
 
