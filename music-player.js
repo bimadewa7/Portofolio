@@ -774,6 +774,48 @@
         border: 2px solid #040405;
         cursor: pointer;
       }
+      #mbVolumeSlider::-webkit-slider-runnable-track {
+        height: 6px;
+        border-radius: 2px;
+        background: #2A2530;
+        border: 1px solid #3A3342;
+      }
+      #mbVolumeSlider::-webkit-slider-thumb {
+        margin-top: -5px;
+      }
+      #mbVolumeSlider::-moz-range-track {
+        height: 6px;
+        border-radius: 2px;
+        background: #2A2530;
+        border: 1px solid #3A3342;
+      }
+      @media (max-width: 639px) {
+        #musicBoxRoot {
+          left: 12px !important;
+          right: 12px !important;
+          bottom: calc(10px + env(safe-area-inset-bottom)) !important;
+        }
+        #mbMiniDock {
+          width: 100%;
+          justify-content: space-between;
+          padding: 0.375rem 0.5rem;
+        }
+        #mbInfoClickArea {
+          flex: 1 1 auto;
+          min-width: 0;
+          max-width: none !important;
+        }
+        #mbExpandedCard {
+          width: 100% !important;
+          max-width: 100% !important;
+          max-height: calc(100dvh - 5.5rem);
+          overflow-y: auto;
+        }
+        #mbBigVinylWrap {
+          width: 7.5rem;
+          height: 7.5rem;
+        }
+      }
 
       /* Solid Opaque Music Box Styles */
       #mbExpandedCard {
@@ -844,7 +886,7 @@
     // Main root container
     const root = document.createElement('div');
     root.id = 'musicBoxRoot';
-    root.className = 'fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 select-none font-sans text-foreground';
+    root.className = 'fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 select-none font-sans text-foreground';
 
     root.innerHTML = `
       <div id="mbYtPlayerHost" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none;"></div>
@@ -929,10 +971,10 @@
         </div>
 
         <!-- Middle: Vinyl Showcase & Track Info -->
-        <div class="p-6 text-center" style="background: #0A0A0D !important;">
+        <div class="p-4 sm:p-6 text-center" style="background: #0A0A0D !important;">
           
           <!-- Vinyl Disc Art -->
-          <div class="relative mx-auto my-2 size-36 sm:size-40 flex items-center justify-center">
+          <div id="mbBigVinylWrap" class="relative mx-auto my-2 size-36 sm:size-40 flex items-center justify-center">
             <!-- Rotating Vinyl -->
             <div id="mbBigVinyl" class="vinyl-record relative size-full rounded-full p-4 flex items-center justify-center shadow-2xl mb-spinning mb-paused transition-transform">
               <div class="vinyl-sheen absolute inset-0 rounded-full pointer-events-none"></div>
@@ -1546,6 +1588,12 @@
       updateActiveNavLinks(url);
       window.scrollTo({ top: 0, behavior: 'auto' });
       closeMobileDrawer();
+      if (window.innerWidth < 640 && state.isExpanded) {
+        state.isExpanded = false;
+        state.playlistOpen = false;
+        updateUI();
+        saveState();
+      }
       initCurrentPageFeatures();
 
       // Wait two frames behind the wipe curtain so Tailwind CDN compiles classes and layout settles cleanly
@@ -1662,6 +1710,12 @@
       menuBtn.addEventListener('click', () => {
         const isOpen = mobileDrawer.dataset.open === 'true';
         if (!isOpen) {
+          if (state.isExpanded) {
+            state.isExpanded = false;
+            state.playlistOpen = false;
+            updateUI();
+            saveState();
+          }
           mobileDrawer.classList.remove('max-h-0', 'opacity-0');
           mobileDrawer.classList.add('max-h-[30rem]', 'opacity-100');
           mobileDrawer.dataset.open = 'true';

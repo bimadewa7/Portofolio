@@ -102,7 +102,7 @@
 
   <!-- ================= MAIN CONTENT ================= -->
   <main id="pageMain" class="flex-1 relative overflow-hidden">
-    <section class="mx-auto max-w-6xl px-5 pt-12 pb-24 relative z-10">
+    <section class="mx-auto max-w-6xl px-5 pt-8 sm:pt-12 pb-16 sm:pb-24 relative z-10">
 
       <!-- Top Header + Category Filters -->
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 goth-filigree-rule pb-7">
@@ -186,7 +186,7 @@
           <div class="flex flex-wrap items-center justify-center gap-3">
             <button type="button" id="rogueRerollBtn" onclick="rerollAchievementCards()" data-comic-pop="SHUFFLE!"
               class="btn-arcade min-h-[44px] bg-[var(--accent-solid)] px-6 py-3 font-arcade-score text-[10px] sm:text-xs uppercase text-[var(--accent-fg)]">
-              Reroll 3 Cards [R]
+              Reroll 3 Cards <span class="hidden md:inline">[R]</span>
             </button>
             <button type="button" id="rogueCollectionBtn" onclick="openCollectionModal()" data-comic-pop="ARCHIVE!"
               class="btn-arcade-secondary min-h-[44px] inline-flex items-center justify-center gap-2.5 border-2 border-[#46404D] bg-[#0A0A0D] px-5 py-3 font-arcade-score text-[10px] sm:text-xs uppercase text-[#CFC9C2] hover:border-[#CFC9C2] hover:bg-[#110B0E]">
@@ -200,7 +200,7 @@
               <span id="rogueCollectionBadge" class="border border-[var(--accent)] bg-[#040405] px-1.5 py-0.5 text-[9px] text-[var(--accent)]">05</span>
             </button>
           </div>
-          <p class="font-mono text-[11px] uppercase tracking-widest text-[#8E8891]">
+          <p class="hidden md:block font-mono text-[11px] uppercase tracking-widest text-[#8E8891]">
             Press [C] to open full relic archive
           </p>
         </div>
@@ -234,9 +234,9 @@
       <div class="collection-modal-panel w-full max-w-5xl max-h-[90dvh] flex flex-col overflow-hidden" onclick="event.stopPropagation()">
 
         <!-- Collection Header HUD -->
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#1F1C22] bg-[var(--bg-plum)] px-4 sm:px-6 py-3.5 shrink-0">
-          <div class="flex flex-wrap items-center gap-3 min-w-0">
-            <h2 id="collectionModalTitle" class="font-display text-lg sm:text-xl font-extrabold text-[#CFC9C2] flex items-center gap-2">
+        <div class="flex items-center justify-between gap-2 border-b border-[#1F1C22] bg-[var(--bg-plum)] px-4 sm:px-6 py-3.5 shrink-0">
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-3 min-w-0">
+            <h2 id="collectionModalTitle" class="font-display text-base sm:text-xl font-extrabold text-[#CFC9C2] flex items-center gap-2 whitespace-nowrap">
               <span class="font-gothic text-xl text-[var(--accent)]" aria-hidden="true">✦</span>
               <span>Relic Collection</span>
             </h2>
@@ -245,7 +245,7 @@
             </span>
           </div>
 
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 shrink-0">
             <div class="hidden sm:flex items-center gap-1.5" role="group" aria-label="Filter collection">
               <button type="button" onclick="setCollectionFilter('All')" data-col-filter="All"
                 class="col-filter-btn min-h-[44px] border border-[var(--accent-solid)] bg-[var(--accent-solid)] px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-fg)]">
@@ -308,8 +308,8 @@
       <div class="rogue-modal-panel w-full max-w-3xl max-h-[90dvh] overflow-y-auto" onclick="event.stopPropagation()">
 
         <!-- Top Modal HUD -->
-        <div class="flex items-center justify-between gap-3 border-b border-[#1F1C22] bg-[var(--bg-plum)] px-5 sm:px-7 py-3.5">
-          <div class="flex flex-wrap items-center gap-2.5">
+        <div class="flex items-center justify-between gap-3 border-b border-[#1F1C22] bg-[var(--bg-plum)] px-4 sm:px-7 py-3">
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2.5 min-w-0">
             <span id="modalCardCode" class="font-arcade-score text-[10px] sm:text-xs text-[var(--accent)]">CARD 01</span>
             <span class="font-mono text-xs text-[#46404D]">//</span>
             <span id="modalCardRarity" class="font-mono text-xs font-bold uppercase tracking-widest text-[var(--accent-alt)]">LEGENDARY</span>
@@ -323,10 +323,10 @@
         </div>
 
         <!-- Modal Body Split -->
-        <div class="p-5 sm:p-7 grid gap-6 md:grid-cols-[0.44fr_0.56fr] items-start">
+        <div class="p-4 sm:p-7 grid gap-4 sm:gap-6 md:grid-cols-[0.44fr_0.56fr] items-start">
           <div class="space-y-4">
-            <div id="modalCardArt" class="poker-art-stage w-full aspect-[4/3] md:aspect-[5/6]" data-rarity="legendary">
-              <svg class="poker-art-icon size-28 sm:size-32" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true">
+            <div id="modalCardArt" class="poker-art-stage w-full h-36 sm:h-48 md:h-auto md:aspect-[5/6]" data-rarity="legendary">
+              <svg class="poker-art-icon size-20 sm:size-28" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true">
                 <rect x="6" y="3" width="12" height="2" fill="#CFC9C2" />
                 <rect x="4" y="5" width="2" height="5" fill="#9E97A6" />
                 <rect x="18" y="5" width="2" height="5" fill="#9E97A6" />

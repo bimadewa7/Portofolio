@@ -102,7 +102,7 @@
 
   <!-- ================= MAIN CONTENT ================= -->
   <main id="pageMain" class="flex-1 relative overflow-hidden">
-    <section class="mx-auto max-w-6xl px-5 pt-14 pb-24 relative z-10">
+    <section class="mx-auto max-w-6xl px-5 pt-8 sm:pt-14 pb-16 sm:pb-24 relative z-10">
 
       <!-- Left-Aligned Header -->
       <div class="max-w-3xl goth-filigree-rule pb-8">
@@ -116,7 +116,7 @@
       </div>
 
       <!-- Top Stage: Swipeable Album Stack + Sleeve Liner Notes -->
-      <div class="mt-10 grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+      <div class="mt-7 sm:mt-10 grid items-center gap-6 sm:gap-10 lg:grid-cols-[1.05fr_0.95fr]">
 
         <!-- Swipeable Album Deck -->
         <div class="px-2 sm:px-4">
@@ -164,19 +164,20 @@
 
       <!-- Bottom Stage: Looping 35mm Film Roll (Hold / Hover to Pause) -->
       <div class="mt-12">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-          <div class="flex items-center gap-3">
-            <span id="filmRollStatus" class="font-mono text-xs font-semibold uppercase tracking-widest text-[#8E8891]">
+        <div class="flex items-center justify-between gap-3 mb-1.5 sm:mb-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <span id="filmRollStatus" class="font-mono text-xs font-semibold uppercase tracking-widest text-[#8E8891] whitespace-nowrap">
               ROLL: RUNNING
             </span>
-            <span class="font-mono text-xs text-[#8E8891]">Hold or hover film strip to pause</span>
+            <span class="hidden sm:inline font-mono text-xs text-[#8E8891]">Hold or hover film strip to pause</span>
           </div>
 
           <button type="button" id="filmRollToggleBtn" aria-pressed="false" data-comic-pop="FREEZE!"
-            class="min-h-[44px] rounded-[2px] border border-[#46404D] bg-[#0A0A0D] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#CFC9C2] hover:border-[var(--accent)]">
+            class="min-h-[44px] shrink-0 rounded-[2px] border border-[#46404D] bg-[#0A0A0D] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#CFC9C2] hover:border-[var(--accent)]">
             Pause Roll
           </button>
         </div>
+        <p class="sm:hidden mb-3 font-mono text-[11px] text-[#8E8891]">Tap &amp; hold film strip to pause</p>
 
         <div class="film-roll-shell">
           <div class="film-sprockets" aria-hidden="true"></div>
