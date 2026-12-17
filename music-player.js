@@ -1658,8 +1658,10 @@
       ];
 
       let activeCategory = 'All';
+      let collectionCategory = 'All';
       let handIds = [];
       let modalCardId = null;
+      let modalSource = 'hand';
 
       function getPowerUpIconSvg(iconKey, sizeClass) {
         const cls = `poker-art-icon ${sizeClass || 'size-20'}`;
@@ -1781,28 +1783,129 @@
         return deck.slice(0, 3).map((c) => c.cardId);
       }
 
-      function renderDirectBar(deck) {
-        const bar = document.getElementById('rogueDirectBar');
-        if (!bar) return;
-        bar.innerHTML = deck.map((card) => {
-          const inHand = handIds.includes(card.cardId);
+      function toRoman(num) {
+        const n = Number(num);
+        if (!Number.isFinite(n) || n <= 0) return '★';
+        const map = [
+          [1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'],
+          [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'],
+          [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']
+        ];
+        let rem = Math.floor(n);
+        let out = '';
+        for (const [val, sym] of map) {
+          while (rem >= val) {
+            out += sym;
+            rem -= val;
+          }
+        }
+        return out || String(num);
+      }
+
+      function getCollectionDeck() {
+        const all = getAllCards();
+        if (collectionCategory === 'All') return all;
+        return all.filter((c) => !c.isBonus && c.category === collectionCategory);
+      }
+
+      function updateCollectionBadge() {
+        const badgeEl = document.getElementById('rogueCollectionBadge');
+        if (!badgeEl) return;
+        badgeEl.textContent = String(getAllCards().length).padStart(2, '0');
+      }
+
+      function syncCollectionFilterButtons() {
+        document.querySelectorAll('[data-col-filter]').forEach((btn) => {
+          const isActive = btn.getAttribute('data-col-filter') === collectionCategory;
+          btn.classList.toggle('border-[var(--accent-solid)]', isActive);
+          btn.classList.toggle('bg-[var(--accent-solid)]', isActive);
+          btn.classList.toggle('text-[var(--accent-fg)]', isActive);
+          btn.classList.toggle('border-[#63546A]', !isActive);
+          btn.classList.toggle('bg-[#0F0D12]', !isActive);
+          btn.classList.toggle('text-[#ACA2AB]', !isActive);
+        });
+      }
+
+      function renderCollectionGrid() {
+        const gridEl = document.getElementById('collectionGrid');
+        const countEl = document.getElementById('collectionCountLabel');
+        const cards = getCollectionDeck();
+        if (countEl) {
+          countEl.textContent = `${String(cards.length).padStart(2, '0')} RELICS`;
+        }
+        if (!gridEl) return;
+        if (!cards.length) {
+          gridEl.innerHTML = `
+            <div class="col-span-full border border-dashed border-[#63546A] bg-[#0F0D12] p-8 text-center">
+              <p class="font-display text-base font-semibold text-[#EAE3D9]">No relics in this category.</p>
+              <p class="text-xs text-[#ACA2AB] mt-1">Switch filter back to All or add entries from <a href="admin.html#achievements" class="underline text-[var(--accent)] hover:text-[#EAE3D9]">CMS Editor</a>.</p>
+            </div>
+          `;
+          return;
+        }
+        gridEl.innerHTML = cards.map((card) => {
           const safeId = escRogueHtml(card.cardId);
+          const inHand = handIds.includes(card.cardId);
           const code = escRogueHtml(card.codeLabel);
-          const shortName = escRogueHtml(card.shortTitle);
+          const roman = escRogueHtml(card.isBonus ? '★' : toRoman(card.cardNum));
+          const rarityUpper = escRogueHtml(card.rarity.toUpperCase());
+          const shortName = escRogueHtml(card.shortTitle || card.title || 'Relic');
+          const rarityColor = card.rarity === 'legendary'
+            ? 'text-[var(--accent)]'
+            : (card.rarity === 'epic' || card.rarity === 'bonus' ? 'text-[var(--accent-alt)]' : 'text-[#EAE3D9]');
           return `
-            <button type="button" class="rogue-direct-btn ${inHand ? 'is-in-hand' : ''}" data-direct-id="${safeId}" data-comic-pop="INSPECT!" aria-label="Open card ${code}: ${shortName}">
-              <span class="font-arcade-score text-[9px] ${inHand ? 'text-[var(--accent)]' : 'text-[#A8A6AE]'}">${code}</span>
-              <span class="font-mono text-[11px] font-medium max-w-[140px] truncate">${shortName}</span>
+            <button type="button" class="arcana-tile ${inHand ? 'is-in-hand' : ''}" data-rarity="${escRogueHtml(card.rarity)}" data-collection-id="${safeId}" data-comic-pop="INSPECT!" aria-label="Inspect card ${code}: ${shortName}">
+              <div class="flex items-center justify-between gap-1 w-full">
+                <span class="text-[10px] ${rarityColor}" aria-hidden="true">✦</span>
+                <span class="font-arcade-score text-[9px] ${rarityColor}">${code}</span>
+              </div>
+              <div class="arcana-plate w-full px-1">
+                <span class="font-display text-2xl sm:text-3xl font-extrabold leading-none text-[#0A080E]">${roman}</span>
+                <span class="font-mono text-[8px] font-bold uppercase tracking-widest text-[#4A1C24] mt-1">${rarityUpper}</span>
+              </div>
+              <div class="w-full min-w-0">
+                <p class="text-[10px] sm:text-[11px] font-semibold text-[#EAE3D9] leading-tight line-clamp-2">${shortName}</p>
+                ${inHand ? '<p class="font-arcade-score text-[7px] text-[var(--accent-alt)] mt-1">IN HAND</p>' : ''}
+              </div>
             </button>
           `;
         }).join('');
 
-        bar.querySelectorAll('.rogue-direct-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            window.openAchievementModal(btn.getAttribute('data-direct-id'));
+        gridEl.querySelectorAll('.arcana-tile').forEach((tile) => {
+          tile.addEventListener('click', () => {
+            window.openAchievementModal(tile.getAttribute('data-collection-id'), 'collection');
           });
         });
       }
+
+      window.openCollectionModal = function () {
+        const modal = document.getElementById('collectionModal');
+        if (!modal) return;
+        collectionCategory = 'All';
+        syncCollectionFilterButtons();
+        renderCollectionGrid();
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      };
+
+      window.closeCollectionModal = function () {
+        const modal = document.getElementById('collectionModal');
+        if (modal) {
+          modal.classList.remove('is-open');
+          modal.setAttribute('aria-hidden', 'true');
+        }
+        const achModal = document.getElementById('achievementModal');
+        if (!achModal || !achModal.classList.contains('is-open')) {
+          document.body.style.overflow = '';
+        }
+      };
+
+      window.setCollectionFilter = function (category) {
+        collectionCategory = category || 'All';
+        syncCollectionFilterButtons();
+        renderCollectionGrid();
+      };
 
       function renderHand(animateDeal) {
         const handEl = document.getElementById('rogueCardHand');
@@ -1820,7 +1923,9 @@
             `;
           }
           if (statusEl) statusEl.textContent = 'SHOWING 00 / 00 CARDS';
-          renderDirectBar(deck);
+          updateCollectionBadge();
+          const colModalEmpty = document.getElementById('collectionModal');
+          if (colModalEmpty && colModalEmpty.classList.contains('is-open')) renderCollectionGrid();
           return;
         }
 
@@ -1889,7 +1994,11 @@
           });
         }
 
-        renderDirectBar(deck);
+        updateCollectionBadge();
+        const colModal = document.getElementById('collectionModal');
+        if (colModal && colModal.classList.contains('is-open')) {
+          renderCollectionGrid();
+        }
       }
 
       function populateModal(card, idxInDeck, totalInDeck) {
@@ -1930,11 +2039,16 @@
         }
       }
 
-      window.openAchievementModal = function (cardId) {
+      window.openAchievementModal = function (cardId, source) {
         const modal = document.getElementById('achievementModal');
-        const deck = getFilteredDeck();
+        modalSource = source === 'collection' ? 'collection' : 'hand';
+        let deck = modalSource === 'collection' ? getCollectionDeck() : getFilteredDeck();
         if (!modal || !deck.length) return;
         let idx = deck.findIndex((c) => c.cardId === String(cardId));
+        if (idx === -1) {
+          deck = getAllCards();
+          idx = deck.findIndex((c) => c.cardId === String(cardId));
+        }
         if (idx === -1) idx = 0;
         const card = deck[idx];
         modalCardId = card.cardId;
@@ -1950,13 +2064,21 @@
           modal.classList.remove('is-open');
           modal.setAttribute('aria-hidden', 'true');
         }
-        document.body.style.overflow = '';
+        const colModal = document.getElementById('collectionModal');
+        if (!colModal || !colModal.classList.contains('is-open')) {
+          document.body.style.overflow = '';
+        }
       };
 
       window.stepAchievementModal = function (step) {
-        const deck = getFilteredDeck();
+        let deck = modalSource === 'collection' ? getCollectionDeck() : getFilteredDeck();
+        if (!deck.length) deck = getAllCards();
         if (!deck.length) return;
         let idx = deck.findIndex((c) => c.cardId === modalCardId);
+        if (idx === -1) {
+          deck = getAllCards();
+          idx = deck.findIndex((c) => c.cardId === modalCardId);
+        }
         if (idx === -1) idx = 0;
         const nextIdx = (idx + step + deck.length) % deck.length;
         const card = deck[nextIdx];
@@ -2011,11 +2133,17 @@
             if (e.key === 'ArrowRight') window.stepAchievementModal(1);
             return;
           }
+          const colModal = document.getElementById('collectionModal');
+          if (colModal && colModal.classList.contains('is-open')) {
+            if (e.key === 'Escape') window.closeCollectionModal();
+            return;
+          }
           const hand = document.getElementById('rogueCardHand');
           if (!hand || !document.body.contains(hand)) return;
           const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
           if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
           if (e.key === 'r' || e.key === 'R') window.rerollAchievementCards();
+          if (e.key === 'c' || e.key === 'C') window.openCollectionModal();
         });
       }
     }
