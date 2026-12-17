@@ -238,37 +238,53 @@
       }).join('');
     }
 
-    // 6. Achievements Page: Arcade Fighting Game Stage Select
+    // 6. Achievements Page: Tekken-Style Arcade Stage Select
     if (data.achievements && Array.isArray(data.achievements.items)) {
-      window.CMS_ACHIEVEMENTS = data.achievements.items;
+      const stageDefaults = [
+        'images/photo-certificate.jpg',
+        'images/valo.jpg',
+        'images/photo-campus2.jpg',
+        'images/photo-campus.jpg',
+        'images/rc.jpg'
+      ];
+      const normalizedAchievements = data.achievements.items.map((item, idx) => ({
+        ...item,
+        image: normalizeImageUrl(item.image || stageDefaults[idx % stageDefaults.length])
+      }));
+      window.CMS_ACHIEVEMENTS = normalizedAchievements;
+
       if (typeof window.renderAchievementsStageSelect === 'function') {
-        window.renderAchievementsStageSelect(data.achievements.items);
+        window.renderAchievementsStageSelect(normalizedAchievements);
       } else {
         const rosterContainer = document.querySelector('[data-cms-list="achievements.items"]');
         if (rosterContainer) {
-          if (data.achievements.items.length === 0) {
-            rosterContainer.innerHTML = `
-              <div class="col-span-full rounded-[2px] border border-dashed border-[#5E5B66] bg-[#111114] p-8 text-center">
+          const randomTile = `
+            <button type="button" class="tekken-tile is-random flex flex-col items-center justify-center p-2" data-stage-id="__random__" data-comic-pop="RANDOM!" aria-label="Select random stage">
+              <span class="font-arcade-score text-2xl text-[#F59E0B]" style="text-shadow: 2px 2px 0 #070709;">?</span>
+              <span class="mt-1 font-arcade-score text-[8px] uppercase text-[#FFFFFF]">RANDOM</span>
+            </button>
+          `;
+          if (normalizedAchievements.length === 0) {
+            rosterContainer.innerHTML = randomTile + `
+              <div class="col-span-full rounded-[2px] border border-dashed border-[#5E5B66] bg-[#111114] p-6 text-center">
                 <p class="font-display text-lg font-semibold text-[#F2F0EB]">No achievements recorded yet.</p>
                 <p class="text-sm text-[#A8A6AE] mt-1">Add competition or training records from <a href="admin.html#achievements" class="underline text-[var(--accent)] hover:text-[#F2F0EB]">CMS Editor</a>.</p>
               </div>
             `;
           } else {
-            rosterContainer.innerHTML = data.achievements.items.map((item, index) => {
+            rosterContainer.innerHTML = randomTile + normalizedAchievements.map((item, index) => {
               const stageCode = 'STG-' + String(index + 1).padStart(2, '0');
               const itemId = escapeHtml(item.id || 'item-' + index);
-              const category = escapeHtml(item.category);
-              const badge = escapeHtml(item.badge);
-              const title = escapeHtml(item.title);
+              const title = escapeHtml(item.title || 'Stage');
+              const imgSrc = escapeHtml(item.image);
               return `
-                <button type="button" role="option" aria-selected="${index === 0 ? 'true' : 'false'}" class="stage-slot ${index === 0 ? 'is-selected' : ''}" data-stage-id="${itemId}" data-comic-pop="SELECT!">
-                  <div class="flex items-center justify-between gap-2 w-full">
-                    <span class="font-arcade-score text-xs text-[var(--accent)]">${stageCode}</span>
-                    <span class="stage-p1-cursor">P1</span>
-                  </div>
-                  <div>
-                    <p class="font-display text-sm font-bold text-[#F2F0EB] leading-snug line-clamp-2">${title}</p>
-                    <p class="mt-1.5 font-mono text-[11px] text-[#A8A6AE]">${badge} · ${category}</p>
+                <button type="button" role="option" aria-selected="${index === 0 ? 'true' : 'false'}" class="tekken-tile ${index === 0 ? 'is-selected' : ''}" data-stage-id="${itemId}" data-comic-pop="SELECT!">
+                  <img src="${imgSrc}" alt="${title}" class="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+                  <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(7,7,9,0.96) 0%, rgba(7,7,9,0.68) 55%, rgba(7,7,9,0.2) 100%);"></div>
+                  <span class="stage-p1-cursor absolute top-1.5 right-1.5">P1</span>
+                  <div class="relative z-10 flex h-full flex-col justify-between p-2">
+                    <span class="font-arcade-score text-[9px] text-[var(--accent)]">${stageCode}</span>
+                    <p class="font-display text-[11px] font-bold text-[#F2F0EB] leading-tight line-clamp-2">${title}</p>
                   </div>
                 </button>
               `;

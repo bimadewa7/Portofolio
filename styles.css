@@ -453,24 +453,115 @@ a.nav-link.is-active::after {
   transform: rotate(-2deg);
 }
 
-/* Arcade Fighting Game Stage Select (Achievements) */
-.stage-monitor {
+/* Tekken-Style Arcade Stage Select (Achievements) */
+.tekken-arena {
   position: relative;
   border: 2px solid var(--border-interactive);
-  box-shadow: 6px 6px 0 var(--accent-alt-solid);
   border-radius: 0;
-  background: var(--bg-surface);
+  background: #09090D;
+  box-shadow: 6px 6px 0 var(--accent-alt-solid);
   overflow: hidden;
 }
 
-.stage-monitor-topbar {
-  background-color: var(--bg-plum);
+.tekken-blueprint {
+  border: 2px solid var(--border-subtle);
+  border-radius: 0;
+  background-color: #070709;
   background-image: repeating-linear-gradient(
     0deg,
-    rgba(255, 255, 255, 0.03) 0 2px,
+    rgba(255, 255, 255, 0.025) 0 2px,
     transparent 2px 4px
   );
-  border-bottom: 2px solid var(--border-subtle);
+  padding: 0.85rem;
+}
+
+.tekken-attr-tile {
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  border: 2px solid #2B2933;
+  border-radius: 0;
+  background: #0D0D12;
+  color: #5E5B66;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tekken-attr-tile.is-lit {
+  border-color: #F2F0EB;
+  background: var(--accent-solid);
+  color: #FFFFFF;
+  box-shadow: 2px 2px 0 #070709;
+}
+
+.tekken-attr-tile.is-lit-alt {
+  border-color: #F2F0EB;
+  background: var(--accent-alt-solid);
+  color: #FFFFFF;
+  box-shadow: 2px 2px 0 #070709;
+}
+
+.tekken-preview-frame {
+  position: relative;
+  border: 3px solid #F2F0EB;
+  border-radius: 0;
+  background: #070709;
+  box-shadow: 0 0 0 2px #070709, 6px 6px 0 var(--accent-solid);
+  overflow: hidden;
+}
+
+.tekken-preview-title {
+  text-shadow:
+    0 2px 0 #070709,
+    2px 2px 0 #070709,
+    -2px -2px 0 #070709,
+    2px -2px 0 #070709,
+    -2px 2px 0 #070709,
+    4px 4px 0 rgba(7, 7, 9, 0.95);
+}
+
+.tekken-random-q {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(3.5rem, 8vw, 5.5rem);
+  line-height: 1;
+  color: #F59E0B;
+  text-shadow: 4px 4px 0 #B81D24, 7px 7px 0 #070709;
+  -webkit-font-smoothing: none;
+}
+
+.tekken-tile {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  min-height: 68px;
+  border: 2px solid #4A4854;
+  border-radius: 0;
+  background: #111114;
+  overflow: hidden;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.16s ease, transform 0.16s var(--ease-editorial), box-shadow 0.16s ease;
+}
+
+.tekken-tile:hover {
+  border-color: #F2F0EB;
+  transform: translate3d(0, -2px, 0);
+}
+
+.tekken-tile.is-selected {
+  border: 2.5px solid #F2F0EB;
+  box-shadow: 0 0 0 2px var(--accent), 0 0 16px rgba(240, 82, 82, 0.45);
+  transform: translate3d(0, -2px, 0);
+  z-index: 5;
+}
+
+.tekken-tile.is-random {
+  background: linear-gradient(135deg, #B81D24 0%, #7F1218 100%);
+  border-color: var(--accent);
+}
+
+.tekken-tile.is-bonus {
+  background: var(--bg-plum);
+  border-style: dashed;
+  border-color: var(--accent-alt);
 }
 
 .stage-swap-anim {
@@ -497,35 +588,6 @@ a.nav-link.is-active::after {
   transform: rotate(-2deg);
 }
 
-.stage-slot {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 0.75rem;
-  min-height: 124px;
-  padding: 1rem;
-  border: 2px solid var(--border-subtle);
-  border-radius: 0;
-  background: var(--bg-surface);
-  text-align: left;
-  cursor: pointer;
-  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s var(--ease-editorial);
-}
-
-.stage-slot:hover {
-  border-color: var(--text-primary);
-  background: #16151B;
-  transform: translate3d(0, -2px, 0);
-}
-
-.stage-slot.is-selected {
-  border-color: var(--accent);
-  background: var(--bg-plum);
-  box-shadow: 4px 4px 0 var(--accent-solid);
-  transform: translate3d(-1px, -2px, 0);
-}
-
 .stage-p1-cursor {
   display: none;
   align-items: center;
@@ -543,7 +605,7 @@ a.nav-link.is-active::after {
   -webkit-font-smoothing: none;
 }
 
-.stage-slot.is-selected .stage-p1-cursor {
+.tekken-tile.is-selected .stage-p1-cursor {
   display: inline-flex;
 }
 
@@ -846,7 +908,8 @@ footer a:hover {
   }
   .noir-photo,
   .album-card,
-  .stage-slot,
+  .tekken-tile,
+  .tekken-attr-tile,
   #stageWipeOverlay {
     transition: none !important;
   }

@@ -1610,7 +1610,7 @@
       counters.forEach(c => countObserver.observe(c));
     }
 
-    // 4. Achievements: Tekken / Street Fighter Arcade Stage Select
+    // 4. Achievements: Tekken-Style Stage Select
     const stageRosterEl = document.getElementById('stageRosterGrid');
     const stageMonitorEl = document.getElementById('stagePreviewMonitor');
     if (stageRosterEl || stageMonitorEl || window.location.pathname.includes('achievements.html')) {
@@ -1621,6 +1621,14 @@
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
 
+      const STAGE_IMAGES = [
+        'images/photo-certificate.jpg',
+        'images/valo.jpg',
+        'images/photo-campus2.jpg',
+        'images/photo-campus.jpg',
+        'images/rc.jpg'
+      ];
+
       const defaultAchievements = [
         {
           id: 'item-1',
@@ -1629,7 +1637,8 @@
           title: 'National Youth Accounting Competition “ACCOUNTANT 2026”',
           organizer: 'Ikatan Akuntan Indonesia (IAI Muda Malang Raya)',
           period: 'January - February 2026',
-          description: 'Selected as a national finalist after multiple qualifying rounds covering financial accounting theory, case analysis, and applied reporting under time pressure.'
+          description: 'Selected as a national finalist after multiple qualifying rounds covering financial accounting theory, case analysis, and applied reporting under time pressure.',
+          image: STAGE_IMAGES[0]
         },
         {
           id: 'item-2',
@@ -1638,7 +1647,8 @@
           title: 'Dexagon War Competition (CONNECTION 2025)',
           organizer: 'Himpunan Mahasiswa Akuntansi, Politeknik Negeri Semarang',
           period: 'November 2025',
-          description: 'Placed third in a multi-stage accounting and business simulation contest judged on accuracy, speed, and the clarity of the final reporting output.'
+          description: 'Placed third in a multi-stage accounting and business simulation contest judged on accuracy, speed, and the clarity of the final reporting output.',
+          image: STAGE_IMAGES[1]
         },
         {
           id: 'item-3',
@@ -1647,7 +1657,8 @@
           title: 'Accounting Quiz Competition (Cerdas Cermat Akuntansi / CCA 2025)',
           organizer: 'Himpunan Mahasiswa Akuntansi, Politeknik Negeri Semarang',
           period: 'November 2025',
-          description: 'Team-based rapid-response quiz across financial accounting, cost accounting, and accounting information systems fundamentals.'
+          description: 'Team-based rapid-response quiz across financial accounting, cost accounting, and accounting information systems fundamentals.',
+          image: STAGE_IMAGES[2]
         },
         {
           id: 'item-4',
@@ -1656,14 +1667,22 @@
           title: 'TOEIC: Test of English for International Communication',
           organizer: 'ETS',
           period: 'Certification',
-          description: 'Certified intermediate English proficiency for professional and workplace communication contexts.'
+          description: 'Certified intermediate English proficiency for professional and workplace communication contexts.',
+          image: STAGE_IMAGES[3]
         }
       ];
 
       let activeCategory = 'All';
       let selectedStageId = null;
+      let randomRollTimer = null;
 
-      const getAllStages = () => (Array.isArray(window.CMS_ACHIEVEMENTS) ? window.CMS_ACHIEVEMENTS : defaultAchievements);
+      const getAllStages = () => {
+        const raw = Array.isArray(window.CMS_ACHIEVEMENTS) ? window.CMS_ACHIEVEMENTS : defaultAchievements;
+        return raw.map((item, idx) => ({
+          ...item,
+          image: item.image || STAGE_IMAGES[idx % STAGE_IMAGES.length]
+        }));
+      };
       const getStageId = (item, idx) => String((item && item.id) || 'item-' + idx);
       const getFilteredStages = () => {
         const all = getAllStages();
@@ -1671,7 +1690,63 @@
         return all.filter((item) => item.category === activeCategory);
       };
 
-      function updatePreviewMonitor(stage, filteredIdx, filteredTotal, overallIdx, totalStages, animate) {
+      const getBonusStage = () => {
+        const intern = (window.CMS_DATA && window.CMS_DATA.achievements && window.CMS_DATA.achievements.internship) || {};
+        return {
+          id: '__bonus__',
+          isBonus: true,
+          category: 'Open Challenger',
+          badge: 'NEXT',
+          title: intern.title || 'Internship experience',
+          organizer: 'Your Organization / Finance & Accounting Team',
+          period: 'Open Now',
+          description: intern.description || 'Currently seeking a placement in finance, accounting operations, or data reconciliation, ideally with an organization focused on sustainability and social impact.',
+          ctaLink: intern.ctaLink || 'contact.html',
+          image: 'images/rc.jpg'
+        };
+      };
+
+      function getStageAttributes(stage) {
+        if (!stage) return [];
+        if (stage.isBonus) return ['verified', 'team'];
+        const text = `${stage.category || ''} ${stage.title || ''} ${stage.organizer || ''} ${stage.description || ''}`.toLowerCase();
+        const attrs = [];
+        if ((stage.category || '').toLowerCase() === 'training') {
+          attrs.push('training');
+        } else {
+          attrs.push('competition');
+        }
+        if (text.includes('national') || text.includes('international') || text.includes('toeic') || text.includes('iai') || text.includes('ets')) {
+          attrs.push('national');
+        }
+        if (text.includes('team') || text.includes('quiz') || text.includes('war') || text.includes('multi-stage')) {
+          attrs.push('team');
+        }
+        attrs.push('verified');
+        return attrs;
+      }
+
+      function syncAttributeTiles(activeAttrs) {
+        const grid = document.getElementById('stageAttrGrid');
+        const labelEl = document.getElementById('stageAttrLabel');
+        if (grid) {
+          grid.querySelectorAll('.tekken-attr-tile').forEach((tile) => {
+            const key = tile.getAttribute('data-attr');
+            const isActive = activeAttrs.includes(key);
+            tile.classList.remove('is-lit', 'is-lit-alt');
+            if (isActive) {
+              tile.classList.add(key === 'verified' || key === 'training' ? 'is-lit-alt' : 'is-lit');
+            }
+          });
+        }
+        if (labelEl) {
+          labelEl.textContent = activeAttrs.length
+            ? 'ACTIVE: ' + activeAttrs.map((a) => a.toUpperCase()).join(' · ')
+            : 'ACTIVE: ROLLING RANDOM STAGE';
+        }
+      }
+
+      function updatePreviewMonitor(stage, filteredIdx, filteredTotal, overallIdx, totalStages, animate, isRandomState = false) {
         const codeEl = document.getElementById('stageCode');
         const catEl = document.getElementById('stageCategory');
         const countEl = document.getElementById('stageClearedCount');
@@ -1682,25 +1757,66 @@
         const descEl = document.getElementById('stageDescription');
         const indexEl = document.getElementById('stageRosterIndex');
         const bodyEl = document.getElementById('stageMonitorBody');
+        const imgEl = document.getElementById('stagePreviewImg');
+        const dimTopEl = document.getElementById('stageDimTop');
+        const dimRightEl = document.getElementById('stageDimRight');
+        const randomOverlayEl = document.getElementById('stageRandomOverlay');
+        const bonusCtaEl = document.getElementById('stageBonusCta');
 
         if (countEl) {
-          countEl.textContent = `CLEARED: ${String(totalStages).padStart(2, '0')} STAGES`;
+          countEl.textContent = `CLEARED: ${String(totalStages).padStart(2, '0')}`;
+        }
+
+        if (randomOverlayEl) {
+          randomOverlayEl.classList.toggle('hidden', !isRandomState);
+          randomOverlayEl.classList.toggle('flex', isRandomState);
+        }
+
+        if (bonusCtaEl) {
+          const showCta = !!(stage && stage.isBonus && !isRandomState);
+          bonusCtaEl.classList.toggle('hidden', !showCta);
+          bonusCtaEl.classList.toggle('inline-flex', showCta);
+          if (showCta && stage.ctaLink) bonusCtaEl.setAttribute('href', stage.ctaLink);
+        }
+
+        if (isRandomState) {
+          if (codeEl) codeEl.textContent = 'RANDOM';
+          if (catEl) catEl.textContent = 'Stage Select';
+          if (titleEl) titleEl.textContent = 'RANDOM';
+          if (badgeEl) badgeEl.textContent = 'ROLLING';
+          if (orgEl) orgEl.textContent = 'Picking an arena from your unlocked track record...';
+          if (periodEl) periodEl.textContent = 'RNG';
+          if (descEl) descEl.textContent = 'Rolling across competitions and certifications.';
+          if (indexEl) indexEl.textContent = 'SLOT ??';
+          if (dimTopEl) dimTopEl.textContent = 'RANDOM';
+          if (dimRightEl) dimRightEl.textContent = 'STG-?';
+          if (imgEl && stage && stage.image) {
+            imgEl.src = stage.image;
+            imgEl.alt = 'Random stage preview';
+          }
+          syncAttributeTiles([]);
+          return;
         }
 
         if (!stage) {
           if (codeEl) codeEl.textContent = 'STAGE 00';
           if (catEl) catEl.textContent = activeCategory;
-          if (titleEl) titleEl.textContent = 'No stage matches this filter';
-          if (badgeEl) badgeEl.textContent = 'Empty';
-          if (orgEl) orgEl.textContent = 'Add records or switch back to All stages';
+          if (titleEl) titleEl.textContent = 'NO STAGE MATCHES FILTER';
+          if (badgeEl) badgeEl.textContent = 'EMPTY';
+          if (orgEl) orgEl.textContent = 'Switch filter back to All or add entries via CMS Editor';
           if (periodEl) periodEl.textContent = '-';
-          if (descEl) descEl.textContent = 'No achievement records found in the current category. Select All or add entries in CMS Editor.';
+          if (descEl) descEl.textContent = 'No achievement records found in this category.';
           if (indexEl) indexEl.textContent = 'SLOT 00 / 00';
+          if (dimTopEl) dimTopEl.textContent = '00';
+          if (dimRightEl) dimRightEl.textContent = 'STG-00';
+          syncAttributeTiles([]);
           return;
         }
 
+        const isBonus = !!stage.isBonus;
         const stageNum = overallIdx >= 0 ? overallIdx + 1 : filteredIdx + 1;
-        if (codeEl) codeEl.textContent = `STAGE ${String(stageNum).padStart(2, '0')}`;
+        const stgLabel = isBonus ? 'BONUS' : 'STG-' + String(stageNum).padStart(2, '0');
+        if (codeEl) codeEl.textContent = isBonus ? 'BONUS STAGE' : `STAGE ${String(stageNum).padStart(2, '0')}`;
         if (catEl) catEl.textContent = stage.category || 'Stage';
         if (titleEl) titleEl.textContent = stage.title || 'Untitled Stage';
         if (badgeEl) badgeEl.textContent = stage.badge || 'Cleared';
@@ -1708,8 +1824,22 @@
         if (periodEl) periodEl.textContent = stage.period || '-';
         if (descEl) descEl.textContent = stage.description || '';
         if (indexEl) {
-          indexEl.textContent = `SLOT ${String(filteredIdx + 1).padStart(2, '0')} / ${String(filteredTotal).padStart(2, '0')}`;
+          indexEl.textContent = isBonus
+            ? 'BONUS SLOT'
+            : `SLOT ${String(filteredIdx + 1).padStart(2, '0')} / ${String(filteredTotal).padStart(2, '0')}`;
         }
+
+        if (imgEl && stage.image) {
+          imgEl.src = stage.image;
+          imgEl.alt = stage.title || 'Stage preview';
+        }
+        if (dimTopEl) {
+          const yrMatch = String(stage.period || '').match(/20\d{2}/);
+          dimTopEl.textContent = isBonus ? 'OPEN' : (yrMatch ? yrMatch[0] : (stage.badge || stgLabel));
+        }
+        if (dimRightEl) dimRightEl.textContent = stgLabel;
+
+        syncAttributeTiles(getStageAttributes(stage));
 
         if (animate && bodyEl) {
           bodyEl.classList.remove('stage-swap-anim');
@@ -1719,15 +1849,34 @@
       }
 
       window.selectAchievementStage = function (stageId, animate = true) {
+        if (randomRollTimer) {
+          clearTimeout(randomRollTimer);
+          randomRollTimer = null;
+        }
         const all = getAllStages();
         const filtered = getFilteredStages();
-        if (!filtered.length) {
-          selectedStageId = null;
-          updatePreviewMonitor(null, 0, 0, -1, all.length, false);
+
+        if (String(stageId) === '__bonus__') {
+          selectedStageId = '__bonus__';
+          const grid = document.getElementById('stageRosterGrid');
+          if (grid) {
+            grid.querySelectorAll('.tekken-tile').forEach((tile) => {
+              const isSelected = tile.getAttribute('data-stage-id') === '__bonus__';
+              tile.classList.toggle('is-selected', isSelected);
+              tile.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            });
+          }
+          updatePreviewMonitor(getBonusStage(), filtered.length, filtered.length, -1, all.length, animate, false);
           return;
         }
 
-        let filteredIdx = filtered.findIndex((item, i) => getStageId(item, all.indexOf(item)) === String(stageId));
+        if (!filtered.length) {
+          selectedStageId = null;
+          updatePreviewMonitor(null, 0, 0, -1, all.length, false, false);
+          return;
+        }
+
+        let filteredIdx = filtered.findIndex((item) => getStageId(item, all.indexOf(item)) === String(stageId));
         if (filteredIdx === -1) filteredIdx = 0;
 
         const chosen = filtered[filteredIdx];
@@ -1736,14 +1885,14 @@
 
         const grid = document.getElementById('stageRosterGrid');
         if (grid) {
-          grid.querySelectorAll('.stage-slot').forEach((slot) => {
-            const isSelected = slot.getAttribute('data-stage-id') === selectedStageId;
-            slot.classList.toggle('is-selected', isSelected);
-            slot.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          grid.querySelectorAll('.tekken-tile').forEach((tile) => {
+            const isSelected = tile.getAttribute('data-stage-id') === selectedStageId;
+            tile.classList.toggle('is-selected', isSelected);
+            tile.setAttribute('aria-selected', isSelected ? 'true' : 'false');
           });
         }
 
-        updatePreviewMonitor(chosen, filteredIdx, filtered.length, overallIdx, all.length, animate);
+        updatePreviewMonitor(chosen, filteredIdx, filtered.length, overallIdx, all.length, animate, false);
       };
 
       window.stepAchievementStage = function (step) {
@@ -1758,20 +1907,42 @@
       };
 
       window.selectRandomStage = function () {
+        if (randomRollTimer) {
+          clearTimeout(randomRollTimer);
+          randomRollTimer = null;
+        }
         const all = getAllStages();
         const filtered = getFilteredStages();
         if (!filtered.length) return;
-        if (filtered.length === 1) {
-          window.selectAchievementStage(getStageId(filtered[0], all.indexOf(filtered[0])), true);
-          return;
-        }
+
         const currentIdx = filtered.findIndex((item) => getStageId(item, all.indexOf(item)) === selectedStageId);
         let randIdx = Math.floor(Math.random() * filtered.length);
-        if (randIdx === currentIdx) {
+        if (filtered.length > 1 && randIdx === currentIdx) {
           randIdx = (randIdx + 1) % filtered.length;
         }
         const picked = filtered[randIdx];
-        window.selectAchievementStage(getStageId(picked, all.indexOf(picked)), true);
+        const pickedId = getStageId(picked, all.indexOf(picked));
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (reducedMotion) {
+          window.selectAchievementStage(pickedId, false);
+          return;
+        }
+
+        const grid = document.getElementById('stageRosterGrid');
+        if (grid) {
+          grid.querySelectorAll('.tekken-tile').forEach((tile) => {
+            const isRand = tile.getAttribute('data-stage-id') === '__random__';
+            tile.classList.toggle('is-selected', isRand);
+            tile.setAttribute('aria-selected', 'false');
+          });
+        }
+        updatePreviewMonitor(picked, randIdx, filtered.length, all.indexOf(picked), all.length, false, true);
+
+        randomRollTimer = setTimeout(() => {
+          randomRollTimer = null;
+          window.selectAchievementStage(pickedId, true);
+        }, 260);
       };
 
       function renderRoster(animateMonitor) {
@@ -1779,53 +1950,73 @@
         const all = getAllStages();
         const filtered = getFilteredStages();
 
+        const randomTileHtml = `
+          <button type="button" class="tekken-tile is-random flex flex-col items-center justify-center p-2" data-stage-id="__random__" data-comic-pop="RANDOM!" aria-label="Select random stage">
+            <span class="font-arcade-score text-2xl text-[#F59E0B]" style="text-shadow: 2px 2px 0 #070709;">?</span>
+            <span class="mt-1 font-arcade-score text-[8px] uppercase text-[#FFFFFF]">RANDOM</span>
+          </button>
+        `;
+
+        const bonusTileHtml = `
+          <button type="button" role="option" aria-selected="${selectedStageId === '__bonus__' ? 'true' : 'false'}" class="tekken-tile is-bonus ${selectedStageId === '__bonus__' ? 'is-selected' : ''}" data-stage-id="__bonus__" data-comic-pop="CHALLENGE!">
+            <img src="images/rc.jpg" alt="Open Challenger Internship" class="absolute inset-0 h-full w-full object-cover opacity-35" loading="lazy" />
+            <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(7,7,9,0.95) 0%, rgba(23,19,29,0.75) 60%, rgba(23,19,29,0.45) 100%);"></div>
+            <span class="stage-p1-cursor absolute top-1.5 right-1.5">P1</span>
+            <div class="relative z-10 flex h-full flex-col justify-between p-2">
+              <span class="font-arcade-score text-[9px] text-[var(--accent-alt)]">NEXT</span>
+              <p class="font-display text-[11px] font-bold text-[#F2F0EB] leading-tight line-clamp-2">Internship Challenger</p>
+            </div>
+          </button>
+        `;
+
         if (!filtered.length) {
           if (grid) {
-            grid.innerHTML = `
-              <div class="col-span-full rounded-[2px] border border-dashed border-[#5E5B66] bg-[#111114] p-8 text-center">
-                <p class="font-display text-lg font-semibold text-[#F2F0EB]">No stages found in this category.</p>
-                <p class="text-sm text-[#A8A6AE] mt-1">Switch filter back to All or add entries from <a href="admin.html#achievements" class="underline text-[var(--accent)] hover:text-[#F2F0EB]">CMS Editor</a>.</p>
-              </div>
-            `;
+            grid.innerHTML = randomTileHtml + bonusTileHtml;
+            grid.querySelector('[data-stage-id="__random__"]')?.addEventListener('click', () => window.selectRandomStage());
+            grid.querySelector('[data-stage-id="__bonus__"]')?.addEventListener('click', () => window.selectAchievementStage('__bonus__', true));
           }
           selectedStageId = null;
-          updatePreviewMonitor(null, 0, 0, -1, all.length, false);
+          updatePreviewMonitor(null, 0, 0, -1, all.length, false, false);
           return;
         }
 
-        const stillPresent = filtered.some((item) => getStageId(item, all.indexOf(item)) === selectedStageId);
+        const stillPresent = selectedStageId === '__bonus__' || filtered.some((item) => getStageId(item, all.indexOf(item)) === selectedStageId);
         if (!stillPresent) {
           selectedStageId = getStageId(filtered[0], all.indexOf(filtered[0]));
         }
 
         if (grid) {
-          grid.innerHTML = filtered.map((item) => {
+          const tilesHtml = filtered.map((item) => {
             const overallIdx = all.indexOf(item);
             const stageId = getStageId(item, overallIdx);
             const safeId = escStageHtml(stageId);
             const stageCode = 'STG-' + String((overallIdx >= 0 ? overallIdx : 0) + 1).padStart(2, '0');
             const title = escStageHtml(item.title || 'Untitled Stage');
-            const badge = escStageHtml(item.badge || 'Cleared');
-            const category = escStageHtml(item.category || 'Stage');
+            const imgSrc = escStageHtml(item.image || STAGE_IMAGES[(overallIdx >= 0 ? overallIdx : 0) % STAGE_IMAGES.length]);
             const isSelected = stageId === selectedStageId;
             return `
-              <button type="button" role="option" aria-selected="${isSelected ? 'true' : 'false'}" class="stage-slot ${isSelected ? 'is-selected' : ''}" data-stage-id="${safeId}" data-comic-pop="SELECT!">
-                <div class="flex items-center justify-between gap-2 w-full">
-                  <span class="font-arcade-score text-xs text-[var(--accent)]">${stageCode}</span>
-                  <span class="stage-p1-cursor">P1</span>
-                </div>
-                <div>
-                  <p class="font-display text-sm font-bold text-[#F2F0EB] leading-snug line-clamp-2">${title}</p>
-                  <p class="mt-1.5 font-mono text-[11px] text-[#A8A6AE]">${badge} · ${category}</p>
+              <button type="button" role="option" aria-selected="${isSelected ? 'true' : 'false'}" class="tekken-tile ${isSelected ? 'is-selected' : ''}" data-stage-id="${safeId}" data-comic-pop="SELECT!">
+                <img src="${imgSrc}" alt="${title}" class="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+                <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(7,7,9,0.96) 0%, rgba(7,7,9,0.68) 55%, rgba(7,7,9,0.2) 100%);"></div>
+                <span class="stage-p1-cursor absolute top-1.5 right-1.5">P1</span>
+                <div class="relative z-10 flex h-full flex-col justify-between p-2">
+                  <span class="font-arcade-score text-[9px] text-[var(--accent)]">${stageCode}</span>
+                  <p class="font-display text-[11px] font-bold text-[#F2F0EB] leading-tight line-clamp-2">${title}</p>
                 </div>
               </button>
             `;
           }).join('');
 
-          grid.querySelectorAll('.stage-slot').forEach((slot) => {
-            slot.addEventListener('click', () => {
-              const id = slot.getAttribute('data-stage-id');
-              window.selectAchievementStage(id, true);
+          grid.innerHTML = randomTileHtml + tilesHtml + bonusTileHtml;
+
+          grid.querySelectorAll('.tekken-tile').forEach((tile) => {
+            const id = tile.getAttribute('data-stage-id');
+            tile.addEventListener('click', () => {
+              if (id === '__random__') {
+                window.selectRandomStage();
+              } else {
+                window.selectAchievementStage(id, true);
+              }
             });
           });
         }
@@ -1835,7 +2026,10 @@
 
       window.renderAchievementsStageSelect = function (items) {
         if (Array.isArray(items)) {
-          window.CMS_ACHIEVEMENTS = items;
+          window.CMS_ACHIEVEMENTS = items.map((item, idx) => ({
+            ...item,
+            image: item.image || STAGE_IMAGES[idx % STAGE_IMAGES.length]
+          }));
         }
         renderRoster(false);
       };
@@ -1870,6 +2064,7 @@
           if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
           if (e.key === 'ArrowLeft') window.stepAchievementStage(-1);
           if (e.key === 'ArrowRight') window.stepAchievementStage(1);
+          if (e.key === 'r' || e.key === 'R') window.selectRandomStage();
         });
       }
     }
