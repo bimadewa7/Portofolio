@@ -2322,25 +2322,31 @@
           const safeId = escRogueHtml(card.cardId);
           const inHand = handIds.includes(card.cardId);
           const code = escRogueHtml(card.codeLabel);
-          const roman = escRogueHtml(card.isBonus ? '★' : toRoman(card.cardNum));
           const rarityUpper = escRogueHtml(card.rarity.toUpperCase());
           const shortName = escRogueHtml(card.shortTitle || card.title || 'Relic');
+          const badge = escRogueHtml(card.badge || 'Cleared');
+          const suit = escRogueHtml(card.suit);
+          const iconSvg = getPowerUpIconSvg(card.icon, 'size-14 sm:size-16');
           const rarityColor = card.rarity === 'legendary'
             ? 'text-[var(--accent)]'
             : (card.rarity === 'epic' || card.rarity === 'bonus' ? 'text-[var(--accent-alt)]' : 'text-[#EAE3D9]');
           return `
             <button type="button" class="arcana-tile ${inHand ? 'is-in-hand' : ''}" data-rarity="${escRogueHtml(card.rarity)}" data-collection-id="${safeId}" data-comic-pop="INSPECT!" aria-label="Inspect card ${code}: ${shortName}">
-              <div class="flex items-center justify-between gap-1 w-full">
-                <span class="text-[10px] ${rarityColor}" aria-hidden="true">✦</span>
+              <div class="flex items-center justify-between gap-1 w-full border-b border-[#2A222E] pb-1.5">
                 <span class="font-arcade-score text-[9px] ${rarityColor}">${code}</span>
+                <span class="font-mono text-[8px] font-bold uppercase tracking-widest ${rarityColor}">${rarityUpper}</span>
               </div>
-              <div class="arcana-plate w-full px-1">
-                <span class="font-display text-2xl sm:text-3xl font-extrabold leading-none text-[#0A080E]">${roman}</span>
-                <span class="font-mono text-[8px] font-bold uppercase tracking-widest text-[#4A1C24] mt-1">${rarityUpper}</span>
+              <div class="poker-art-stage flex-1 my-2 w-full" data-rarity="${escRogueHtml(card.rarity)}">
+                ${iconSvg}
               </div>
-              <div class="w-full min-w-0">
-                <p class="text-[10px] sm:text-[11px] font-semibold text-[#EAE3D9] leading-tight line-clamp-2">${shortName}</p>
-                ${inHand ? '<p class="font-arcade-score text-[7px] text-[var(--accent-alt)] mt-1">IN HAND</p>' : ''}
+              <div class="text-left w-full min-w-0">
+                <p class="font-display text-[11px] font-bold text-[#EAE3D9] leading-snug line-clamp-2">${shortName}</p>
+                <div class="mt-1.5 flex items-center justify-between gap-1 pt-1 border-t border-[#2A222E]">
+                  ${inHand
+                    ? '<span class="font-arcade-score text-[7px] text-[var(--accent-alt)]">IN HAND</span>'
+                    : `<span class="font-mono text-[9px] text-[#ACA2AB] truncate">${badge}</span>`}
+                  <span class="font-arcade-score text-[8px] text-[#ACA2AB] shrink-0">${code}${suit}</span>
+                </div>
               </div>
             </button>
           `;
