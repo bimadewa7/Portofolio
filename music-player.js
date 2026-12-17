@@ -1379,7 +1379,7 @@
         wipe.classList.remove('is-entering', 'is-exiting');
         void wipe.offsetWidth;
         wipe.classList.add('is-entering');
-        await new Promise(r => setTimeout(r, 250));
+        await new Promise(r => setTimeout(r, 350));
         if (myToken !== navToken) return;
       }
 
@@ -1437,6 +1437,8 @@
       }
 
       if (useStageWipe) {
+        await new Promise(r => setTimeout(r, 420));
+        if (myToken !== navToken) return;
         wipe.classList.remove('is-entering');
         wipe.classList.add('is-exiting');
         wipeResetTimer = setTimeout(() => {
@@ -1444,7 +1446,7 @@
             wipe.classList.remove('is-exiting');
           }
           wipeResetTimer = null;
-        }, 300);
+        }, 420);
       }
 
     } catch (err) {
@@ -2698,7 +2700,7 @@
     const wipe = document.createElement('div');
     wipe.id = 'stageWipeOverlay';
     wipe.setAttribute('aria-hidden', 'true');
-    wipe.innerHTML = '<div class="text-center px-6"><p class="font-arcade-score text-[10px] sm:text-xs uppercase text-[var(--accent)] mb-3">LOADING TRACK</p><p id="stageWipeLabel" class="font-display text-3xl sm:text-5xl font-extrabold text-[#F2F0EB] duotone-title">STAGE 01 // BIO</p></div>';
+    wipe.innerHTML = '<div class="text-center px-6"><p class="font-arcade-score text-[10px] sm:text-xs uppercase text-[var(--accent)] mb-3">LOADING TRACK</p><p id="stageWipeLabel" class="font-display text-3xl sm:text-5xl font-extrabold text-[#F2F0EB] duotone-title">STAGE 01 // BIO</p><div class="stage-wipe-bar" aria-hidden="true"><div class="stage-wipe-bar-fill"></div></div></div>';
     document.body.appendChild(wipe);
   }
 

@@ -378,7 +378,12 @@ a.nav-link.is-active::after {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--bg-void);
+  background-color: var(--bg-void);
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.025) 0 2px,
+    transparent 2px 4px
+  );
   border-top: 3px solid var(--accent);
   border-bottom: 3px solid var(--accent-alt);
   transform: translate3d(-102%, 0, 0);
@@ -389,13 +394,49 @@ a.nav-link.is-active::after {
 #stageWipeOverlay.is-entering {
   visibility: visible;
   transform: translate3d(0, 0, 0);
-  transition: transform 0.24s var(--ease-editorial);
+  transition: transform 0.34s var(--ease-editorial);
 }
 
 #stageWipeOverlay.is-exiting {
   visibility: visible;
   transform: translate3d(102%, 0, 0);
-  transition: transform 0.28s var(--ease-editorial);
+  transition: transform 0.38s var(--ease-editorial);
+}
+
+.stage-wipe-bar {
+  width: min(260px, 70vw);
+  height: 10px;
+  margin: 1.25rem auto 0;
+  border: 2px solid var(--border-interactive);
+  background: #070709;
+  padding: 2px;
+  overflow: hidden;
+}
+
+.stage-wipe-bar-fill {
+  height: 100%;
+  width: 100%;
+  background-color: var(--accent);
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--accent) 0 8px,
+    #070709 8px 11px
+  );
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+#stageWipeOverlay.is-entering .stage-wipe-bar-fill {
+  animation: stageWipeBarFill 0.68s steps(10, end) 0.08s forwards;
+}
+
+#stageWipeOverlay.is-exiting .stage-wipe-bar-fill {
+  transform: scaleX(1);
+}
+
+@keyframes stageWipeBarFill {
+  0% { transform: scaleX(0.05); }
+  100% { transform: scaleX(1); }
 }
 
 /* Kinetic Zine Marquee (used once on Overview page) */
