@@ -29,15 +29,15 @@
             mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
-            background: '#060508',
-            surface: '#0F0D12',
-            plum: '#150D22',
-            foreground: '#EAE3D9',
-            primary: { DEFAULT: '#EAE3D9', foreground: '#060508' },
-            secondary: { DEFAULT: '#150D22', foreground: '#EAE3D9' },
-            muted: { DEFAULT: '#ACA2AB', foreground: '#ACA2AB' },
-            accent: { DEFAULT: '#B18CF5', foreground: '#FFFFFF' },
-            border: '#2A222E',
+            background: '#040405',
+            surface: '#0A0A0D',
+            plum: '#0D0D11',
+            foreground: '#CFC9C2',
+            primary: { DEFAULT: '#CFC9C2', foreground: '#040405' },
+            secondary: { DEFAULT: '#0D0D11', foreground: '#CFC9C2' },
+            muted: { DEFAULT: '#8E8891', foreground: '#8E8891' },
+            accent: { DEFAULT: '#9E97A6', foreground: '#FFFFFF' },
+            border: '#1F1C22',
           }
         }
       }
@@ -45,7 +45,7 @@
   </script>
 </head>
 
-<body class="min-h-[100dvh] flex flex-col bg-[#070709] font-sans text-[#F2F0EB] antialiased">
+<body class="min-h-[100dvh] flex flex-col bg-[#040405] font-sans text-[#CFC9C2] antialiased">
 
   <!-- ================= TRACKLIST HEADER ================= -->
   <header id="siteHeader" class="sticky top-0 z-50">
@@ -55,7 +55,7 @@
         <span class="brand-seal-logo" aria-hidden="true">
           <span class="brand-seal-char">玄</span>
         </span>
-        <span data-cms="profile.name" class="font-display text-base sm:text-lg text-[#F2F0EB] font-bold tracking-tight">Bima Arya Dewa</span>
+        <span data-cms="profile.name" class="font-display text-base sm:text-lg text-[#CFC9C2] font-bold tracking-tight">Bima Arya Dewa</span>
       </a>
 
       <nav class="hidden items-center gap-6 lg:flex" aria-label="Main navigation">
@@ -73,7 +73,7 @@
         </a>
 
         <button id="menuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer"
-          class="inline-flex min-h-[44px] items-center gap-2 rounded-[2px] border border-[#5E5B66] bg-[#111114] px-3.5 text-xs font-mono font-semibold uppercase tracking-wider text-[#F2F0EB] hover:border-[#F2F0EB] lg:hidden">
+          class="inline-flex min-h-[44px] items-center gap-2 rounded-[2px] border border-[#46404D] bg-[#0A0A0D] px-3.5 text-xs font-mono font-semibold uppercase tracking-wider text-[#CFC9C2] hover:border-[#CFC9C2] lg:hidden">
           <span>Menu</span>
           <svg id="hamburgerIcon" class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -86,13 +86,13 @@
     </div>
 
     <div id="mobileDrawer" data-open="false"
-      class="overflow-hidden border-t border-[#2B2933] bg-[#070709] transition-all duration-300 max-h-0 opacity-0 lg:hidden">
+      class="overflow-hidden border-t border-[#1F1C22] bg-[#040405] transition-all duration-300 max-h-0 opacity-0 lg:hidden">
       <nav class="mx-auto flex max-w-6xl flex-col gap-1.5 px-5 py-4" aria-label="Mobile navigation">
-        <a href="bio.html" class="min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base text-[#A8A6AE] transition-colors hover:bg-[#111114] hover:text-[#F2F0EB]">01 Bio</a>
-        <a href="expertise.html" class="min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base text-[#A8A6AE] transition-colors hover:bg-[#111114] hover:text-[#F2F0EB]">02 Expertise</a>
-        <a href="achievements.html" class="min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base text-[#A8A6AE] transition-colors hover:bg-[#111114] hover:text-[#F2F0EB]">03 Track Record</a>
-        <a href="gallery.html" class="min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base font-semibold bg-[#17131D] text-[#F2F0EB] border border-[#2B2933]">04 Gallery</a>
-        <a href="contact.html" class="min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base text-[#A8A6AE] transition-colors hover:bg-[#111114] hover:text-[#F2F0EB]">05 Contact</a>
+        <a href="bio.html" class="min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base text-[#8E8891] transition-colors hover:bg-[#0A0A0D] hover:text-[#CFC9C2]">01 Bio</a>
+        <a href="expertise.html" class="min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base text-[#8E8891] transition-colors hover:bg-[#0A0A0D] hover:text-[#CFC9C2]">02 Expertise</a>
+        <a href="achievements.html" class="min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base text-[#8E8891] transition-colors hover:bg-[#0A0A0D] hover:text-[#CFC9C2]">03 Track Record</a>
+        <a href="gallery.html" class="min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base font-semibold bg-[#110B0E] text-[#CFC9C2] border border-[#1F1C22]">04 Gallery</a>
+        <a href="contact.html" class="min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base text-[#8E8891] transition-colors hover:bg-[#0A0A0D] hover:text-[#CFC9C2]">05 Contact</a>
         <div class="pt-2">
           <a href="contact.html" class="mobile-cta min-h-[44px] flex items-center justify-center rounded-[2px] bg-[var(--accent-solid)] px-4 py-3 text-center text-sm font-semibold text-[var(--accent-fg)]">Send a Message</a>
         </div>
@@ -105,12 +105,12 @@
     <section class="mx-auto max-w-6xl px-5 pt-14 pb-24 relative z-10">
 
       <!-- Left-Aligned Header -->
-      <div class="max-w-3xl border-b border-[#2B2933] pb-8">
+      <div class="max-w-3xl border-b border-[#1F1C22] pb-8">
         <p class="eyebrow font-mono text-xs uppercase">✦ Side B // 04</p>
-        <h1 class="duotone-title mt-3 font-display text-4xl sm:text-6xl font-extrabold text-[#F2F0EB]">
+        <h1 class="duotone-title mt-3 font-display text-4xl sm:text-6xl font-extrabold text-[#CFC9C2]">
           Album Stack &amp; 35mm Roll
         </h1>
-        <p class="mt-4 text-base sm:text-lg leading-relaxed text-[#A8A6AE] max-w-2xl">
+        <p class="mt-4 text-base sm:text-lg leading-relaxed text-[#8E8891] max-w-2xl">
           Swipe or drag the top sleeve to cycle through the deck, or hold the 35mm film strip below to pause and pick any frame.
         </p>
       </div>
@@ -128,27 +128,27 @@
         <!-- Active Sleeve Metadata & Controls -->
         <div class="comic-panel rounded-[2px] bg-[var(--bg-plum)] p-6 sm:p-8 flex flex-col justify-between gap-6">
           <div>
-            <div class="flex items-center justify-between border-b border-[#2B2933] pb-3">
+            <div class="flex items-center justify-between border-b border-[#1F1C22] pb-3">
               <span class="font-mono text-xs uppercase tracking-widest text-[var(--accent)] font-semibold">NOW ON DECK</span>
-              <span id="albumCounter" class="font-arcade-score text-xs sm:text-sm text-[#F2F0EB]">01A / 06</span>
+              <span id="albumCounter" class="font-arcade-score text-xs sm:text-sm text-[#CFC9C2]">01A / 06</span>
             </div>
 
-            <h2 id="albumCaption" class="mt-5 font-display text-2xl sm:text-3xl font-extrabold text-[#F2F0EB]">
+            <h2 id="albumCaption" class="mt-5 font-display text-2xl sm:text-3xl font-extrabold text-[#CFC9C2]">
               Portrait
             </h2>
-            <p id="albumAlt" class="mt-2.5 text-sm sm:text-base leading-relaxed text-[#A8A6AE]">
+            <p id="albumAlt" class="mt-2.5 text-sm sm:text-base leading-relaxed text-[#8E8891]">
               Drag or swipe the sleeve left or right to cycle infinitely through the stack.
             </p>
           </div>
 
-          <div class="space-y-3 border-t border-[#2B2933] pt-5">
+          <div class="space-y-3 border-t border-[#1F1C22] pt-5">
             <div class="flex items-center gap-3">
               <button type="button" id="albumPrevBtn" data-comic-pop="PREV!"
-                class="btn-arcade-secondary min-h-[44px] flex-1 rounded-[2px] border border-[#5E5B66] bg-[#111114] px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#F2F0EB] hover:border-[#F2F0EB]">
+                class="btn-arcade-secondary min-h-[44px] flex-1 rounded-[2px] border border-[#46404D] bg-[#0A0A0D] px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#CFC9C2] hover:border-[#CFC9C2]">
                 Prev Sleeve
               </button>
               <button type="button" id="albumNextBtn" data-comic-pop="NEXT!"
-                class="btn-arcade-secondary min-h-[44px] flex-1 rounded-[2px] border border-[#5E5B66] bg-[#111114] px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#F2F0EB] hover:border-[#F2F0EB]">
+                class="btn-arcade-secondary min-h-[44px] flex-1 rounded-[2px] border border-[#46404D] bg-[#0A0A0D] px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#CFC9C2] hover:border-[#CFC9C2]">
                 Next Sleeve
               </button>
             </div>
@@ -166,14 +166,14 @@
       <div class="mt-12">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
           <div class="flex items-center gap-3">
-            <span id="filmRollStatus" class="font-mono text-xs font-semibold uppercase tracking-widest text-[#A8A6AE]">
+            <span id="filmRollStatus" class="font-mono text-xs font-semibold uppercase tracking-widest text-[#8E8891]">
               ROLL: RUNNING
             </span>
-            <span class="font-mono text-xs text-[#A8A6AE]">Hold or hover film strip to pause</span>
+            <span class="font-mono text-xs text-[#8E8891]">Hold or hover film strip to pause</span>
           </div>
 
           <button type="button" id="filmRollToggleBtn" aria-pressed="false" data-comic-pop="CLICK!"
-            class="min-h-[44px] rounded-[2px] border border-[#5E5B66] bg-[#111114] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#F2F0EB] hover:border-[var(--accent)]">
+            class="min-h-[44px] rounded-[2px] border border-[#46404D] bg-[#0A0A0D] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#CFC9C2] hover:border-[var(--accent)]">
             Pause Roll
           </button>
         </div>
@@ -193,24 +193,24 @@
 
     <!-- ================= LIGHTBOX MODAL ================= -->
     <div id="lightboxModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Photo lightbox"
-      class="fixed inset-0 z-[9999] flex items-center justify-center bg-[#070709]/95 p-4 select-none" onclick="closeLightbox()">
+      class="fixed inset-0 z-[9999] flex items-center justify-center bg-[#040405]/95 p-4 select-none" onclick="closeLightbox()">
       <button type="button" aria-label="Close lightbox" onclick="closeLightbox()"
-        class="absolute right-4 top-4 grid size-11 place-items-center rounded-[2px] border border-[#5E5B66] bg-[#111114] text-[#F2F0EB] hover:border-[var(--accent)] hover:text-[var(--accent)] z-10">
+        class="absolute right-4 top-4 grid size-11 place-items-center rounded-[2px] border border-[#46404D] bg-[#0A0A0D] text-[#CFC9C2] hover:border-[var(--accent)] hover:text-[var(--accent)] z-10">
         <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
 
       <button type="button" aria-label="Previous photo" onclick="event.stopPropagation(); changePhoto(-1)"
-        class="absolute left-4 grid size-11 place-items-center rounded-[2px] border border-[#5E5B66] bg-[#111114] text-[#F2F0EB] hover:border-[var(--accent)] hover:text-[var(--accent)] z-10">
+        class="absolute left-4 grid size-11 place-items-center rounded-[2px] border border-[#46404D] bg-[#0A0A0D] text-[#CFC9C2] hover:border-[var(--accent)] hover:text-[var(--accent)] z-10">
         <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
       </button>
 
       <figure onclick="event.stopPropagation()" class="max-h-full max-w-4xl flex flex-col items-center">
-        <img id="lightboxImg" src="" alt="" class="max-h-[78dvh] rounded-[2px] border border-[#2B2933] object-contain" />
-        <figcaption id="lightboxCaption" class="mt-4 text-center font-mono text-xs text-[#F2F0EB] tracking-wide"></figcaption>
+        <img id="lightboxImg" src="" alt="" class="max-h-[78dvh] rounded-[2px] border border-[#1F1C22] object-contain" />
+        <figcaption id="lightboxCaption" class="mt-4 text-center font-mono text-xs text-[#CFC9C2] tracking-wide"></figcaption>
       </figure>
 
       <button type="button" aria-label="Next photo" onclick="event.stopPropagation(); changePhoto(1)"
-        class="absolute right-4 grid size-11 place-items-center rounded-[2px] border border-[#5E5B66] bg-[#111114] text-[#F2F0EB] hover:border-[var(--accent)] hover:text-[var(--accent)] z-10">
+        class="absolute right-4 grid size-11 place-items-center rounded-[2px] border border-[#46404D] bg-[#0A0A0D] text-[#CFC9C2] hover:border-[var(--accent)] hover:text-[var(--accent)] z-10">
         <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
       </button>
     </div>
@@ -220,36 +220,36 @@
   <footer>
     <div class="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
       <div>
-        <p data-cms="profile.name" class="font-display text-2xl font-bold text-[#F2F0EB]">Bima Arya Dewa</p>
-        <p data-cms="profile.shortBio" class="mt-2 max-w-sm text-sm text-[#A8A6AE] leading-relaxed">
+        <p data-cms="profile.name" class="font-display text-2xl font-bold text-[#CFC9C2]">Bima Arya Dewa</p>
+        <p data-cms="profile.shortBio" class="mt-2 max-w-sm text-sm text-[#8E8891] leading-relaxed">
           Computerized Accounting Student, focused on accurate financial reporting, reconciliation, and ERP-supported data processing.
         </p>
       </div>
 
       <div class="space-y-3 text-sm">
         <p class="font-mono text-xs uppercase tracking-widest text-[var(--accent)] font-semibold">Contact</p>
-        <a data-cms-href="contact.phoneTel" href="tel:+6285111217733" class="flex items-center gap-2 text-[#A8A6AE] hover:text-[#F2F0EB] transition-colors">
+        <a data-cms-href="contact.phoneTel" href="tel:+6285111217733" class="flex items-center gap-2 text-[#8E8891] hover:text-[#CFC9C2] transition-colors">
           <span data-cms="contact.phone">0851-1121-7733</span>
         </a>
-        <a data-cms-href="contact.emailMailto" href="mailto:email.bimaaryadewa@gmail.com" class="flex items-center gap-2 text-[#A8A6AE] hover:text-[#F2F0EB] transition-colors break-all">
+        <a data-cms-href="contact.emailMailto" href="mailto:email.bimaaryadewa@gmail.com" class="flex items-center gap-2 text-[#8E8891] hover:text-[#CFC9C2] transition-colors break-all">
           <span data-cms="contact.email">email.bimaaryadewa@gmail.com</span>
         </a>
-        <p class="text-[#A8A6AE]"><span data-cms="contact.location">Semarang, Indonesia</span></p>
+        <p class="text-[#8E8891]"><span data-cms="contact.location">Semarang, Indonesia</span></p>
       </div>
 
       <div class="space-y-2.5 text-sm">
         <p class="font-mono text-xs uppercase tracking-widest text-[var(--accent)] font-semibold">Pages</p>
-        <a href="bio.html" class="block text-[#A8A6AE] hover:text-[#F2F0EB]">01 Bio</a>
-        <a href="expertise.html" class="block text-[#A8A6AE] hover:text-[#F2F0EB]">02 Expertise</a>
-        <a href="achievements.html" class="block text-[#A8A6AE] hover:text-[#F2F0EB]">03 Track Record</a>
-        <a href="gallery.html" class="block text-[#A8A6AE] hover:text-[#F2F0EB]">04 Gallery</a>
-        <a href="contact.html" class="block text-[#A8A6AE] hover:text-[#F2F0EB]">05 Contact</a>
-        <a href="admin.html" class="block font-mono text-xs text-[#A8A6AE] hover:text-[var(--accent)] pt-1">CMS Editor</a>
+        <a href="bio.html" class="block text-[#8E8891] hover:text-[#CFC9C2]">01 Bio</a>
+        <a href="expertise.html" class="block text-[#8E8891] hover:text-[#CFC9C2]">02 Expertise</a>
+        <a href="achievements.html" class="block text-[#8E8891] hover:text-[#CFC9C2]">03 Track Record</a>
+        <a href="gallery.html" class="block text-[#8E8891] hover:text-[#CFC9C2]">04 Gallery</a>
+        <a href="contact.html" class="block text-[#8E8891] hover:text-[#CFC9C2]">05 Contact</a>
+        <a href="admin.html" class="block font-mono text-xs text-[#8E8891] hover:text-[var(--accent)] pt-1">CMS Editor</a>
       </div>
     </div>
 
-    <div class="border-t border-[#2B2933]">
-      <p class="mx-auto max-w-6xl px-5 py-5 font-mono text-xs text-[#A8A6AE]">
+    <div class="border-t border-[#1F1C22]">
+      <p class="mx-auto max-w-6xl px-5 py-5 font-mono text-xs text-[#8E8891]">
         © <span id="year">2026</span> <span data-cms="profile.name">Bima Arya Dewa</span>. <span data-cms="site.footerNote">Curriculum vitae.</span>
       </p>
     </div>

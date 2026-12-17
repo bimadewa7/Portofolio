@@ -138,12 +138,12 @@
         const name = escapeHtml(c.name);
         const isLast = index === data.education.coursework.length - 1;
         return `
-          <li class="flex items-baseline justify-between gap-4 border-b border-[#2B2933] py-3.5 ${isLast ? 'border-b-0 pb-0' : ''}">
+          <li class="flex items-baseline justify-between gap-4 border-b border-[#1F1C22] py-3.5 ${isLast ? 'border-b-0 pb-0' : ''}">
             <div class="flex items-baseline gap-4 min-w-0">
               <span class="font-mono text-xs font-semibold text-[var(--accent)] shrink-0">A${id}</span>
-              <span class="text-[#F2F0EB] font-medium truncate">${name}</span>
+              <span class="text-[#CFC9C2] font-medium truncate">${name}</span>
             </div>
-            <span class="font-mono text-[11px] text-[#A8A6AE] shrink-0">CORE</span>
+            <span class="font-mono text-[11px] text-[#8E8891] shrink-0">CORE</span>
           </li>
         `;
       }).join('');
@@ -159,7 +159,7 @@
         domainsContainer.innerHTML = data.expertise.domains.map((dom, i) => {
           const num = String(i + 1).padStart(2, '0');
           const skillsHtml = (dom.skills || []).map((s) => `
-            <li class="flex items-start gap-2 text-[#EAE3D9]">
+            <li class="flex items-start gap-2 text-[#CFC9C2]">
               <span class="mt-1.5 size-1 shrink-0 bg-[var(--accent)]"></span>
               <span>${escapeHtml(s)}</span>
             </li>
@@ -169,16 +169,16 @@
             <div class="scratch-card" tabindex="0">
               <div class="scratch-content">
                 <div>
-                  <div class="flex items-center justify-between border-b border-[#2A222E] pb-2.5">
+                  <div class="flex items-center justify-between border-b border-[#1F1C22] pb-2.5">
                     <span class="font-arcade-score text-[9px] text-[var(--accent)]">SLOT ${num}</span>
-                    <span class="font-mono text-[10px] uppercase tracking-widest text-[#ACA2AB]">Domain</span>
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-[#8E8891]">Domain</span>
                   </div>
-                  <h3 class="mt-3.5 font-display text-base font-bold text-[#EAE3D9] leading-snug">${escapeHtml(dom.title)}</h3>
-                  <p class="mt-1.5 text-xs leading-relaxed text-[#ACA2AB]">
+                  <h3 class="mt-3.5 font-display text-base font-bold text-[#CFC9C2] leading-snug">${escapeHtml(dom.title)}</h3>
+                  <p class="mt-1.5 text-xs leading-relaxed text-[#8E8891]">
                     ${escapeHtml(dom.description)}
                   </p>
                 </div>
-                <ul class="mt-4 space-y-1.5 border-t border-[#2A222E] pt-3 text-xs">
+                <ul class="mt-4 space-y-1.5 border-t border-[#1F1C22] pt-3 text-xs">
                   ${skillsHtml}
                 </ul>
               </div>
@@ -198,7 +198,7 @@
         return `
         <div>
           <div class="mb-2 flex items-center justify-between text-sm">
-            <span class="text-[#F2F0EB] font-medium">${name}</span>
+            <span class="text-[#CFC9C2] font-medium">${name}</span>
             <span class="font-arcade-score text-xs sm:text-sm text-[var(--accent)]">${percent}%</span>
           </div>
           <div class="eq-meter">
@@ -213,9 +213,9 @@
     const certsContainer = document.querySelector('[data-cms-list="expertise.certifications"]');
     if (certsContainer && data.expertise && Array.isArray(data.expertise.certifications)) {
       certsContainer.innerHTML = data.expertise.certifications.map((cert) => `
-        <div class="rounded-[2px] border border-[#2B2933] bg-[#070709] p-4">
-          <p class="font-semibold text-[#F2F0EB]">${escapeHtml(cert.title)}</p>
-          <p class="mt-1 text-sm text-[#A8A6AE]">${escapeHtml(cert.issuer)}</p>
+        <div class="rounded-[2px] border border-[#1F1C22] bg-[#040405] p-4">
+          <p class="font-semibold text-[#CFC9C2]">${escapeHtml(cert.title)}</p>
+          <p class="mt-1 text-sm text-[#8E8891]">${escapeHtml(cert.issuer)}</p>
           ${cert.score ? `<p class="mt-3 pixel-score-box is-hi-score inline-flex px-3 py-2 font-arcade-score text-[11px] sm:text-xs text-[var(--accent)]">${escapeHtml(cert.score)}</p>` : ''}
         </div>
       `).join('');
@@ -231,8 +231,8 @@
         return `
         <div>
           <div class="mb-2 flex items-baseline justify-between text-sm">
-            <span class="text-[#F2F0EB] font-medium">${name}</span>
-            <span class="font-mono text-xs text-[#A8A6AE]">${level}</span>
+            <span class="text-[#CFC9C2] font-medium">${name}</span>
+            <span class="font-mono text-xs text-[#8E8891]">${level}</span>
           </div>
           <div class="eq-meter">
             <div class="eq-meter-fill" style="width: ${percent}%;"></div>
@@ -253,9 +253,9 @@
         if (handContainer) {
           if (data.achievements.items.length === 0) {
             handContainer.innerHTML = `
-              <div class="col-span-full border border-dashed border-[#5E5B66] bg-[#111114] p-8 text-center">
-                <p class="font-display text-lg font-semibold text-[#F2F0EB]">No achievements recorded yet.</p>
-                <p class="text-sm text-[#A8A6AE] mt-1">Add competition or training records from <a href="admin.html#achievements" class="underline text-[var(--accent)] hover:text-[#F2F0EB]">CMS Editor</a>.</p>
+              <div class="col-span-full border border-dashed border-[#46404D] bg-[#0A0A0D] p-8 text-center">
+                <p class="font-display text-lg font-semibold text-[#CFC9C2]">No achievements recorded yet.</p>
+                <p class="text-sm text-[#8E8891] mt-1">Add competition or training records from <a href="admin.html#achievements" class="underline text-[var(--accent)] hover:text-[#CFC9C2]">CMS Editor</a>.</p>
               </div>
             `;
           } else {
@@ -266,26 +266,26 @@
               const badge = escapeHtml(item.badge || 'Cleared');
               return `
                 <button type="button" class="poker-card" data-rarity="epic" data-card-id="${itemId}" data-comic-pop="INSPECT!">
-                  <div class="flex items-center justify-between gap-2 border-b border-[#2B2933] pb-2">
+                  <div class="flex items-center justify-between gap-2 border-b border-[#1F1C22] pb-2">
                     <span class="font-arcade-score text-xs text-[var(--accent)]">${cardCode}</span>
                     <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--accent-alt)]">POWER-UP</span>
                   </div>
                   <div class="poker-art-stage my-2.5 h-32 w-full" data-rarity="epic">
                     <svg class="poker-art-icon size-20" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true">
-                      <rect x="6" y="3" width="12" height="2" fill="#F59E0B" />
-                      <rect x="4" y="5" width="2" height="5" fill="#B794F4" />
-                      <rect x="18" y="5" width="2" height="5" fill="#B794F4" />
-                      <rect x="6" y="5" width="12" height="6" fill="#6D28D9" />
-                      <rect x="10" y="13" width="4" height="4" fill="#F59E0B" />
-                      <rect x="8" y="17" width="8" height="2" fill="#F59E0B" />
-                      <rect x="6" y="19" width="12" height="2" fill="#F2F0EB" />
+                      <rect x="6" y="3" width="12" height="2" fill="#B5893D" />
+                      <rect x="4" y="5" width="2" height="5" fill="#9E97A6" />
+                      <rect x="18" y="5" width="2" height="5" fill="#9E97A6" />
+                      <rect x="6" y="5" width="12" height="6" fill="#232028" />
+                      <rect x="10" y="13" width="4" height="4" fill="#B5893D" />
+                      <rect x="8" y="17" width="8" height="2" fill="#B5893D" />
+                      <rect x="6" y="19" width="12" height="2" fill="#CFC9C2" />
                     </svg>
                   </div>
                   <div class="flex-1 flex flex-col justify-between gap-2 min-w-0">
-                    <h2 class="font-display text-sm font-bold text-[#F2F0EB] leading-snug line-clamp-2">${title}</h2>
-                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#2B2933]">
-                      <span class="inline-flex border border-[var(--accent)] bg-[#070709] px-2 py-1 font-arcade-score text-[9px] text-[var(--accent)]">${badge}</span>
-                      <span class="font-arcade-score text-[9px] text-[#A8A6AE]">${cardCode}</span>
+                    <h2 class="font-display text-sm font-bold text-[#CFC9C2] leading-snug line-clamp-2">${title}</h2>
+                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#1F1C22]">
+                      <span class="inline-flex border border-[var(--accent)] bg-[#040405] px-2 py-1 font-arcade-score text-[9px] text-[var(--accent)]">${badge}</span>
+                      <span class="font-arcade-score text-[9px] text-[#8E8891]">${cardCode}</span>
                     </div>
                   </div>
                 </button>
@@ -317,11 +317,11 @@
             const caption = escapeHtml(photo.caption || photo.alt || 'Frame');
             return `
               <button type="button" class="film-frame ${origIdx === 0 ? 'is-active' : ''}" data-frame-index="${origIdx}">
-                <div class="relative h-24 w-full overflow-hidden border-b border-[#2B2933]">
+                <div class="relative h-24 w-full overflow-hidden border-b border-[#1F1C22]">
                   <img src="${src}" alt="${alt}" class="h-full w-full object-cover" loading="lazy" />
-                  <span class="absolute top-1.5 left-1.5 rounded-[2px] bg-[#070709]/85 px-1.5 py-0.5 font-mono text-[10px] text-[#F2F0EB]">${frameNo}</span>
+                  <span class="absolute top-1.5 left-1.5 rounded-[2px] bg-[#040405]/85 px-1.5 py-0.5 font-mono text-[10px] text-[#CFC9C2]">${frameNo}</span>
                 </div>
-                <p class="truncate px-2.5 py-1.5 font-mono text-[11px] text-[#F2F0EB]">${caption}</p>
+                <p class="truncate px-2.5 py-1.5 font-mono text-[11px] text-[#CFC9C2]">${caption}</p>
               </button>
             `;
           }).join('');
@@ -358,13 +358,13 @@
     if (!badge) {
       badge = document.createElement('div');
       badge.id = 'cms-draft-indicator';
-      badge.className = 'fixed bottom-5 left-5 z-[9999] flex items-center gap-3 rounded-[2px] border border-[var(--accent)] bg-[#111114] px-4 py-2.5 text-xs text-[#F2F0EB]';
+      badge.className = 'fixed bottom-5 left-5 z-[9999] flex items-center gap-3 rounded-[2px] border border-[var(--accent)] bg-[#0A0A0D] px-4 py-2.5 text-xs text-[#CFC9C2]';
       document.body.appendChild(badge);
     }
     badge.innerHTML = `
       <span class="font-mono text-[10px] uppercase tracking-wider text-[var(--accent)] font-semibold">DRAFT</span>
-      <a href="admin.html#achievements" class="rounded-[2px] border border-[#5E5B66] bg-[#17131D] px-2.5 py-1.5 text-[#F2F0EB] hover:border-[#F2F0EB] transition-colors font-medium">Edit in Admin</a>
-      <button id="cmsClearDraftBtn" type="button" aria-label="Reset draft preview" class="min-w-[32px] min-h-[32px] text-[#A8A6AE] hover:text-[#F2F0EB] transition-colors">X</button>
+      <a href="admin.html#achievements" class="rounded-[2px] border border-[#46404D] bg-[#110B0E] px-2.5 py-1.5 text-[#CFC9C2] hover:border-[#CFC9C2] transition-colors font-medium">Edit in Admin</a>
+      <button id="cmsClearDraftBtn" type="button" aria-label="Reset draft preview" class="min-w-[32px] min-h-[32px] text-[#8E8891] hover:text-[#CFC9C2] transition-colors">X</button>
     `;
 
     document.getElementById('cmsClearDraftBtn')?.addEventListener('click', () => {
@@ -408,14 +408,14 @@
     document.documentElement.setAttribute('data-theme', preset);
 
     const presetDefaults = {
-      'split-duotone': isSideB ? '#B18CF5' : '#E83B4A',
-      crimson: '#E83B4A',
-      violet: '#B18CF5',
-      noir: '#EAE3D9'
+      'split-duotone': isSideB ? '#A9A2B2' : '#D94654',
+      crimson: '#D94654',
+      violet: '#9E8FB2',
+      noir: '#CFC9C2'
     };
     const accentUpper = site.accentColor ? site.accentColor.toUpperCase() : '';
-    const isLegacyDefaultCrimson = accentUpper === '#F05252';
-    const isDefaultCrimsonCarryOver = preset === 'split-duotone' && isSideB && (accentUpper === '#E83B4A' || isLegacyDefaultCrimson);
+    const isLegacyDefaultCrimson = accentUpper === '#F05252' || accentUpper === '#E83B4A';
+    const isDefaultCrimsonCarryOver = preset === 'split-duotone' && isSideB && (accentUpper === '#D94654' || isLegacyDefaultCrimson);
     if (site.accentColor && accentUpper !== presetDefaults[preset] && !isLegacyDefaultCrimson && !isDefaultCrimsonCarryOver) {
       document.documentElement.style.setProperty('--accent', site.accentColor);
     } else {
@@ -430,21 +430,25 @@
     // 4. Dynamic 玄 Hanko Seal Crest SVG Favicon (matches Side A / Side B / Theme Preset)
     const faviconEl = document.querySelector('link[rel="icon"]');
     if (faviconEl) {
-      let c1 = '#E83B4A';
-      let c1Dark = '#8B141D';
-      let c2 = '#B18CF5';
+      let c1 = '#B91C2C';
+      let c1Dark = '#5C0A12';
+      let c2 = '#7A7382';
       if (preset === 'noir') {
-        c1 = '#EAE3D9';
-        c1Dark = '#63546A';
-        c2 = '#ACA2AB';
-      } else if (preset === 'violet' || (preset === 'split-duotone' && isSideB)) {
-        c1 = '#B18CF5';
-        c1Dark = '#5B21B6';
-        c2 = '#E83B4A';
+        c1 = '#CFC9C2';
+        c1Dark = '#26242B';
+        c2 = '#8E8891';
+      } else if (preset === 'violet') {
+        c1 = '#9E8FB2';
+        c1Dark = '#2E1D42';
+        c2 = '#B91C2C';
+      } else if (preset === 'split-duotone' && isSideB) {
+        c1 = '#9E97A6';
+        c1Dark = '#2A2630';
+        c2 = '#B91C2C';
       } else if (preset === 'crimson') {
-        c2 = '#E83B4A';
+        c2 = '#B91C2C';
       }
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="sealBorder" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" fill="#060508" stroke="url(#sealBorder)" stroke-width="2"/><rect x="4" y="4" width="24" height="24" fill="#180A10" stroke="${c1Dark}" stroke-opacity="0.45" stroke-width="1"/><g fill="none" stroke="#EAE3D9" stroke-width="2.3" stroke-linecap="square" stroke-linejoin="miter"><path d="M16 6 L16 8.8"/><path d="M7.5 10.8 L24.5 10.8"/><path d="M15.4 11.4 L10.4 16.8 L17.6 16"/><path d="M20.6 13.4 L10 24.4 L22.2 22.6"/><path d="M20.6 19.6 L24 25.4"/></g></svg>`;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="sealBorder" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" fill="#040405" stroke="url(#sealBorder)" stroke-width="2"/><rect x="4" y="4" width="24" height="24" fill="#12070A" stroke="${c1Dark}" stroke-opacity="0.45" stroke-width="1"/><g fill="none" stroke="#CFC9C2" stroke-width="2.3" stroke-linecap="square" stroke-linejoin="miter"><path d="M16 6 L16 8.8"/><path d="M7.5 10.8 L24.5 10.8"/><path d="M15.4 11.4 L10.4 16.8 L17.6 16"/><path d="M20.6 13.4 L10 24.4 L22.2 22.6"/><path d="M20.6 19.6 L24 25.4"/></g></svg>`;
       faviconEl.setAttribute('href', 'data:image/svg+xml,' + encodeURIComponent(svg));
     }
 

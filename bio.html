@@ -30,27 +30,27 @@
             mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
-            background: '#060508',
-            surface: '#0F0D12',
-            plum: '#180E1B',
-            foreground: '#EAE3D9',
+            background: '#040405',
+            surface: '#0A0A0D',
+            plum: '#110B0E',
+            foreground: '#CFC9C2',
             primary: {
-              DEFAULT: '#EAE3D9',
-              foreground: '#060508',
+              DEFAULT: '#CFC9C2',
+              foreground: '#040405',
             },
             secondary: {
-              DEFAULT: '#180E1B',
-              foreground: '#EAE3D9',
+              DEFAULT: '#110B0E',
+              foreground: '#CFC9C2',
             },
             muted: {
-              DEFAULT: '#ACA2AB',
-              foreground: '#ACA2AB',
+              DEFAULT: '#8E8891',
+              foreground: '#8E8891',
             },
             accent: {
-              DEFAULT: '#E83B4A',
+              DEFAULT: '#D94654',
               foreground: '#FFFFFF',
             },
-            border: '#2A222E',
+            border: '#1F1C22',
           }
         }
       }
@@ -58,7 +58,7 @@
   </script>
 </head>
 
-<body class="min-h-[100dvh] flex flex-col bg-[#070709] font-sans text-[#F2F0EB] antialiased">
+<body class="min-h-[100dvh] flex flex-col bg-[#040405] font-sans text-[#CFC9C2] antialiased">
 
   <!-- ================= TRACKLIST HEADER ================= -->
   <header id="siteHeader" class="sticky top-0 z-50">
@@ -68,7 +68,7 @@
         <span class="brand-seal-logo" aria-hidden="true">
           <span class="brand-seal-char">玄</span>
         </span>
-        <span data-cms="profile.name" class="font-display text-base sm:text-lg text-[#F2F0EB] font-bold tracking-tight">
+        <span data-cms="profile.name" class="font-display text-base sm:text-lg text-[#CFC9C2] font-bold tracking-tight">
           Bima Arya Dewa
         </span>
       </a>
@@ -88,7 +88,7 @@
         </a>
 
         <button id="menuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer"
-          class="inline-flex min-h-[44px] items-center gap-2 rounded-[2px] border border-[#5E5B66] bg-[#111114] px-3.5 text-xs font-mono font-semibold uppercase tracking-wider text-[#F2F0EB] hover:border-[#F2F0EB] lg:hidden">
+          class="inline-flex min-h-[44px] items-center gap-2 rounded-[2px] border border-[#46404D] bg-[#0A0A0D] px-3.5 text-xs font-mono font-semibold uppercase tracking-wider text-[#CFC9C2] hover:border-[#CFC9C2] lg:hidden">
           <span>Menu</span>
           <svg id="hamburgerIcon" class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -101,13 +101,13 @@
     </div>
 
     <div id="mobileDrawer" data-open="false"
-      class="overflow-hidden border-t border-[#2B2933] bg-[#070709] transition-all duration-300 max-h-0 opacity-0 lg:hidden">
+      class="overflow-hidden border-t border-[#1F1C22] bg-[#040405] transition-all duration-300 max-h-0 opacity-0 lg:hidden">
       <nav class="mx-auto flex max-w-6xl flex-col gap-1.5 px-5 py-4" aria-label="Mobile navigation">
-        <a href="bio.html" class="min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base font-semibold bg-[#17131D] text-[#F2F0EB] border border-[#2B2933]">01 Bio</a>
-        <a href="expertise.html" class="min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base text-[#A8A6AE] transition-colors hover:bg-[#111114] hover:text-[#F2F0EB]">02 Expertise</a>
-        <a href="achievements.html" class="min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base text-[#A8A6AE] transition-colors hover:bg-[#111114] hover:text-[#F2F0EB]">03 Track Record</a>
-        <a href="gallery.html" class="min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base text-[#A8A6AE] transition-colors hover:bg-[#111114] hover:text-[#F2F0EB]">04 Gallery</a>
-        <a href="contact.html" class="min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base text-[#A8A6AE] transition-colors hover:bg-[#111114] hover:text-[#F2F0EB]">05 Contact</a>
+        <a href="bio.html" class="min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base font-semibold bg-[#110B0E] text-[#CFC9C2] border border-[#1F1C22]">01 Bio</a>
+        <a href="expertise.html" class="min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base text-[#8E8891] transition-colors hover:bg-[#0A0A0D] hover:text-[#CFC9C2]">02 Expertise</a>
+        <a href="achievements.html" class="min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base text-[#8E8891] transition-colors hover:bg-[#0A0A0D] hover:text-[#CFC9C2]">03 Track Record</a>
+        <a href="gallery.html" class="min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base text-[#8E8891] transition-colors hover:bg-[#0A0A0D] hover:text-[#CFC9C2]">04 Gallery</a>
+        <a href="contact.html" class="min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base text-[#8E8891] transition-colors hover:bg-[#0A0A0D] hover:text-[#CFC9C2]">05 Contact</a>
         <div class="pt-2">
           <a href="contact.html"
             class="mobile-cta min-h-[44px] flex items-center justify-center rounded-[2px] bg-[var(--accent-solid)] px-4 py-3 text-center text-sm font-semibold text-[var(--accent-fg)]">
@@ -128,22 +128,22 @@
         <!-- Left Hero Details -->
         <div>
           <div class="reveal" style="--delay: 0.05s">
-            <span class="inline-flex items-center rounded-[2px] border border-[var(--accent)] bg-[#0F0D12] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--accent)]">
+            <span class="inline-flex items-center rounded-[2px] border border-[var(--accent)] bg-[#0A0A0D] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--accent)]">
               <span class="mr-1.5" aria-hidden="true">✦</span><span data-cms="profile.statusBadge">Open to internship opportunities</span>
             </span>
           </div>
 
           <div class="reveal mt-5" style="--delay: 0.12s">
-            <h1 data-cms="profile.name" class="duotone-title font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.03] text-[#EAE3D9] font-extrabold">
+            <h1 data-cms="profile.name" class="duotone-title font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.03] text-[#CFC9C2] font-extrabold">
               Bima Arya Dewa
             </h1>
-            <p data-cms="profile.role" class="mt-2.5 font-emo-italic text-2xl sm:text-3xl leading-[1.18] pb-1 text-[#ACA2AB]">
+            <p data-cms="profile.role" class="mt-2.5 font-emo-italic text-2xl sm:text-3xl leading-[1.18] pb-1 text-[#8E8891]">
               Computerized Accounting Student
             </p>
           </div>
 
           <div class="reveal mt-4" style="--delay: 0.2s">
-            <p data-cms="profile.about" class="max-w-xl text-base leading-relaxed text-[#D8D6D0]">
+            <p data-cms="profile.about" class="max-w-xl text-base leading-relaxed text-[#B8B2AC]">
               Semester 5 student in Computerized Accounting at Politeknik Negeri Semarang with a strong foundation in
               financial reporting, expense verification, and data reconciliation. Skilled in Microsoft Excel, ERP
               systems, and basic programming to support accurate and efficient financial data processing.
@@ -156,12 +156,12 @@
               Send a Message
             </a>
             <a href="achievements.html"
-              class="btn-arcade-secondary inline-flex min-h-[44px] items-center justify-center rounded-[2px] border border-[#63546A] bg-[#0F0D12] px-6 py-3 text-sm font-semibold text-[#EAE3D9] whitespace-nowrap hover:border-[#EAE3D9] hover:bg-[#180E1B]">
+              class="btn-arcade-secondary inline-flex min-h-[44px] items-center justify-center rounded-[2px] border border-[#46404D] bg-[#0A0A0D] px-6 py-3 text-sm font-semibold text-[#CFC9C2] whitespace-nowrap hover:border-[#CFC9C2] hover:bg-[#110B0E]">
               View Achievements
             </a>
             <a data-cms-href="contact.github" href="https://github.com/bimadewa7" target="_blank" rel="noopener noreferrer"
               aria-label="Open GitHub profile (bimadewa7)"
-              class="btn-arcade-secondary inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[2px] border border-[#63546A] bg-[#0F0D12] px-5 py-3 text-sm font-semibold text-[#EAE3D9] whitespace-nowrap hover:border-[#EAE3D9] hover:bg-[#180E1B]">
+              class="btn-arcade-secondary inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[2px] border border-[#46404D] bg-[#0A0A0D] px-5 py-3 text-sm font-semibold text-[#CFC9C2] whitespace-nowrap hover:border-[#CFC9C2] hover:bg-[#110B0E]">
               <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
               </svg>
@@ -175,161 +175,54 @@
           <div class="dossier-backsheet-1" aria-hidden="true"></div>
           <div class="dossier-backsheet-2" aria-hidden="true"></div>
 
-          <!-- Shared Woodcut Gothic Rose, Bud & Leaf SVG Definitions -->
-          <svg aria-hidden="true" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none">
-            <defs>
-              <g id="woodcutLeaf">
-                <path d="M0 0 C8 -10, 20 -13, 34 -4 C24 8, 12 10, 0 0 Z" fill="#1F1526" stroke="#060508" stroke-width="1.8" stroke-linejoin="round" />
-                <path d="M2 -1 C10 -10, 21 -12, 33 -4 C23 -3, 12 -2, 2 -1 Z" fill="#C8BCD0" opacity="0.88" />
-                <path d="M8 -2 C15 -7, 23 -8, 31 -4 C22 -3, 14 -2, 8 -2 Z" fill="#EAE3D9" opacity="0.72" />
-                <path d="M1 0 C11 -2, 22 -3, 32 -4" stroke="#060508" stroke-width="1.5" stroke-linecap="round" fill="none" />
-                <path d="M10 -1 L15 -7 M17 -2 L22 -7 M24 -3 L28 -6 M12 0 L17 4 M19 -1 L24 3" stroke="#060508" stroke-width="1.1" stroke-linecap="round" fill="none" />
-              </g>
-              <g id="woodcutBud">
-                <path d="M-8 10 C-10 2, -6 -6, 0 -10 C6 -6, 10 2, 8 10 Z" fill="#24162A" stroke="#060508" stroke-width="1.8" stroke-linejoin="round" />
-                <path d="M-9 5 C-12 -3, -8 -14, 0 -18 C8 -14, 12 -3, 9 5 C4 9, -4 9, -9 5 Z" fill="#6B0F1A" stroke="#060508" stroke-width="1.9" />
-                <path d="M-5 3 C-7 -5, -4 -14, 2 -17 C7 -13, 8 -3, 5 3 C2 6, -2 6, -5 3 Z" fill="#B01828" stroke="#060508" stroke-width="1.6" />
-                <path d="M-2 -15 C2 -17, 6 -13, 4 -5 C1 -2, -3 -5, -2 -15 Z" fill="#EAE3D9" stroke="#060508" stroke-width="1.3" />
-                <path d="M-7 8 C-11 2, -13 -3, -9 -6 C-6 -1, -5 4, -3 8" fill="#1F1526" stroke="#060508" stroke-width="1.4" />
-                <path d="M7 8 C11 2, 13 -3, 9 -6 C6 -1, 5 4, 3 8" fill="#1F1526" stroke="#060508" stroke-width="1.4" />
-              </g>
-              <g id="woodcutRose">
-                <!-- Outer sculpted gothic petals with bone-silver rim curls -->
-                <path d="M-4 -35 C12 -38, 28 -28, 33 -12 C38 2, 34 20, 20 30 C6 38, -16 36, -28 24 C-38 12, -38 -8, -28 -22 C-22 -30, -13 -34, -4 -35 Z" fill="#1A1120" stroke="#060508" stroke-width="2.4" stroke-linejoin="round" />
-                <path d="M-26 -20 C-18 -34, 4 -38, 20 -28 C12 -22, 0 -22, -12 -24 C-19 -24, -23 -22, -26 -20 Z" fill="#4A101C" stroke="#060508" stroke-width="2" />
-                <path d="M-22 -22 C-13 -31, 4 -34, 17 -27 C8 -25, -4 -26, -16 -23 Z" fill="#EAE3D9" stroke="#060508" stroke-width="1.2" />
-                <path d="M22 -25 C36 -14, 38 8, 26 24 C24 12, 26 -2, 22 -14 Z" fill="#5E0F1B" stroke="#060508" stroke-width="2" />
-                <path d="M25 -20 C34 -9, 34 9, 25 21 C26 10, 27 -4, 24 -15 Z" fill="#C8BCD0" stroke="#060508" stroke-width="1.1" />
-                <path d="M24 24 C10 38, -16 38, -28 23 C-16 25, -2 25, 12 22 Z" fill="#4A101C" stroke="#060508" stroke-width="2" />
-                <path d="M20 26 C7 35, -13 34, -24 23 C-13 27, 2 28, 15 24 Z" fill="#EAE3D9" stroke="#060508" stroke-width="1.1" />
-                <path d="M-30 20 C-38 6, -36 -14, -24 -24 C-23 -12, -25 2, -26 14 Z" fill="#5E0F1B" stroke="#060508" stroke-width="2" />
-                <path d="M-29 14 C-34 2, -32 -12, -24 -20 C-25 -10, -26 2, -26 10 Z" fill="#C8BCD0" stroke="#060508" stroke-width="1.1" />
-                <!-- Middle folded crimson-oxblood & silver petals -->
-                <path d="M-18 -14 C-8 -26, 14 -26, 22 -12 C27 0, 20 18, 6 22 C-8 26, -22 16, -23 2 C-24 -6, -21 -11, -18 -14 Z" fill="#7B1321" stroke="#060508" stroke-width="2.1" />
-                <path d="M-16 -13 C-6 -24, 13 -23, 20 -11 C11 -14, -3 -16, -15 -10 Z" fill="#EAE3D9" stroke="#060508" stroke-width="1.3" />
-                <path d="M19 -11 C25 2, 18 18, 4 21 C10 11, 13 0, 15 -8 Z" fill="#A81B2C" stroke="#060508" stroke-width="1.8" />
-                <path d="M-21 4 C-20 18, -4 25, 10 20 C0 16, -10 12, -17 4 Z" fill="#991828" stroke="#060508" stroke-width="1.8" />
-                <path d="M-18 7 C-14 18, -2 22, 8 19 C0 17, -9 13, -15 6 Z" fill="#EAE3D9" opacity="0.9" />
-                <!-- Inner curled heart & spiral -->
-                <path d="M-11 -6 C-4 -16, 11 -14, 14 -2 C16 8, 6 16, -4 14 C-13 12, -16 1, -11 -6 Z" fill="#261729" stroke="#060508" stroke-width="2" />
-                <path d="M-10 -5 C-3 -14, 10 -12, 12 -2 C5 -7, -4 -7, -10 -3 Z" fill="#EAE3D9" stroke="#060508" stroke-width="1.3" />
-                <path d="M11 -2 C13 7, 5 14, -4 12 C2 7, 6 2, 8 -2 Z" fill="#B61E2F" stroke="#060508" stroke-width="1.5" />
-                <path d="M-5 -1 C-1 -7, 7 -6, 7 1 C7 6, 0 8, -4 5 C-7 3, -7 -1, -5 -1 Z" fill="#E83B4A" stroke="#060508" stroke-width="1.7" />
-                <path d="M-2 -1 C1 -4, 5 -2, 4 2 C2 4, -2 3, -2 0" stroke="#060508" stroke-width="1.8" stroke-linecap="round" fill="none" />
-                <path d="M-4 -2 C-1 -6, 5 -5, 6 -1" stroke="#EAE3D9" stroke-width="1.3" stroke-linecap="round" fill="none" />
-              </g>
-            </defs>
-          </svg>
-
-          <!-- Top-Right Lush Woodcut Rose Cluster Garland -->
-          <svg class="emo-rose emo-rose-tr" viewBox="0 0 220 220" fill="none" aria-hidden="true">
-            <!-- Twisting double thorny stem -->
-            <path d="M36 22 C84 20, 142 28, 172 52 C196 72, 198 134, 194 198" stroke="#060508" stroke-width="7.5" stroke-linecap="round" />
-            <path d="M36 22 C84 20, 142 28, 172 52 C196 72, 198 134, 194 198" stroke="#2D1E32" stroke-width="3.6" stroke-linecap="round" />
-            <path d="M58 26 C104 34, 148 38, 170 62 C188 86, 188 128, 186 170" stroke="#060508" stroke-width="4.5" stroke-linecap="round" />
-            <path d="M58 26 C104 34, 148 38, 170 62 C188 86, 188 128, 186 170" stroke="#C8BCD0" stroke-width="1.4" stroke-linecap="round" opacity="0.7" />
-            <!-- 7 Sharp thorns -->
-            <path d="M54 22 L47 13 L61 20 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
-            <path d="M78 24 L84 35 L86 24 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
-            <path d="M128 30 L124 20 L135 28 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
-            <path d="M180 76 L191 72 L183 83 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
-            <path d="M192 104 L182 109 L192 112 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
-            <path d="M195 148 L205 144 L196 156 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
-            <path d="M193 176 L184 182 L194 185 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
-            <!-- 6 Veined woodcut leaves -->
-            <use href="#woodcutLeaf" transform="translate(88, 28) rotate(-145) scale(1.05)" />
-            <use href="#woodcutLeaf" transform="translate(128, 36) rotate(-42) scale(1.1)" />
-            <use href="#woodcutLeaf" transform="translate(154, 72) rotate(138) scale(1.0)" />
-            <use href="#woodcutLeaf" transform="translate(182, 92) rotate(22) scale(1.08)" />
-            <use href="#woodcutLeaf" transform="translate(184, 150) rotate(148) scale(0.95)" />
-            <use href="#woodcutLeaf" transform="translate(194, 168) rotate(56) scale(0.9)" />
-            <!-- 3 Clustered roses & trailing bud -->
-            <use href="#woodcutRose" transform="translate(106, 36) rotate(-22) scale(0.76)" />
-            <use href="#woodcutRose" transform="translate(162, 54) rotate(10) scale(1.12)" />
-            <use href="#woodcutBud" transform="translate(186, 128) rotate(118) scale(0.95)" />
-          </svg>
-
-          <!-- Bottom-Left Sweeping Woodcut Rose Garland (Photo 2 Frame) -->
-          <svg class="emo-rose emo-rose-bl" viewBox="0 0 260 260" fill="none" aria-hidden="true">
-            <!-- Thick twisting double thorny vine sweeping left & bottom -->
-            <path d="M28 30 C24 94, 28 164, 48 206 C68 232, 146 232, 236 224" stroke="#060508" stroke-width="8" stroke-linecap="round" />
-            <path d="M28 30 C24 94, 28 164, 48 206 C68 232, 146 232, 236 224" stroke="#2D1E32" stroke-width="3.8" stroke-linecap="round" />
-            <path d="M38 56 C42 114, 40 164, 62 198 C92 222, 164 218, 218 214" stroke="#060508" stroke-width="4.5" stroke-linecap="round" />
-            <path d="M38 56 C42 114, 40 164, 62 198 C92 222, 164 218, 218 214" stroke="#C8BCD0" stroke-width="1.5" stroke-linecap="round" opacity="0.72" />
-            <!-- 10 Sharp thorns along vine -->
-            <path d="M28 74 L17 69 L27 81 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
-            <path d="M30 98 L40 93 L31 105 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
-            <path d="M28 152 L17 148 L27 160 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
-            <path d="M34 176 L44 170 L36 182 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
-            <path d="M84 223 L78 234 L91 225 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
-            <path d="M104 226 L108 216 L112 226 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
-            <path d="M156 227 L150 238 L163 228 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
-            <path d="M174 224 L178 214 L182 224 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
-            <path d="M196 223 L202 233 L205 222 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
-            <path d="M222 220 L230 212 L226 224 Z" fill="#1F1526" stroke="#060508" stroke-width="1.2" />
-            <!-- 8 Veined woodcut leaves -->
-            <use href="#woodcutLeaf" transform="translate(30, 86) rotate(-135) scale(1.05)" />
-            <use href="#woodcutLeaf" transform="translate(42, 102) rotate(-32) scale(0.95)" />
-            <use href="#woodcutLeaf" transform="translate(30, 166) rotate(-142) scale(1.1)" />
-            <use href="#woodcutLeaf" transform="translate(64, 174) rotate(-42) scale(1.05)" />
-            <use href="#woodcutLeaf" transform="translate(94, 224) rotate(138) scale(1.0)" />
-            <use href="#woodcutLeaf" transform="translate(154, 218) rotate(-36) scale(1.1)" />
-            <use href="#woodcutLeaf" transform="translate(178, 226) rotate(42) scale(1.0)" />
-            <use href="#woodcutLeaf" transform="translate(216, 216) rotate(-52) scale(0.92)" />
-            <!-- 5 Staggered gothic roses & buds -->
-            <use href="#woodcutBud" transform="translate(36, 56) rotate(-145) scale(0.85)" />
-            <use href="#woodcutRose" transform="translate(38, 126) rotate(18) scale(0.84)" />
-            <use href="#woodcutRose" transform="translate(54, 206) rotate(-12) scale(1.15)" />
-            <use href="#woodcutRose" transform="translate(126, 222) rotate(-28) scale(0.66)" />
-            <use href="#woodcutBud" transform="translate(206, 214) rotate(-32) scale(0.95)" />
-          </svg>
-
-          <div class="dossier-card overflow-hidden rounded-[2px]">
-            <div class="flex items-center justify-between border-b border-[#2A222E] bg-[var(--bg-plum)] px-4 py-2.5">
+          <div class="dossier-card rounded-[2px]">
+            <div class="flex items-center justify-between border-b border-[#1F1C22] bg-[var(--bg-plum)] px-4 py-2.5">
               <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[var(--accent)]"><span class="font-gothic text-sm tracking-normal mr-1" aria-hidden="true">✦</span>FILE // CHAR. INTRO</span>
-              <span class="font-arcade-score text-[9px] text-[#EAE3D9]">LVL <span data-cms="stats.semesters">05</span> · GPA <span data-cms="profile.gpa">3.7</span></span>
+              <span class="font-arcade-score text-[9px] text-[#CFC9C2]">LVL <span data-cms="stats.semesters">05</span> · GPA <span data-cms="profile.gpa">3.7</span></span>
             </div>
 
-            <div class="p-2.5 bg-[#120E18] relative">
+            <div class="photo-border-stage p-2.5 bg-[#0B0A0D] relative">
               <img src="images/photo-portrait.jpg" data-cms-src="profile.avatar" data-cms-alt="profile.name" alt="Portrait of Bima Arya Dewa"
-                class="h-[20rem] sm:h-[22rem] w-full object-cover object-top border border-[#EAE3D9]/25" loading="eager" />
+                class="h-[20rem] sm:h-[22rem] w-full object-cover object-top border border-[#46404D]" loading="eager" />
+              <img src="images/gothic-rose-border.svg" alt="" aria-hidden="true" class="emo-rose emo-rose-bl" loading="eager" />
+              <img src="images/gothic-rose-border.svg" alt="" aria-hidden="true" class="emo-rose emo-rose-tr" loading="eager" />
             </div>
 
             <div class="zine-torn-edge" aria-hidden="true"></div>
 
-            <div class="space-y-2.5 p-4 sm:p-5 bg-[#0C0910] text-sm">
+            <div class="space-y-2.5 p-4 sm:p-5 bg-[#08070A] text-sm">
               <div class="zine-cutout-strip cutout-tilt-1 flex items-center justify-between gap-3">
-                <span class="font-mono text-[11px] uppercase tracking-wider text-[#ACA2AB] shrink-0">CLASS / FIELD</span>
-                <span data-cms="profile.field" class="font-medium text-[#EAE3D9] text-right">Computerized Accounting</span>
+                <span class="font-mono text-[11px] uppercase tracking-wider text-[#8E8891] shrink-0">CLASS / FIELD</span>
+                <span data-cms="profile.field" class="font-medium text-[#CFC9C2] text-right">Computerized Accounting</span>
               </div>
               <div class="zine-cutout-strip cutout-tilt-2 flex items-center justify-between gap-3">
-                <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#6E1118] shrink-0">SEM // GPA</span>
-                <span class="font-mono font-bold text-[#0A080E]">
+                <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#E05360] shrink-0">SEM // GPA</span>
+                <span class="font-mono font-bold text-[#CFC9C2]">
                   <span data-cms="profile.semester">5th</span> · <span data-cms="profile.gpa">3.7</span>
                 </span>
               </div>
               <div class="zine-cutout-strip cutout-tilt-3 flex items-center justify-between gap-3">
-                <span class="font-mono text-[11px] uppercase tracking-wider text-[#ACA2AB] shrink-0">BASE</span>
-                <span data-cms="profile.location" class="font-medium text-[#EAE3D9] text-right">Semarang, Indonesia</span>
+                <span class="font-mono text-[11px] uppercase tracking-wider text-[#8E8891] shrink-0">BASE</span>
+                <span data-cms="profile.location" class="font-medium text-[#CFC9C2] text-right">Semarang, Indonesia</span>
               </div>
               <div class="zine-cutout-strip cutout-tilt-4 flex items-center justify-between gap-3">
-                <span class="font-mono text-[11px] uppercase tracking-wider text-[#ACA2AB] shrink-0">STATUS</span>
-                <span data-cms="profile.status" class="font-mono text-xs font-bold uppercase text-[#B18CF5]">Studying</span>
+                <span class="font-mono text-[11px] uppercase tracking-wider text-[#8E8891] shrink-0">STATUS</span>
+                <span data-cms="profile.status" class="font-mono text-xs font-bold uppercase text-[var(--accent-alt)]">Studying</span>
               </div>
             </div>
           </div>
 
           <!-- Editorial Crooked Zine Stamp -->
           <div class="zine-stamp absolute -left-2 sm:-left-5 top-11 px-3.5 py-2">
-            <p class="font-mono text-[10px] uppercase tracking-widest text-[#ACA2AB]"><span class="font-gothic text-xs tracking-normal text-[var(--accent)] mr-1" aria-hidden="true">✦</span>SIDE A</p>
-            <p class="font-display text-base leading-tight font-extrabold text-[#EAE3D9]">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-[#8E8891]"><span class="font-gothic text-xs tracking-normal text-[var(--accent)] mr-1" aria-hidden="true">✦</span>SIDE A</p>
+            <p class="font-display text-base leading-tight font-extrabold text-[#CFC9C2]">
               <span data-cms="profile.semester">5th</span> SEM · <span data-cms="profile.gpa">3.7</span>
             </p>
           </div>
 
           <!-- Crooked Punk Ticket / Barcode Stub -->
           <div class="dossier-ticket" aria-hidden="true">
-            <p class="font-arcade-score text-[8px] tracking-wider text-[#FFFFFF]">NO. 05 ✦</p>
+            <p class="font-arcade-score text-[8px] tracking-wider text-[#E4DFD9]">NO. 05 ✦</p>
             <span class="dossier-barcode"></span>
           </div>
         </div>
@@ -339,7 +232,7 @@
 
     <!-- Single Kinetic Zine Tape Marquee -->
     <div class="zine-marquee relative z-10" aria-hidden="true">
-      <div class="zine-marquee-track font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#EAE3D9]">
+      <div class="zine-marquee-track font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#CFC9C2]">
         <span>FINANCIAL REPORTING</span>
         <span class="text-[var(--accent)]">✦</span>
         <span>DATA RECONCILIATION</span>
@@ -371,93 +264,93 @@
         <div class="reveal comic-panel-primary rounded-[2px] bg-[var(--bg-plum)] p-6 sm:p-8 flex flex-col justify-between" style="--delay: 0.08s">
           <div>
             <p class="eyebrow font-mono text-xs uppercase">✦ Verified Record</p>
-            <h2 class="mt-3 font-display text-3xl text-[#F2F0EB] font-bold">
+            <h2 class="mt-3 font-display text-3xl text-[#CFC9C2] font-bold">
               Academic Numbers
             </h2>
-            <p class="mt-2 text-sm text-[#A8A6AE]">
+            <p class="mt-2 text-sm text-[#8E8891]">
               Real figures recorded through coursework, certifications, and national competitions.
             </p>
           </div>
 
-          <div class="mt-8 grid grid-cols-2 gap-4 border-t border-[#2B2933] pt-6">
+          <div class="mt-8 grid grid-cols-2 gap-4 border-t border-[#1F1C22] pt-6">
             <div class="pixel-score-box p-4 sm:p-5">
-              <p class="font-arcade-score-lg text-2xl sm:text-3xl text-[#F2F0EB] counter" data-target="5" data-cms-counter="stats.semesters">5</p>
-              <p class="mt-2.5 font-arcade-score text-[9px] uppercase text-[#A8A6AE]">Semesters</p>
+              <p class="font-arcade-score-lg text-2xl sm:text-3xl text-[#CFC9C2] counter" data-target="5" data-cms-counter="stats.semesters">5</p>
+              <p class="mt-2.5 font-arcade-score text-[9px] uppercase text-[#8E8891]">Semesters</p>
             </div>
             <div class="pixel-score-box p-4 sm:p-5">
-              <p class="font-arcade-score-lg text-2xl sm:text-3xl text-[#F2F0EB] counter" data-target="3" data-cms-counter="stats.certificates">3</p>
-              <p class="mt-2.5 font-arcade-score text-[9px] uppercase text-[#A8A6AE]">Certificates</p>
+              <p class="font-arcade-score-lg text-2xl sm:text-3xl text-[#CFC9C2] counter" data-target="3" data-cms-counter="stats.certificates">3</p>
+              <p class="mt-2.5 font-arcade-score text-[9px] uppercase text-[#8E8891]">Certificates</p>
             </div>
             <div class="pixel-score-box is-hi-score p-4 sm:p-5">
               <p class="font-arcade-score-lg text-2xl sm:text-3xl text-[var(--accent)] counter" data-target="600" data-cms-counter="stats.toeicScore">600</p>
-              <p class="mt-2.5 font-arcade-score text-[9px] uppercase text-[#A8A6AE]">TOEIC Score</p>
+              <p class="mt-2.5 font-arcade-score text-[9px] uppercase text-[#8E8891]">TOEIC Score</p>
             </div>
             <div class="pixel-score-box p-4 sm:p-5">
-              <p class="font-arcade-score-lg text-2xl sm:text-3xl text-[#F2F0EB]"><span data-cms="stats.skillAreas">3+</span></p>
-              <p class="mt-2.5 font-arcade-score text-[9px] uppercase text-[#A8A6AE]">Skill Areas</p>
+              <p class="font-arcade-score-lg text-2xl sm:text-3xl text-[#CFC9C2]"><span data-cms="stats.skillAreas">3+</span></p>
+              <p class="mt-2.5 font-arcade-score text-[9px] uppercase text-[#8E8891]">Skill Areas</p>
             </div>
           </div>
         </div>
 
         <!-- Right: Institution & Coursework Liner Notes -->
-        <div class="reveal comic-panel rounded-[2px] bg-[#111114] p-6 sm:p-8 flex flex-col justify-between" style="--delay: 0.16s">
+        <div class="reveal comic-panel rounded-[2px] bg-[#0A0A0D] p-6 sm:p-8 flex flex-col justify-between" style="--delay: 0.16s">
           <div>
-            <div class="flex flex-wrap items-start justify-between gap-4 border-b border-[#2B2933] pb-6">
+            <div class="flex flex-wrap items-start justify-between gap-4 border-b border-[#1F1C22] pb-6">
               <div>
-                <h2 data-cms="education.institution" class="font-display text-2xl sm:text-3xl text-[#F2F0EB] font-bold">
+                <h2 data-cms="education.institution" class="font-display text-2xl sm:text-3xl text-[#CFC9C2] font-bold">
                   Politeknik Negeri Semarang
                 </h2>
-                <p data-cms="education.program" class="mt-1.5 text-base text-[#A8A6AE]">
+                <p data-cms="education.program" class="mt-1.5 text-base text-[#8E8891]">
                   D-IV Computerized Accounting
                 </p>
               </div>
               <div class="flex flex-wrap gap-2 font-mono text-xs">
-                <span data-cms="education.semesterBadge" class="rounded-[2px] border border-[#5E5B66] bg-[#070709] px-3 py-1.5 text-[#F2F0EB]">Semester 5</span>
-                <span data-cms="education.gpaBadge" class="rounded-[2px] border border-[var(--accent)] bg-[#070709] px-3 py-1.5 text-[var(--accent)] font-semibold">GPA 3.7</span>
-                <span data-cms="education.periodBadge" class="rounded-[2px] border border-[#2B2933] bg-[#070709] px-3 py-1.5 text-[#A8A6AE]">2024 - Now</span>
+                <span data-cms="education.semesterBadge" class="rounded-[2px] border border-[#46404D] bg-[#040405] px-3 py-1.5 text-[#CFC9C2]">Semester 5</span>
+                <span data-cms="education.gpaBadge" class="rounded-[2px] border border-[var(--accent)] bg-[#040405] px-3 py-1.5 text-[var(--accent)] font-semibold">GPA 3.7</span>
+                <span data-cms="education.periodBadge" class="rounded-[2px] border border-[#1F1C22] bg-[#040405] px-3 py-1.5 text-[#8E8891]">2024 - Now</span>
               </div>
             </div>
 
             <div class="mt-6">
               <div class="flex items-center justify-between mb-3">
-                <h3 class="font-display text-lg text-[#F2F0EB] font-bold">Coursework Tracklist</h3>
-                <span class="font-mono text-[11px] text-[#A8A6AE]">SIDE A</span>
+                <h3 class="font-display text-lg text-[#CFC9C2] font-bold">Coursework Tracklist</h3>
+                <span class="font-mono text-[11px] text-[#8E8891]">SIDE A</span>
               </div>
               <ul data-cms-list="education.coursework">
-                <li class="flex items-baseline justify-between gap-4 border-b border-[#2B2933] py-3.5">
+                <li class="flex items-baseline justify-between gap-4 border-b border-[#1F1C22] py-3.5">
                   <div class="flex items-baseline gap-4 min-w-0">
                     <span class="font-mono text-xs font-semibold text-[var(--accent)] shrink-0">A01</span>
-                    <span class="text-[#F2F0EB] font-medium truncate">Financial Accounting</span>
+                    <span class="text-[#CFC9C2] font-medium truncate">Financial Accounting</span>
                   </div>
-                  <span class="font-mono text-[11px] text-[#A8A6AE] shrink-0">CORE</span>
+                  <span class="font-mono text-[11px] text-[#8E8891] shrink-0">CORE</span>
                 </li>
-                <li class="flex items-baseline justify-between gap-4 border-b border-[#2B2933] py-3.5">
+                <li class="flex items-baseline justify-between gap-4 border-b border-[#1F1C22] py-3.5">
                   <div class="flex items-baseline gap-4 min-w-0">
                     <span class="font-mono text-xs font-semibold text-[var(--accent)] shrink-0">A02</span>
-                    <span class="text-[#F2F0EB] font-medium truncate">Accounting Information Systems</span>
+                    <span class="text-[#CFC9C2] font-medium truncate">Accounting Information Systems</span>
                   </div>
-                  <span class="font-mono text-[11px] text-[#A8A6AE] shrink-0">CORE</span>
+                  <span class="font-mono text-[11px] text-[#8E8891] shrink-0">CORE</span>
                 </li>
-                <li class="flex items-baseline justify-between gap-4 border-b border-[#2B2933] py-3.5">
+                <li class="flex items-baseline justify-between gap-4 border-b border-[#1F1C22] py-3.5">
                   <div class="flex items-baseline gap-4 min-w-0">
                     <span class="font-mono text-xs font-semibold text-[var(--accent)] shrink-0">A03</span>
-                    <span class="text-[#F2F0EB] font-medium truncate">Cost Accounting</span>
+                    <span class="text-[#CFC9C2] font-medium truncate">Cost Accounting</span>
                   </div>
-                  <span class="font-mono text-[11px] text-[#A8A6AE] shrink-0">CORE</span>
+                  <span class="font-mono text-[11px] text-[#8E8891] shrink-0">CORE</span>
                 </li>
-                <li class="flex items-baseline justify-between gap-4 border-b border-[#2B2933] py-3.5">
+                <li class="flex items-baseline justify-between gap-4 border-b border-[#1F1C22] py-3.5">
                   <div class="flex items-baseline gap-4 min-w-0">
                     <span class="font-mono text-xs font-semibold text-[var(--accent)] shrink-0">A04</span>
-                    <span class="text-[#F2F0EB] font-medium truncate">Database Systems</span>
+                    <span class="text-[#CFC9C2] font-medium truncate">Database Systems</span>
                   </div>
-                  <span class="font-mono text-[11px] text-[#A8A6AE] shrink-0">CORE</span>
+                  <span class="font-mono text-[11px] text-[#8E8891] shrink-0">CORE</span>
                 </li>
                 <li class="flex items-baseline justify-between gap-4 py-3.5 pb-0">
                   <div class="flex items-baseline gap-4 min-w-0">
                     <span class="font-mono text-xs font-semibold text-[var(--accent)] shrink-0">A05</span>
-                    <span class="text-[#F2F0EB] font-medium truncate">Business Process &amp; ERP</span>
+                    <span class="text-[#CFC9C2] font-medium truncate">Business Process &amp; ERP</span>
                   </div>
-                  <span class="font-mono text-[11px] text-[#A8A6AE] shrink-0">CORE</span>
+                  <span class="font-mono text-[11px] text-[#8E8891] shrink-0">CORE</span>
                 </li>
               </ul>
             </div>
@@ -474,8 +367,8 @@
     <div class="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
 
       <div>
-        <p data-cms="profile.name" class="font-display text-2xl font-bold text-[#F2F0EB]">Bima Arya Dewa</p>
-        <p data-cms="profile.shortBio" class="mt-2 max-w-sm text-sm text-[#A8A6AE] leading-relaxed">
+        <p data-cms="profile.name" class="font-display text-2xl font-bold text-[#CFC9C2]">Bima Arya Dewa</p>
+        <p data-cms="profile.shortBio" class="mt-2 max-w-sm text-sm text-[#8E8891] leading-relaxed">
           Computerized Accounting Student, focused on accurate financial reporting, reconciliation, and ERP-supported
           data processing.
         </p>
@@ -484,32 +377,32 @@
       <div class="space-y-3 text-sm">
         <p class="font-mono text-xs uppercase tracking-widest text-[var(--accent)] font-semibold">Contact</p>
         <a data-cms-href="contact.phoneTel" href="tel:+6285111217733"
-          class="flex items-center gap-2 text-[#A8A6AE] hover:text-[#F2F0EB] transition-colors">
+          class="flex items-center gap-2 text-[#8E8891] hover:text-[#CFC9C2] transition-colors">
           <span data-cms="contact.phone">0851-1121-7733</span>
         </a>
         <a data-cms-href="contact.emailMailto" href="mailto:email.bimaaryadewa@gmail.com"
-          class="flex items-center gap-2 text-[#A8A6AE] hover:text-[#F2F0EB] transition-colors break-all">
+          class="flex items-center gap-2 text-[#8E8891] hover:text-[#CFC9C2] transition-colors break-all">
           <span data-cms="contact.email">email.bimaaryadewa@gmail.com</span>
         </a>
-        <p class="text-[#A8A6AE]">
+        <p class="text-[#8E8891]">
           <span data-cms="contact.location">Semarang, Indonesia</span>
         </p>
       </div>
 
       <div class="space-y-2.5 text-sm">
         <p class="font-mono text-xs uppercase tracking-widest text-[var(--accent)] font-semibold">Pages</p>
-        <a href="bio.html" class="block text-[#A8A6AE] hover:text-[#F2F0EB]">01 Bio</a>
-        <a href="expertise.html" class="block text-[#A8A6AE] hover:text-[#F2F0EB]">02 Expertise</a>
-        <a href="achievements.html" class="block text-[#A8A6AE] hover:text-[#F2F0EB]">03 Track Record</a>
-        <a href="gallery.html" class="block text-[#A8A6AE] hover:text-[#F2F0EB]">04 Gallery</a>
-        <a href="contact.html" class="block text-[#A8A6AE] hover:text-[#F2F0EB]">05 Contact</a>
-        <a href="admin.html" class="block font-mono text-xs text-[#A8A6AE] hover:text-[var(--accent)] pt-1">CMS Editor</a>
+        <a href="bio.html" class="block text-[#8E8891] hover:text-[#CFC9C2]">01 Bio</a>
+        <a href="expertise.html" class="block text-[#8E8891] hover:text-[#CFC9C2]">02 Expertise</a>
+        <a href="achievements.html" class="block text-[#8E8891] hover:text-[#CFC9C2]">03 Track Record</a>
+        <a href="gallery.html" class="block text-[#8E8891] hover:text-[#CFC9C2]">04 Gallery</a>
+        <a href="contact.html" class="block text-[#8E8891] hover:text-[#CFC9C2]">05 Contact</a>
+        <a href="admin.html" class="block font-mono text-xs text-[#8E8891] hover:text-[var(--accent)] pt-1">CMS Editor</a>
       </div>
 
     </div>
 
-    <div class="border-t border-[#2B2933]">
-      <p class="mx-auto max-w-6xl px-5 py-5 font-mono text-xs text-[#A8A6AE]">
+    <div class="border-t border-[#1F1C22]">
+      <p class="mx-auto max-w-6xl px-5 py-5 font-mono text-xs text-[#8E8891]">
         © <span id="year">2026</span> <span data-cms="profile.name">Bima Arya Dewa</span>. <span data-cms="site.footerNote">Curriculum vitae.</span>
       </p>
     </div>

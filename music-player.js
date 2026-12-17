@@ -589,7 +589,7 @@
       .mb-eq-bar {
         width: 3px;
         border-radius: 1px;
-        background-color: var(--accent, #F05252);
+        background-color: var(--accent, #D94654);
         transition: height 0.15s ease;
       }
       .mb-eq-active .mb-eq-bar:nth-child(1) { animation: mb-equalizer-1 0.75s ease-in-out infinite; }
@@ -608,11 +608,11 @@
           #1E1E20 23%,
           #0F0F11 38%,
           #1A1A1C 39%,
-          #070709 55%,
+          #040405 55%,
           #181818 56%,
-          #070709 72%,
+          #040405 72%,
           #161618 73%,
-          #070709 100%
+          #040405 100%
         );
         box-shadow: 0 10px 28px -5px rgba(0, 0, 0, 0.85), inset 0 0 0 1px rgba(255,255,255,0.12);
       }
@@ -632,8 +632,8 @@
         height: 14px;
         width: 14px;
         border-radius: 2px;
-        background: var(--accent, #F05252);
-        border: 2px solid #070709;
+        background: var(--accent, #D94654);
+        border: 2px solid #040405;
         cursor: pointer;
         transition: transform 0.1s;
       }
@@ -644,29 +644,29 @@
         height: 14px;
         width: 14px;
         border-radius: 2px;
-        background: var(--accent, #F05252);
-        border: 2px solid #070709;
+        background: var(--accent, #D94654);
+        border: 2px solid #040405;
         cursor: pointer;
       }
 
       /* Solid Opaque Music Box Styles */
       #mbExpandedCard {
-        background: var(--bg-surface, #111114) !important;
-        background-color: var(--bg-surface, #111114) !important;
+        background: var(--bg-surface, #0A0A0D) !important;
+        background-color: var(--bg-surface, #0A0A0D) !important;
         opacity: 1 !important;
-        border-color: var(--border-interactive, #5E5B66) !important;
+        border-color: var(--border-interactive, #46404D) !important;
         box-shadow: 0 24px 55px -10px rgba(0, 0, 0, 0.92) !important;
       }
       #mbMiniDock {
-        background: var(--bg-surface, #111114) !important;
-        background-color: var(--bg-surface, #111114) !important;
+        background: var(--bg-surface, #0A0A0D) !important;
+        background-color: var(--bg-surface, #0A0A0D) !important;
         opacity: 1 !important;
-        border-color: var(--border-interactive, #5E5B66) !important;
+        border-color: var(--border-interactive, #46404D) !important;
         box-shadow: 0 14px 32px -6px rgba(0, 0, 0, 0.9) !important;
       }
       #mbPlaylistDrawer {
-        background: var(--bg-plum, #17131D) !important;
-        background-color: var(--bg-plum, #17131D) !important;
+        background: var(--bg-plum, #110B0E) !important;
+        background-color: var(--bg-plum, #110B0E) !important;
       }
       @media (prefers-reduced-motion: reduce) {
         .mb-spinning, .mb-eq-bar {
@@ -724,21 +724,21 @@
       <div id="mbYtPlayerHost" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none;"></div>
       <!-- ================= 1. RESUME TOAST (IF AUTOPLAY BLOCKED) ================= -->
       <div id="mbResumeToast" class="hidden mb-3 transform transition-all duration-300">
-        <button id="mbResumeBtn" type="button" class="flex min-h-[44px] items-center gap-2.5 rounded-[2px] border border-[var(--accent)] bg-[#111114] px-4 py-2.5 text-xs font-semibold text-[#F2F0EB] hover:bg-[#17131D] transition-colors">
+        <button id="mbResumeBtn" type="button" class="flex min-h-[44px] items-center gap-2.5 rounded-[2px] border border-[var(--accent)] bg-[#0A0A0D] px-4 py-2.5 text-xs font-semibold text-[#CFC9C2] hover:bg-[#110B0E] transition-colors">
           <span class="font-mono text-[10px] uppercase tracking-wider text-[var(--accent)]">PLAY</span>
           <span>Click to resume audio</span>
         </button>
       </div>
 
       <!-- ================= 2. COLLAPSED MINI DOCK ================= -->
-      <div id="mbMiniDock" class="flex items-center gap-2.5 rounded-[2px] border border-[#5E5B66] p-2 pr-3 transition-all duration-200 hover:border-[#F2F0EB]" style="background: #111114 !important; opacity: 1 !important;">
+      <div id="mbMiniDock" class="flex items-center gap-2.5 rounded-[2px] border border-[#46404D] p-2 pr-3 transition-all duration-200 hover:border-[#CFC9C2]" style="background: #0A0A0D !important; opacity: 1 !important;">
         
         <!-- Vinyl disc avatar (click to expand) -->
         <button id="mbExpandBtn" type="button" aria-label="Expand Music Box" class="group relative flex size-11 shrink-0 items-center justify-center rounded-full overflow-hidden">
           <div id="mbMiniVinyl" class="vinyl-record size-11 rounded-full p-2 flex items-center justify-center transition-transform group-hover:scale-105 mb-spinning mb-paused">
             <div class="vinyl-sheen absolute inset-0 rounded-full pointer-events-none"></div>
             <!-- Center label -->
-            <div class="size-4 rounded-full flex items-center justify-center text-[7px] font-bold shadow-inner" style="background: var(--accent-solid, #B81D24); color: var(--accent-fg, #FFFFFF);">
+            <div class="size-4 rounded-full flex items-center justify-center text-[7px] font-bold shadow-inner" style="background: var(--accent-solid, #5C0A12); color: var(--accent-fg, #FFFFFF);">
               Dv
             </div>
           </div>
@@ -748,7 +748,7 @@
         <!-- Song info & waveform -->
         <div class="cursor-pointer max-w-[125px] sm:max-w-[165px]" id="mbInfoClickArea">
           <div class="flex items-center gap-1.5">
-            <p id="mbMiniTitle" class="truncate text-sm font-semibold text-[#F2F0EB] leading-tight">
+            <p id="mbMiniTitle" class="truncate text-sm font-semibold text-[#CFC9C2] leading-tight">
               ${PLAYLIST[state.currentIndex].title}
             </p>
           </div>
@@ -760,22 +760,22 @@
               <span class="mb-eq-bar h-3"></span>
               <span class="mb-eq-bar h-1"></span>
             </div>
-            <span id="mbMiniTime" class="font-mono text-[11px] text-[#A8A6AE]">00:00</span>
+            <span id="mbMiniTime" class="font-mono text-[11px] text-[#8E8891]">00:00</span>
           </div>
         </div>
 
         <!-- Mini Controls -->
-        <div class="flex items-center gap-1 pl-1.5 border-l border-[#2B2933]">
-          <button id="mbMiniPlayBtn" type="button" aria-label="Play or pause" class="grid size-11 place-items-center rounded-[2px] transition-colors" style="background: var(--accent-solid, #B81D24); color: var(--accent-fg, #FFFFFF);">
+        <div class="flex items-center gap-1 pl-1.5 border-l border-[#1F1C22]">
+          <button id="mbMiniPlayBtn" type="button" aria-label="Play or pause" class="grid size-11 place-items-center rounded-[2px] transition-colors" style="background: var(--accent-solid, #5C0A12); color: var(--accent-fg, #FFFFFF);">
             <svg id="mbMiniPlayIcon" class="size-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             <svg id="mbMiniPauseIcon" class="size-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
           </button>
 
-          <button id="mbMiniNextBtn" type="button" aria-label="Next song" class="grid size-11 place-items-center rounded-[2px] text-[#A8A6AE] hover:bg-[#17131D] hover:text-[#F2F0EB] transition-colors">
+          <button id="mbMiniNextBtn" type="button" aria-label="Next song" class="grid size-11 place-items-center rounded-[2px] text-[#8E8891] hover:bg-[#110B0E] hover:text-[#CFC9C2] transition-colors">
             <svg class="size-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
           </button>
 
-          <button id="mbMiniOpenChevron" type="button" aria-label="Open controls" class="grid size-11 place-items-center rounded-[2px] text-[#A8A6AE] hover:bg-[#17131D] hover:text-[#F2F0EB] transition-colors">
+          <button id="mbMiniOpenChevron" type="button" aria-label="Open controls" class="grid size-11 place-items-center rounded-[2px] text-[#8E8891] hover:bg-[#110B0E] hover:text-[#CFC9C2] transition-colors">
             <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
           </button>
         </div>
@@ -783,27 +783,27 @@
       </div>
 
       <!-- ================= 3. EXPANDED FULL CARD ================= -->
-      <div id="mbExpandedCard" class="hidden mb-2 w-[330px] sm:w-[370px] overflow-hidden rounded-[2px] border border-[#5E5B66] transition-all duration-200" style="background: #111114 !important; opacity: 1 !important;">
+      <div id="mbExpandedCard" class="hidden mb-2 w-[330px] sm:w-[370px] overflow-hidden rounded-[2px] border border-[#46404D] transition-all duration-200" style="background: #0A0A0D !important; opacity: 1 !important;">
         
         <!-- Header bar -->
-        <div class="flex items-center justify-between border-b border-[#2B2933] px-4 py-2.5" style="background: #17131D !important;">
+        <div class="flex items-center justify-between border-b border-[#1F1C22] px-4 py-2.5" style="background: #110B0E !important;">
           <div class="flex items-center gap-2">
             <span class="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--accent)]">SIDE B</span>
-            <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#F2F0EB]">STUDIO AUDIO</span>
+            <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#CFC9C2]">STUDIO AUDIO</span>
           </div>
           
           <div class="flex items-center gap-1">
-            <button id="mbPlaylistToggleBtn" type="button" aria-label="Toggle playlist" title="Playlist" class="grid size-11 place-items-center rounded-[2px] text-[#A8A6AE] hover:bg-[#111114] hover:text-[#F2F0EB] transition-colors">
+            <button id="mbPlaylistToggleBtn" type="button" aria-label="Toggle playlist" title="Playlist" class="grid size-11 place-items-center rounded-[2px] text-[#8E8891] hover:bg-[#0A0A0D] hover:text-[#CFC9C2] transition-colors">
               <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"/></svg>
             </button>
-            <button id="mbMinimizeBtn" type="button" aria-label="Minimize" class="grid size-11 place-items-center rounded-[2px] text-[#A8A6AE] hover:bg-[#111114] hover:text-[#F2F0EB] transition-colors">
+            <button id="mbMinimizeBtn" type="button" aria-label="Minimize" class="grid size-11 place-items-center rounded-[2px] text-[#8E8891] hover:bg-[#0A0A0D] hover:text-[#CFC9C2] transition-colors">
               <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
             </button>
           </div>
         </div>
 
         <!-- Middle: Vinyl Showcase & Track Info -->
-        <div class="p-6 text-center" style="background: #111114 !important;">
+        <div class="p-6 text-center" style="background: #0A0A0D !important;">
           
           <!-- Vinyl Disc Art -->
           <div class="relative mx-auto my-2 size-36 sm:size-40 flex items-center justify-center">
@@ -811,29 +811,29 @@
             <div id="mbBigVinyl" class="vinyl-record relative size-full rounded-full p-4 flex items-center justify-center shadow-2xl mb-spinning mb-paused transition-transform">
               <div class="vinyl-sheen absolute inset-0 rounded-full pointer-events-none"></div>
               <!-- Vinyl Center Label -->
-              <div class="size-16 rounded-full flex flex-col items-center justify-center shadow-md p-1" style="background: var(--accent-solid, #B81D24); border: 2px solid rgba(255,255,255,0.22);">
+              <div class="size-16 rounded-full flex flex-col items-center justify-center shadow-md p-1" style="background: var(--accent-solid, #5C0A12); border: 2px solid rgba(255,255,255,0.22);">
                 <span id="mbVinylCoverCode" class="text-[8px] font-bold tracking-widest uppercase" style="color: var(--accent-fg, #FFFFFF);">${(PLAYLIST[state.currentIndex] && PLAYLIST[state.currentIndex].coverCode) || 'BIMA'}</span>
                 <span class="text-[6px] font-mono" style="color: var(--accent-fg, #FFFFFF); opacity: 0.85;">33 RPM</span>
-                <div class="size-2 rounded-full mt-0.5" style="background: #070709;"></div>
+                <div class="size-2 rounded-full mt-0.5" style="background: #040405;"></div>
               </div>
             </div>
 
             <!-- Stylized turntable arm needle -->
             <div class="pointer-events-none absolute -right-2 -top-2 w-12 h-14 origin-top-right transition-transform duration-500" id="mbTurntableArm">
               <svg class="w-full h-full drop-shadow" viewBox="0 0 50 60" fill="currentColor">
-                <circle cx="45" cy="5" r="4" fill="#5E5B66"/>
-                <path d="M45 5 L20 40 L16 52" stroke="#F2F0EB" stroke-width="2" fill="none" stroke-linecap="round" stroke-opacity="0.75"/>
-                <rect x="12" y="50" width="8" height="5" rx="1" fill="#F05252"/>
+                <circle cx="45" cy="5" r="4" fill="#46404D"/>
+                <path d="M45 5 L20 40 L16 52" stroke="#CFC9C2" stroke-width="2" fill="none" stroke-linecap="round" stroke-opacity="0.75"/>
+                <rect x="12" y="50" width="8" height="5" rx="1" fill="#D94654"/>
               </svg>
             </div>
           </div>
 
           <!-- Track titles -->
           <div class="mt-4">
-            <h4 id="mbFullTitle" class="text-xl font-bold text-[#F2F0EB] truncate">
+            <h4 id="mbFullTitle" class="text-xl font-bold text-[#CFC9C2] truncate">
               ${PLAYLIST[state.currentIndex].title}
             </h4>
-            <p id="mbFullArtist" class="text-xs text-[#A8A6AE] mt-1">
+            <p id="mbFullArtist" class="text-xs text-[#8E8891] mt-1">
               ${PLAYLIST[state.currentIndex].artist} &nbsp;·&nbsp; <span class="text-[var(--accent)] font-medium">${PLAYLIST[state.currentIndex].tag}</span>
             </p>
           </div>
@@ -842,12 +842,12 @@
           <div class="mt-5">
             <div class="relative flex items-center">
               <div class="absolute h-1.5 w-full rounded-[2px] overflow-hidden pointer-events-none" style="background: #23212A;">
-                <div id="mbScrubberFill" class="h-full rounded-[2px] w-0 transition-all" style="background: var(--accent, #F05252);"></div>
+                <div id="mbScrubberFill" class="h-full rounded-[2px] w-0 transition-all" style="background: var(--accent, #D94654);"></div>
               </div>
               <input id="mbScrubber" type="range" min="0" max="100" value="0" step="0.1" class="mb-range relative z-10 w-full h-5" aria-label="Seek time" />
             </div>
             
-            <div class="flex justify-between text-[11px] font-mono mt-1.5" style="color: #A8A6AE;">
+            <div class="flex justify-between text-[11px] font-mono mt-1.5" style="color: #8E8891;">
               <span id="mbCurrentTime">00:00</span>
               <span id="mbTotalTime">00:00</span>
             </div>
@@ -856,41 +856,41 @@
           <!-- Main Player Controls -->
           <div class="mt-4 flex items-center justify-between px-1">
             
-            <button id="mbShuffleBtn" type="button" aria-label="Shuffle" title="Shuffle" class="group relative grid size-11 place-items-center rounded-[2px] transition-colors hover:bg-[#17131D] ${state.isShuffle ? 'text-[#F2F0EB]' : 'text-[#A8A6AE]'}">
+            <button id="mbShuffleBtn" type="button" aria-label="Shuffle" title="Shuffle" class="group relative grid size-11 place-items-center rounded-[2px] transition-colors hover:bg-[#110B0E] ${state.isShuffle ? 'text-[#CFC9C2]' : 'text-[#8E8891]'}">
               <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 4l4 4m0 0l-4 4m4-4H15a4 4 0 00-3.465 2M6 20l-4-4m0 0l4-4m-4 4h9a4 4 0 003.465-2M4 4h4a4 4 0 013.465 2M20 20h-4a4 4 0 01-3.465-2"/></svg>
               <span id="mbShuffleDot" class="absolute bottom-1 h-0.5 w-3 bg-[var(--accent)] ${state.isShuffle ? 'block' : 'hidden'}"></span>
             </button>
 
-            <button id="mbPrevBtn" type="button" aria-label="Previous track" title="Previous" class="grid size-11 place-items-center rounded-[2px] text-[#F2F0EB] hover:bg-[#17131D] transition-colors">
+            <button id="mbPrevBtn" type="button" aria-label="Previous track" title="Previous" class="grid size-11 place-items-center rounded-[2px] text-[#CFC9C2] hover:bg-[#110B0E] transition-colors">
               <svg class="size-6" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
             </button>
 
-            <button id="mbPlayBtn" type="button" aria-label="Play or pause" class="grid size-12 place-items-center rounded-[2px] transition-transform active:translate-y-[1px]" style="background: var(--accent-solid, #B81D24); color: var(--accent-fg, #FFFFFF);">
+            <button id="mbPlayBtn" type="button" aria-label="Play or pause" class="grid size-12 place-items-center rounded-[2px] transition-transform active:translate-y-[1px]" style="background: var(--accent-solid, #5C0A12); color: var(--accent-fg, #FFFFFF);">
               <svg id="mbPlayIcon" class="size-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
               <svg id="mbPauseIcon" class="size-6 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
             </button>
 
-            <button id="mbNextBtn" type="button" aria-label="Next track" title="Next" class="grid size-11 place-items-center rounded-[2px] text-[#F2F0EB] hover:bg-[#17131D] transition-colors">
+            <button id="mbNextBtn" type="button" aria-label="Next track" title="Next" class="grid size-11 place-items-center rounded-[2px] text-[#CFC9C2] hover:bg-[#110B0E] transition-colors">
               <svg class="size-6" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
             </button>
 
-            <button id="mbRepeatBtn" type="button" aria-label="Repeat mode" title="Repeat" class="group relative grid size-11 place-items-center rounded-[2px] transition-colors hover:bg-[#17131D] ${state.repeatMode !== 'off' ? 'text-[#F2F0EB]' : 'text-[#A8A6AE]'}">
+            <button id="mbRepeatBtn" type="button" aria-label="Repeat mode" title="Repeat" class="group relative grid size-11 place-items-center rounded-[2px] transition-colors hover:bg-[#110B0E] ${state.repeatMode !== 'off' ? 'text-[#CFC9C2]' : 'text-[#8E8891]'}">
               <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-              <span id="mbRepeatBadge" class="absolute top-1 right-1 flex size-3.5 items-center justify-center rounded-[2px] text-[8px] font-bold ${state.repeatMode === 'one' ? 'flex' : 'hidden'}" style="background: var(--accent-solid, #B81D24); color: var(--accent-fg, #FFFFFF);">1</span>
+              <span id="mbRepeatBadge" class="absolute top-1 right-1 flex size-3.5 items-center justify-center rounded-[2px] text-[8px] font-bold ${state.repeatMode === 'one' ? 'flex' : 'hidden'}" style="background: var(--accent-solid, #5C0A12); color: var(--accent-fg, #FFFFFF);">1</span>
             </button>
 
           </div>
 
           <!-- Bottom: Volume Bar & Mode -->
-          <div class="mt-5 pt-3 flex items-center gap-3" style="border-top: 1px solid #2B2933;">
-            <button id="mbMuteBtn" type="button" aria-label="Mute or unmute" class="grid size-11 shrink-0 place-items-center rounded-[2px] transition-colors hover:bg-[#17131D]" style="color: #A8A6AE;">
+          <div class="mt-5 pt-3 flex items-center gap-3" style="border-top: 1px solid #1F1C22;">
+            <button id="mbMuteBtn" type="button" aria-label="Mute or unmute" class="grid size-11 shrink-0 place-items-center rounded-[2px] transition-colors hover:bg-[#110B0E]" style="color: #8E8891;">
               <svg id="mbVolumeHighIcon" class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
               <svg id="mbVolumeMutedIcon" class="size-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l4-4m0 4l-4-4"/></svg>
             </button>
 
             <input id="mbVolumeSlider" type="range" min="0" max="1" step="0.02" value="${state.volume}" class="mb-range w-full h-4" aria-label="Volume slider" />
 
-            <span class="inline-flex items-center rounded-[2px] px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider shrink-0" style="background: #17131D; color: #A8A6AE; border: 1px solid #2B2933;">
+            <span class="inline-flex items-center rounded-[2px] px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider shrink-0" style="background: #110B0E; color: #8E8891; border: 1px solid #1F1C22;">
               NONSTOP
             </span>
           </div>
@@ -898,10 +898,10 @@
         </div>
 
         <!-- ================= 4. SLIDE-OUT PLAYLIST DRAWER ================= -->
-        <div id="mbPlaylistDrawer" class="px-5 py-4 ${state.playlistOpen ? 'block' : 'hidden'}" style="border-top: 1px solid #2B2933; background: #17131D !important;">
-          <div class="flex items-center justify-between pb-2 mb-2" style="border-bottom: 1px solid #2B2933;">
-            <span id="mbTrackCount" class="text-xs font-mono font-bold uppercase tracking-wider" style="color: #A8A6AE;">Soundtracks (${PLAYLIST.length})</span>
-            <span class="text-[10px] font-mono" style="color: #A8A6AE;">Click track to play</span>
+        <div id="mbPlaylistDrawer" class="px-5 py-4 ${state.playlistOpen ? 'block' : 'hidden'}" style="border-top: 1px solid #1F1C22; background: #110B0E !important;">
+          <div class="flex items-center justify-between pb-2 mb-2" style="border-bottom: 1px solid #1F1C22;">
+            <span id="mbTrackCount" class="text-xs font-mono font-bold uppercase tracking-wider" style="color: #8E8891;">Soundtracks (${PLAYLIST.length})</span>
+            <span class="text-[10px] font-mono" style="color: #8E8891;">Click track to play</span>
           </div>
 
           <div class="space-y-1.5" id="mbTrackListItems"></div>
@@ -1108,14 +1108,14 @@
       const isActive = idx === state.currentIndex;
       const isYt = !!extractYouTubeId(track.file);
       return `
-        <button type="button" data-index="${idx}" class="mb-track-item w-full min-h-[44px] flex items-center justify-between rounded-[2px] border px-2.5 py-2 text-left transition-colors" style="${isActive ? 'background: var(--accent-solid, #B81D24); color: var(--accent-fg, #FFFFFF); border-color: var(--accent-solid, #B81D24);' : 'background: #111114; color: #F2F0EB; border-color: #2B2933;'} font-weight: ${isActive ? '600' : '400'};">
+        <button type="button" data-index="${idx}" class="mb-track-item w-full min-h-[44px] flex items-center justify-between rounded-[2px] border px-2.5 py-2 text-left transition-colors" style="${isActive ? 'background: var(--accent-solid, #5C0A12); color: var(--accent-fg, #FFFFFF); border-color: var(--accent-solid, #5C0A12);' : 'background: #0A0A0D; color: #CFC9C2; border-color: #1F1C22;'} font-weight: ${isActive ? '600' : '400'};">
           <div class="flex items-center gap-2.5 truncate">
-            <span class="grid size-6 shrink-0 place-items-center rounded-[2px] text-[10px]" style="${isActive ? 'background: #070709; color: #F2F0EB;' : 'background: #17131D; color: #A8A6AE;'} font-family: monospace;">
+            <span class="grid size-6 shrink-0 place-items-center rounded-[2px] text-[10px]" style="${isActive ? 'background: #040405; color: #CFC9C2;' : 'background: #110B0E; color: #8E8891;'} font-family: monospace;">
               ${isActive && state.isPlaying ? 'PLAY' : String(idx + 1).padStart(2, '0')}
             </span>
             <div class="truncate">
               <p class="truncate text-xs leading-tight">${track.title}</p>
-              <p class="text-[10px]" style="color: ${isActive ? 'rgba(255,255,255,0.8)' : '#A8A6AE'};">${track.tag}${isYt ? ' · YT' : ''}</p>
+              <p class="text-[10px]" style="color: ${isActive ? 'rgba(255,255,255,0.8)' : '#8E8891'};">${track.tag}${isYt ? ' · YT' : ''}</p>
             </div>
           </div>
           ${isActive ? '<span class="font-mono text-[10px] uppercase tracking-wider">NOW</span>' : ''}
@@ -1500,9 +1500,9 @@
       const isTarget = linkTarget === currentTarget;
 
       if (isTarget) {
-        a.className = 'min-h-[44px] flex items-center rounded-none px-3 py-2.5 text-base font-semibold bg-[#17131D] text-[#F2F0EB] border-2 border-[var(--accent)]';
+        a.className = 'min-h-[44px] flex items-center rounded-none px-3 py-2.5 text-base font-semibold bg-[#110B0E] text-[#CFC9C2] border-2 border-[var(--accent)]';
       } else {
-        a.className = 'min-h-[44px] flex items-center rounded-none border-2 border-transparent px-3 py-2.5 text-base text-[#A8A6AE] hover:bg-[#111114] hover:text-[#F2F0EB]';
+        a.className = 'min-h-[44px] flex items-center rounded-none border-2 border-transparent px-3 py-2.5 text-base text-[#8E8891] hover:bg-[#0A0A0D] hover:text-[#CFC9C2]';
       }
     });
   }
@@ -1764,27 +1764,27 @@
         ctx.globalCompositeOperation = 'source-over';
 
         const grad = ctx.createLinearGradient(0, 0, w, h);
-        grad.addColorStop(0.0, '#C8CDD6');
-        grad.addColorStop(0.22, '#EAECEF');
-        grad.addColorStop(0.46, '#AEB5C2');
-        grad.addColorStop(0.68, '#E1E5EC');
-        grad.addColorStop(0.86, '#9DA4B2');
-        grad.addColorStop(1.0, '#C5CBD5');
+        grad.addColorStop(0.0, '#3C4049');
+        grad.addColorStop(0.22, '#565C68');
+        grad.addColorStop(0.46, '#2F333B');
+        grad.addColorStop(0.68, '#4D525E');
+        grad.addColorStop(0.86, '#292C33');
+        grad.addColorStop(1.0, '#414650');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, w, h);
 
-        // Specular glare band across upper diagonal
+        // Specular pewter sheen band across upper diagonal
         const glare = ctx.createLinearGradient(0, 0, w * 0.85, h * 0.6);
-        glare.addColorStop(0.0, 'rgba(255, 255, 255, 0)');
-        glare.addColorStop(0.45, 'rgba(255, 255, 255, 0.16)');
-        glare.addColorStop(0.7, 'rgba(255, 255, 255, 0)');
+        glare.addColorStop(0.0, 'rgba(220, 225, 235, 0)');
+        glare.addColorStop(0.45, 'rgba(220, 225, 235, 0.09)');
+        glare.addColorStop(0.7, 'rgba(220, 225, 235, 0)');
         ctx.fillStyle = glare;
         ctx.fillRect(0, 0, w, h);
 
-        // Brushed diagonal silver striations
+        // Brushed diagonal gunmetal striations
         ctx.lineWidth = 1;
         for (let x = -h; x < w + h; x += 7) {
-          ctx.strokeStyle = x % 14 === 0 ? 'rgba(255, 255, 255, 0.24)' : 'rgba(18, 20, 28, 0.08)';
+          ctx.strokeStyle = x % 14 === 0 ? 'rgba(225, 230, 240, 0.13)' : 'rgba(6, 6, 9, 0.24)';
           ctx.beginPath();
           ctx.moveTo(x, 0);
           ctx.lineTo(x + h, h);
@@ -1798,38 +1798,38 @@
           const sx = (seed % Math.max(1, w));
           seed = (seed * 16807) % 2147483647;
           const sy = (seed % Math.max(1, h));
-          ctx.fillStyle = i % 2 === 0 ? 'rgba(255, 255, 255, 0.35)' : 'rgba(45, 50, 62, 0.18)';
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(220, 225, 235, 0.22)' : 'rgba(12, 13, 18, 0.28)';
           ctx.fillRect(sx, sy, 1.5, 1.5);
         }
 
-        // Outer subtle dark border + inner gothic accent border
-        const accentHex = slotNum % 2 === 1 ? 'rgba(139, 20, 29, 0.65)' : 'rgba(91, 33, 182, 0.65)';
-        ctx.strokeStyle = 'rgba(15, 13, 18, 0.42)';
+        // Outer dark border + inner gothic accent border
+        const accentHex = slotNum % 2 === 1 ? 'rgba(217, 70, 84, 0.5)' : 'rgba(158, 151, 166, 0.45)';
+        ctx.strokeStyle = 'rgba(4, 4, 5, 0.55)';
         ctx.lineWidth = 1;
         ctx.strokeRect(6, 6, Math.max(0, w - 12), Math.max(0, h - 12));
         ctx.strokeStyle = accentHex;
         ctx.lineWidth = 1.5;
         ctx.strokeRect(10, 10, Math.max(0, w - 20), Math.max(0, h - 20));
 
-        // Slot header labels (high-contrast dark ink on silver)
+        // Slot header labels (crisp pale ash on dark gunmetal foil)
         const slotLabel = `SLOT ${String(slotNum).padStart(2, '0')}`;
-        ctx.fillStyle = '#120F18';
+        ctx.fillStyle = '#E4DFD9';
         ctx.font = '600 10px "JetBrains Mono", monospace';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'top';
         ctx.fillText(slotLabel, 18, 18);
 
-        ctx.fillStyle = slotNum % 2 === 1 ? '#8B141D' : '#5B21B6';
+        ctx.fillStyle = slotNum % 2 === 1 ? '#D94654' : '#CFC9C2';
         ctx.font = '12px Georgia, serif';
         ctx.textAlign = 'right';
         ctx.fillText('✦', w - 18, 16);
 
-        // Center etched dark obsidian seal badge
+        // Center etched obsidian seal badge
         const cx = w / 2;
         const cy = h / 2;
-        ctx.fillStyle = '#100D16';
+        ctx.fillStyle = '#08080A';
         ctx.fillRect(cx - 66, cy - 37, 132, 74);
-        ctx.strokeStyle = '#100D16';
+        ctx.strokeStyle = '#040405';
         ctx.lineWidth = 2;
         ctx.strokeRect(cx - 66, cy - 37, 132, 74);
         ctx.strokeStyle = accentHex;
@@ -1838,19 +1838,19 @@
 
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillStyle = slotNum % 2 === 1 ? '#E83B4A' : '#B18CF5';
+        ctx.fillStyle = slotNum % 2 === 1 ? '#D94654' : '#9E97A6';
         ctx.font = '14px Georgia, serif';
         ctx.fillText('✦', cx, cy - 18);
 
-        ctx.fillStyle = '#EAE3D9';
+        ctx.fillStyle = '#CFC9C2';
         ctx.font = '700 12px "Cinzel", Georgia, serif';
         ctx.fillText('SCRATCH', cx, cy + 2);
         ctx.font = '600 10px "JetBrains Mono", monospace';
-        ctx.fillStyle = '#C6BEC8';
+        ctx.fillStyle = '#9E97A6';
         ctx.fillText('TO REVEAL', cx, cy + 20);
 
         // Bottom caption
-        ctx.fillStyle = '#1B1722';
+        ctx.fillStyle = '#E4DFD9';
         ctx.font = '600 9px "JetBrains Mono", monospace';
         ctx.textBaseline = 'bottom';
         ctx.fillText('RUB FOIL WITH CURSOR', cx, h - 18);
@@ -2020,7 +2020,7 @@
           const title = escExpHtml(dom.title || 'Domain');
           const desc = escExpHtml(dom.description || '');
           const skillsHtml = (dom.skills || []).map((s) => `
-            <li class="flex items-start gap-2 text-[#EAE3D9]">
+            <li class="flex items-start gap-2 text-[#CFC9C2]">
               <span class="mt-1.5 size-1 shrink-0 bg-[var(--accent)]"></span>
               <span>${escExpHtml(s)}</span>
             </li>
@@ -2030,16 +2030,16 @@
             <div class="scratch-card" tabindex="0" role="button" aria-pressed="false" aria-label="Scratch card slot ${numStr}. Press Enter or rub foil to reveal domain.">
               <div class="scratch-content">
                 <div>
-                  <div class="flex items-center justify-between border-b border-[#2A222E] pb-2.5">
+                  <div class="flex items-center justify-between border-b border-[#1F1C22] pb-2.5">
                     <span class="font-arcade-score text-[9px] text-[var(--accent)]">SLOT ${numStr}</span>
                     <span class="font-mono text-[10px] uppercase tracking-widest text-[var(--accent-alt)]">REVEALED ✦</span>
                   </div>
-                  <h3 class="mt-3.5 font-display text-base font-bold text-[#EAE3D9] leading-snug">${title}</h3>
-                  <p class="mt-1.5 text-xs leading-relaxed text-[#ACA2AB]">
+                  <h3 class="mt-3.5 font-display text-base font-bold text-[#CFC9C2] leading-snug">${title}</h3>
+                  <p class="mt-1.5 text-xs leading-relaxed text-[#8E8891]">
                     ${desc}
                   </p>
                 </div>
-                <ul class="mt-4 space-y-1.5 border-t border-[#2A222E] pt-3 text-xs">
+                <ul class="mt-4 space-y-1.5 border-t border-[#1F1C22] pt-3 text-xs">
                   ${skillsHtml}
                 </ul>
               </div>
@@ -2168,18 +2168,18 @@
       function getPowerUpIconSvg(iconKey, sizeClass) {
         const cls = `poker-art-icon ${sizeClass || 'size-20'}`;
         if (iconKey === 'trophy') {
-          return `<svg class="${cls}" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="3" width="12" height="2" fill="#F59E0B"/><rect x="4" y="5" width="2" height="5" fill="#F05252"/><rect x="18" y="5" width="2" height="5" fill="#F05252"/><rect x="6" y="5" width="12" height="6" fill="#B81D24"/><rect x="8" y="6" width="8" height="3" fill="#F05252"/><rect x="7" y="11" width="10" height="2" fill="#B81D24"/><rect x="10" y="13" width="4" height="4" fill="#F59E0B"/><rect x="8" y="17" width="8" height="2" fill="#F59E0B"/><rect x="6" y="19" width="12" height="2" fill="#F2F0EB"/></svg>`;
+          return `<svg class="${cls}" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="3" width="12" height="2" fill="#B5893D"/><rect x="4" y="5" width="2" height="5" fill="#D94654"/><rect x="18" y="5" width="2" height="5" fill="#D94654"/><rect x="6" y="5" width="12" height="6" fill="#5C0A12"/><rect x="8" y="6" width="8" height="3" fill="#D94654"/><rect x="7" y="11" width="10" height="2" fill="#5C0A12"/><rect x="10" y="13" width="4" height="4" fill="#B5893D"/><rect x="8" y="17" width="8" height="2" fill="#B5893D"/><rect x="6" y="19" width="12" height="2" fill="#CFC9C2"/></svg>`;
         }
         if (iconKey === 'swords') {
-          return `<svg class="${cls}" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="4" width="3" height="3" fill="#F2F0EB"/><rect x="6" y="6" width="3" height="3" fill="#F2F0EB"/><rect x="8" y="8" width="3" height="3" fill="#B794F4"/><rect x="17" y="4" width="3" height="3" fill="#F2F0EB"/><rect x="15" y="6" width="3" height="3" fill="#F2F0EB"/><rect x="13" y="8" width="3" height="3" fill="#B794F4"/><rect x="10" y="10" width="4" height="4" fill="#F59E0B"/><rect x="8" y="13" width="3" height="3" fill="#B794F4"/><rect x="13" y="13" width="3" height="3" fill="#B794F4"/><rect x="5" y="15" width="4" height="2" fill="#6D28D9"/><rect x="15" y="15" width="4" height="2" fill="#6D28D9"/><rect x="4" y="17" width="3" height="3" fill="#F05252"/><rect x="17" y="17" width="3" height="3" fill="#F05252"/></svg>`;
+          return `<svg class="${cls}" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="4" width="3" height="3" fill="#CFC9C2"/><rect x="6" y="6" width="3" height="3" fill="#CFC9C2"/><rect x="8" y="8" width="3" height="3" fill="#9E97A6"/><rect x="17" y="4" width="3" height="3" fill="#CFC9C2"/><rect x="15" y="6" width="3" height="3" fill="#CFC9C2"/><rect x="13" y="8" width="3" height="3" fill="#9E97A6"/><rect x="10" y="10" width="4" height="4" fill="#B5893D"/><rect x="8" y="13" width="3" height="3" fill="#9E97A6"/><rect x="13" y="13" width="3" height="3" fill="#9E97A6"/><rect x="5" y="15" width="4" height="2" fill="#232028"/><rect x="15" y="15" width="4" height="2" fill="#232028"/><rect x="4" y="17" width="3" height="3" fill="#D94654"/><rect x="17" y="17" width="3" height="3" fill="#D94654"/></svg>`;
         }
         if (iconKey === 'bolt') {
-          return `<svg class="${cls}" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="12" y="2" width="4" height="3" fill="#F59E0B"/><rect x="10" y="5" width="5" height="3" fill="#F59E0B"/><rect x="8" y="8" width="6" height="3" fill="#F05252"/><rect x="6" y="11" width="12" height="2" fill="#F2F0EB"/><rect x="10" y="13" width="6" height="3" fill="#F05252"/><rect x="9" y="16" width="5" height="3" fill="#F59E0B"/><rect x="8" y="19" width="4" height="3" fill="#F59E0B"/></svg>`;
+          return `<svg class="${cls}" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="12" y="2" width="4" height="3" fill="#B5893D"/><rect x="10" y="5" width="5" height="3" fill="#B5893D"/><rect x="8" y="8" width="6" height="3" fill="#D94654"/><rect x="6" y="11" width="12" height="2" fill="#CFC9C2"/><rect x="10" y="13" width="6" height="3" fill="#D94654"/><rect x="9" y="16" width="5" height="3" fill="#B5893D"/><rect x="8" y="19" width="4" height="3" fill="#B5893D"/></svg>`;
         }
         if (iconKey === 'crown') {
-          return `<svg class="${cls}" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="6" width="2" height="2" fill="#F59E0B"/><rect x="11" y="4" width="2" height="2" fill="#F59E0B"/><rect x="18" y="6" width="2" height="2" fill="#F59E0B"/><rect x="4" y="8" width="3" height="8" fill="#B794F4"/><rect x="10" y="6" width="4" height="10" fill="#B794F4"/><rect x="17" y="8" width="3" height="8" fill="#B794F4"/><rect x="7" y="11" width="3" height="5" fill="#6D28D9"/><rect x="14" y="11" width="3" height="5" fill="#6D28D9"/><rect x="4" y="16" width="16" height="3" fill="#F05252"/><rect x="6" y="14" width="2" height="2" fill="#F59E0B"/><rect x="11" y="14" width="2" height="2" fill="#F2F0EB"/><rect x="16" y="14" width="2" height="2" fill="#F59E0B"/></svg>`;
+          return `<svg class="${cls}" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="6" width="2" height="2" fill="#B5893D"/><rect x="11" y="4" width="2" height="2" fill="#B5893D"/><rect x="18" y="6" width="2" height="2" fill="#B5893D"/><rect x="4" y="8" width="3" height="8" fill="#9E97A6"/><rect x="10" y="6" width="4" height="10" fill="#9E97A6"/><rect x="17" y="8" width="3" height="8" fill="#9E97A6"/><rect x="7" y="11" width="3" height="5" fill="#232028"/><rect x="14" y="11" width="3" height="5" fill="#232028"/><rect x="4" y="16" width="16" height="3" fill="#D94654"/><rect x="6" y="14" width="2" height="2" fill="#B5893D"/><rect x="11" y="14" width="2" height="2" fill="#CFC9C2"/><rect x="16" y="14" width="2" height="2" fill="#B5893D"/></svg>`;
         }
-        return `<svg class="${cls}" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="4" width="12" height="2" fill="#F2F0EB"/><rect x="5" y="6" width="14" height="11" fill="#17131D"/><rect x="5" y="6" width="2" height="11" fill="#F2F0EB"/><rect x="17" y="6" width="2" height="11" fill="#F2F0EB"/><rect x="8" y="8" width="8" height="2" fill="#B794F4"/><rect x="8" y="11" width="6" height="2" fill="#A8A6AE"/><rect x="6" y="17" width="12" height="2" fill="#F2F0EB"/><rect x="14" y="14" width="4" height="4" fill="#F05252"/><rect x="15" y="18" width="2" height="3" fill="#F59E0B"/></svg>`;
+        return `<svg class="${cls}" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="4" width="12" height="2" fill="#CFC9C2"/><rect x="5" y="6" width="14" height="11" fill="#110B0E"/><rect x="5" y="6" width="2" height="11" fill="#CFC9C2"/><rect x="17" y="6" width="2" height="11" fill="#CFC9C2"/><rect x="8" y="8" width="8" height="2" fill="#9E97A6"/><rect x="8" y="11" width="6" height="2" fill="#8E8891"/><rect x="6" y="17" width="12" height="2" fill="#CFC9C2"/><rect x="14" y="14" width="4" height="4" fill="#D94654"/><rect x="15" y="18" width="2" height="3" fill="#B5893D"/></svg>`;
       }
 
       function getCardMeta(item, cardIdx) {
@@ -2322,9 +2322,9 @@
           btn.classList.toggle('border-[var(--accent-solid)]', isActive);
           btn.classList.toggle('bg-[var(--accent-solid)]', isActive);
           btn.classList.toggle('text-[var(--accent-fg)]', isActive);
-          btn.classList.toggle('border-[#63546A]', !isActive);
-          btn.classList.toggle('bg-[#0F0D12]', !isActive);
-          btn.classList.toggle('text-[#ACA2AB]', !isActive);
+          btn.classList.toggle('border-[#46404D]', !isActive);
+          btn.classList.toggle('bg-[#0A0A0D]', !isActive);
+          btn.classList.toggle('text-[#8E8891]', !isActive);
         });
       }
 
@@ -2338,9 +2338,9 @@
         if (!gridEl) return;
         if (!cards.length) {
           gridEl.innerHTML = `
-            <div class="col-span-full border border-dashed border-[#63546A] bg-[#0F0D12] p-8 text-center">
-              <p class="font-display text-base font-semibold text-[#EAE3D9]">No relics in this category.</p>
-              <p class="text-xs text-[#ACA2AB] mt-1">Switch filter back to All or add entries from <a href="admin.html#achievements" class="underline text-[var(--accent)] hover:text-[#EAE3D9]">CMS Editor</a>.</p>
+            <div class="col-span-full border border-dashed border-[#46404D] bg-[#0A0A0D] p-8 text-center">
+              <p class="font-display text-base font-semibold text-[#CFC9C2]">No relics in this category.</p>
+              <p class="text-xs text-[#8E8891] mt-1">Switch filter back to All or add entries from <a href="admin.html#achievements" class="underline text-[var(--accent)] hover:text-[#CFC9C2]">CMS Editor</a>.</p>
             </div>
           `;
           return;
@@ -2356,10 +2356,10 @@
           const iconSvg = getPowerUpIconSvg(card.icon, 'size-14 sm:size-16');
           const rarityColor = card.rarity === 'legendary'
             ? 'text-[var(--accent)]'
-            : (card.rarity === 'epic' || card.rarity === 'bonus' ? 'text-[var(--accent-alt)]' : 'text-[#EAE3D9]');
+            : (card.rarity === 'epic' || card.rarity === 'bonus' ? 'text-[var(--accent-alt)]' : 'text-[#CFC9C2]');
           return `
             <button type="button" class="arcana-tile ${inHand ? 'is-in-hand' : ''}" data-rarity="${escRogueHtml(card.rarity)}" data-collection-id="${safeId}" data-comic-pop="INSPECT!" aria-label="Inspect card ${code}: ${shortName}">
-              <div class="flex items-center justify-between gap-1 w-full border-b border-[#2A222E] pb-1.5">
+              <div class="flex items-center justify-between gap-1 w-full border-b border-[#1F1C22] pb-1.5">
                 <span class="font-arcade-score text-[9px] ${rarityColor}">${code}</span>
                 <span class="font-mono text-[8px] font-bold uppercase tracking-widest ${rarityColor}">${rarityUpper}</span>
               </div>
@@ -2367,12 +2367,12 @@
                 ${iconSvg}
               </div>
               <div class="text-left w-full min-w-0">
-                <p class="font-display text-[11px] font-bold text-[#EAE3D9] leading-snug line-clamp-2">${shortName}</p>
-                <div class="mt-1.5 flex items-center justify-between gap-1 pt-1 border-t border-[#2A222E]">
+                <p class="font-display text-[11px] font-bold text-[#CFC9C2] leading-snug line-clamp-2">${shortName}</p>
+                <div class="mt-1.5 flex items-center justify-between gap-1 pt-1 border-t border-[#1F1C22]">
                   ${inHand
                     ? '<span class="font-arcade-score text-[7px] text-[var(--accent-alt)]">IN HAND</span>'
-                    : `<span class="font-mono text-[9px] text-[#ACA2AB] truncate">${badge}</span>`}
-                  <span class="font-arcade-score text-[8px] text-[#ACA2AB] shrink-0">${code}${suit}</span>
+                    : `<span class="font-mono text-[9px] text-[#8E8891] truncate">${badge}</span>`}
+                  <span class="font-arcade-score text-[8px] text-[#8E8891] shrink-0">${code}${suit}</span>
                 </div>
               </div>
             </button>
@@ -2424,9 +2424,9 @@
         if (!deck.length) {
           if (handEl) {
             handEl.innerHTML = `
-              <div class="col-span-full border border-dashed border-[#5E5B66] bg-[#111114] p-8 text-center">
-                <p class="font-display text-lg font-semibold text-[#F2F0EB]">No cards found in this category.</p>
-                <p class="text-sm text-[#A8A6AE] mt-1">Switch filter back to All or add entries from <a href="admin.html#achievements" class="underline text-[var(--accent)] hover:text-[#F2F0EB]">CMS Editor</a>.</p>
+              <div class="col-span-full border border-dashed border-[#46404D] bg-[#0A0A0D] p-8 text-center">
+                <p class="font-display text-lg font-semibold text-[#CFC9C2]">No cards found in this category.</p>
+                <p class="text-sm text-[#8E8891] mt-1">Switch filter back to All or add entries from <a href="admin.html#achievements" class="underline text-[var(--accent)] hover:text-[#CFC9C2]">CMS Editor</a>.</p>
               </div>
             `;
           }
@@ -2464,7 +2464,7 @@
             const rarityUpper = escRogueHtml(card.rarity.toUpperCase());
             const rarityColor = card.rarity === 'legendary'
               ? 'text-[var(--accent)]'
-              : (card.rarity === 'epic' || card.rarity === 'bonus' ? 'text-[var(--accent-alt)]' : 'text-[#EAE3D9]');
+              : (card.rarity === 'epic' || card.rarity === 'bonus' ? 'text-[var(--accent-alt)]' : 'text-[#CFC9C2]');
             const title = escRogueHtml(card.title || 'Achievement Card');
             const badge = escRogueHtml(card.badge || 'Cleared');
             const perk = escRogueHtml(card.perk || '+ Credential');
@@ -2474,7 +2474,7 @@
             const delayStyle = animateDeal ? `style="--deal-delay: ${slotIdx * 75}ms;"` : '';
             return `
               <button type="button" class="poker-card ${dealClass}" ${delayStyle} data-rarity="${escRogueHtml(card.rarity)}" data-card-id="${safeId}" data-comic-pop="INSPECT!">
-                <div class="flex items-center justify-between gap-2 border-b border-[#2B2933] pb-2">
+                <div class="flex items-center justify-between gap-2 border-b border-[#1F1C22] pb-2">
                   <span class="font-arcade-score text-xs ${rarityColor}">${code}</span>
                   <span class="font-mono text-[10px] font-bold uppercase tracking-widest ${rarityColor}">${rarityUpper}</span>
                 </div>
@@ -2483,12 +2483,12 @@
                 </div>
                 <div class="flex-1 flex flex-col justify-between gap-2 min-w-0">
                   <div class="min-w-0">
-                    <h2 class="font-display text-sm font-bold text-[#EAE3D9] leading-snug line-clamp-2">${title}</h2>
-                    <p class="mt-1 font-mono text-[10px] uppercase tracking-wider text-[#ACA2AB] truncate">${perk}</p>
+                    <h2 class="font-display text-sm font-bold text-[#CFC9C2] leading-snug line-clamp-2">${title}</h2>
+                    <p class="mt-1 font-mono text-[10px] uppercase tracking-wider text-[#8E8891] truncate">${perk}</p>
                   </div>
-                  <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#2B2933]">
-                    <span class="inline-flex border border-[var(--accent)] bg-[#060508] px-2 py-1 font-arcade-score text-[9px] text-[var(--accent)]">${badge}</span>
-                    <span class="font-arcade-score text-[9px] text-[#ACA2AB]">${code}${suit}</span>
+                  <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#1F1C22]">
+                    <span class="inline-flex border border-[var(--accent)] bg-[#040405] px-2 py-1 font-arcade-score text-[9px] text-[var(--accent)]">${badge}</span>
+                    <span class="font-arcade-score text-[9px] text-[#8E8891]">${code}${suit}</span>
                   </div>
                 </div>
               </button>
@@ -2613,12 +2613,12 @@
         const buttons = document.querySelectorAll('.filter-btn');
         buttons.forEach((btn) => {
           btn.classList.remove('border-[var(--accent-solid)]', 'bg-[var(--accent-solid)]', 'text-[var(--accent-fg)]');
-          btn.classList.add('border-[#5E5B66]', 'bg-[#111114]', 'text-[#A8A6AE]');
+          btn.classList.add('border-[#46404D]', 'bg-[#0A0A0D]', 'text-[#8E8891]');
         });
 
         const activeBtn = document.getElementById('btn-' + category);
         if (activeBtn) {
-          activeBtn.classList.remove('border-[#5E5B66]', 'bg-[#111114]', 'text-[#A8A6AE]');
+          activeBtn.classList.remove('border-[#46404D]', 'bg-[#0A0A0D]', 'text-[#8E8891]');
           activeBtn.classList.add('border-[var(--accent-solid)]', 'bg-[var(--accent-solid)]', 'text-[var(--accent-fg)]');
         }
 
@@ -2877,7 +2877,7 @@
         if (track) track.classList.toggle('is-paused', paused);
         if (statusEl) {
           statusEl.textContent = paused ? 'ROLL: PAUSED' : 'ROLL: RUNNING';
-          statusEl.style.color = paused ? 'var(--accent)' : '#A8A6AE';
+          statusEl.style.color = paused ? 'var(--accent)' : '#8E8891';
         }
         if (toggleBtn) {
           toggleBtn.textContent = manualRollPaused ? 'Resume Roll' : 'Pause Roll';
@@ -2896,8 +2896,8 @@
         if (stack) {
           if (!photos.length) {
             stack.innerHTML = `
-              <div class="rounded-[2px] border border-dashed border-[#5E5B66] bg-[#111114] h-full flex flex-col items-center justify-center p-6 text-center">
-                <p class="font-display text-lg font-bold text-[#F2F0EB]">No photos in gallery yet.</p>
+              <div class="rounded-[2px] border border-dashed border-[#46404D] bg-[#0A0A0D] h-full flex flex-col items-center justify-center p-6 text-center">
+                <p class="font-display text-lg font-bold text-[#CFC9C2]">No photos in gallery yet.</p>
                 <a href="admin.html#gallery" class="mt-3 rounded-[2px] border border-[var(--accent)] px-4 py-2 font-mono text-xs text-[var(--accent)]">Open CMS Editor</a>
               </div>
             `;
@@ -2910,13 +2910,13 @@
               return `
                 <div class="album-card" data-photo-index="${idx}">
                   <img src="${src}" alt="${alt}" draggable="false" class="noir-photo h-full w-full object-cover pointer-events-none" loading="eager" />
-                  <span class="absolute top-3 left-3 rounded-[2px] bg-[#070709]/90 border border-[#5E5B66] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#F2F0EB]">
+                  <span class="absolute top-3 left-3 rounded-[2px] bg-[#040405]/90 border border-[#46404D] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#CFC9C2]">
                     ${frameNo}
                   </span>
-                  <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#070709] via-[#070709]/85 to-transparent px-5 pb-4 pt-12 flex items-end justify-between gap-3">
+                  <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#040405] via-[#040405]/85 to-transparent px-5 pb-4 pt-12 flex items-end justify-between gap-3">
                     <div>
-                      <p class="font-display text-lg font-bold text-[#F2F0EB] leading-tight">${caption}</p>
-                      <p class="font-mono text-[11px] text-[#A8A6AE] mt-1">DRAG SLEEVE OR TAP TO EXPAND</p>
+                      <p class="font-display text-lg font-bold text-[#CFC9C2] leading-tight">${caption}</p>
+                      <p class="font-mono text-[11px] text-[#8E8891] mt-1">DRAG SLEEVE OR TAP TO EXPAND</p>
                     </div>
                   </div>
                 </div>
@@ -2940,11 +2940,11 @@
               const caption = escHtml(photo.caption || photo.alt || `Frame ${frameNo}`);
               return `
                 <button type="button" class="film-frame ${origIdx === activeStackIdx ? 'is-active' : ''}" data-frame-index="${origIdx}" data-comic-pop="SNAP!" aria-label="Select frame ${frameNo}: ${caption}">
-                  <div class="relative h-24 w-full overflow-hidden border-b border-[#2B2933]">
+                  <div class="relative h-24 w-full overflow-hidden border-b border-[#1F1C22]">
                     <img src="${src}" alt="${alt}" draggable="false" class="noir-photo h-full w-full object-cover pointer-events-none" loading="lazy" />
-                    <span class="absolute top-1.5 left-1.5 rounded-[2px] bg-[#070709]/85 px-1.5 py-0.5 font-mono text-[10px] text-[#F2F0EB]">${frameNo}</span>
+                    <span class="absolute top-1.5 left-1.5 rounded-[2px] bg-[#040405]/85 px-1.5 py-0.5 font-mono text-[10px] text-[#CFC9C2]">${frameNo}</span>
                   </div>
-                  <p class="truncate px-2.5 py-1.5 font-mono text-[11px] text-[#F2F0EB]">${caption}</p>
+                  <p class="truncate px-2.5 py-1.5 font-mono text-[11px] text-[#CFC9C2]">${caption}</p>
                 </button>
               `;
             }).join('');
@@ -3285,7 +3285,7 @@
     const wipe = document.createElement('div');
     wipe.id = 'stageWipeOverlay';
     wipe.setAttribute('aria-hidden', 'true');
-    wipe.innerHTML = '<div class="text-center px-6"><p class="font-arcade-score text-[10px] sm:text-xs uppercase text-[var(--accent)] mb-3">✦ LOADING TRACK ✦</p><p id="stageWipeLabel" class="font-display text-3xl sm:text-5xl font-extrabold text-[#EAE3D9] duotone-title">STAGE 01 // BIO</p><div class="stage-wipe-bar" aria-hidden="true"><div class="stage-wipe-bar-fill"></div></div></div>';
+    wipe.innerHTML = '<div class="text-center px-6"><p class="font-arcade-score text-[10px] sm:text-xs uppercase text-[var(--accent)] mb-3">✦ LOADING TRACK ✦</p><p id="stageWipeLabel" class="font-display text-3xl sm:text-5xl font-extrabold text-[#CFC9C2] duotone-title">STAGE 01 // BIO</p><div class="stage-wipe-bar" aria-hidden="true"><div class="stage-wipe-bar-fill"></div></div></div>';
     document.body.appendChild(wipe);
   }
 

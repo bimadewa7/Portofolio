@@ -29,15 +29,15 @@
             mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
-            background: '#060508',
-            surface: '#0F0D12',
-            plum: '#180E1B',
-            foreground: '#EAE3D9',
-            primary: { DEFAULT: '#EAE3D9', foreground: '#060508' },
-            secondary: { DEFAULT: '#180E1B', foreground: '#EAE3D9' },
-            muted: { DEFAULT: '#ACA2AB', foreground: '#ACA2AB' },
-            accent: { DEFAULT: '#E83B4A', foreground: '#FFFFFF' },
-            border: '#2A222E',
+            background: '#040405',
+            surface: '#0A0A0D',
+            plum: '#110B0E',
+            foreground: '#CFC9C2',
+            primary: { DEFAULT: '#CFC9C2', foreground: '#040405' },
+            secondary: { DEFAULT: '#110B0E', foreground: '#CFC9C2' },
+            muted: { DEFAULT: '#8E8891', foreground: '#8E8891' },
+            accent: { DEFAULT: '#D94654', foreground: '#FFFFFF' },
+            border: '#1F1C22',
           }
         }
       }
@@ -45,7 +45,7 @@
   </script>
 </head>
 
-<body class="min-h-[100dvh] flex flex-col bg-[#070709] font-sans text-[#F2F0EB] antialiased">
+<body class="min-h-[100dvh] flex flex-col bg-[#040405] font-sans text-[#CFC9C2] antialiased">
 
   <!-- ================= TRACKLIST HEADER ================= -->
   <header id="siteHeader" class="sticky top-0 z-50">
@@ -55,7 +55,7 @@
         <span class="brand-seal-logo" aria-hidden="true">
           <span class="brand-seal-char">玄</span>
         </span>
-        <span data-cms="profile.name" class="font-display text-base sm:text-lg text-[#F2F0EB] font-bold tracking-tight">Bima Arya Dewa</span>
+        <span data-cms="profile.name" class="font-display text-base sm:text-lg text-[#CFC9C2] font-bold tracking-tight">Bima Arya Dewa</span>
       </a>
 
       <nav class="hidden items-center gap-6 lg:flex" aria-label="Main navigation">
@@ -73,7 +73,7 @@
         </a>
 
         <button id="menuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer"
-          class="inline-flex min-h-[44px] items-center gap-2 rounded-[2px] border border-[#5E5B66] bg-[#111114] px-3.5 text-xs font-mono font-semibold uppercase tracking-wider text-[#F2F0EB] hover:border-[#F2F0EB] lg:hidden">
+          class="inline-flex min-h-[44px] items-center gap-2 rounded-[2px] border border-[#46404D] bg-[#0A0A0D] px-3.5 text-xs font-mono font-semibold uppercase tracking-wider text-[#CFC9C2] hover:border-[#CFC9C2] lg:hidden">
           <span>Menu</span>
           <svg id="hamburgerIcon" class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -86,13 +86,13 @@
     </div>
 
     <div id="mobileDrawer" data-open="false"
-      class="overflow-hidden border-t border-[#2B2933] bg-[#070709] transition-all duration-300 max-h-0 opacity-0 lg:hidden">
+      class="overflow-hidden border-t border-[#1F1C22] bg-[#040405] transition-all duration-300 max-h-0 opacity-0 lg:hidden">
       <nav class="mx-auto flex max-w-6xl flex-col gap-1.5 px-5 py-4" aria-label="Mobile navigation">
-        <a href="bio.html" class="min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base text-[#A8A6AE] transition-colors hover:bg-[#111114] hover:text-[#F2F0EB]">01 Bio</a>
-        <a href="expertise.html" class="min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base text-[#A8A6AE] transition-colors hover:bg-[#111114] hover:text-[#F2F0EB]">02 Expertise</a>
-        <a href="achievements.html" class="min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base font-semibold bg-[#17131D] text-[#F2F0EB] border border-[#2B2933]">03 Track Record</a>
-        <a href="gallery.html" class="min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base text-[#A8A6AE] transition-colors hover:bg-[#111114] hover:text-[#F2F0EB]">04 Gallery</a>
-        <a href="contact.html" class="min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base text-[#A8A6AE] transition-colors hover:bg-[#111114] hover:text-[#F2F0EB]">05 Contact</a>
+        <a href="bio.html" class="min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base text-[#8E8891] transition-colors hover:bg-[#0A0A0D] hover:text-[#CFC9C2]">01 Bio</a>
+        <a href="expertise.html" class="min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base text-[#8E8891] transition-colors hover:bg-[#0A0A0D] hover:text-[#CFC9C2]">02 Expertise</a>
+        <a href="achievements.html" class="min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base font-semibold bg-[#110B0E] text-[#CFC9C2] border border-[#1F1C22]">03 Track Record</a>
+        <a href="gallery.html" class="min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base text-[#8E8891] transition-colors hover:bg-[#0A0A0D] hover:text-[#CFC9C2]">04 Gallery</a>
+        <a href="contact.html" class="min-h-[44px] flex items-center rounded-[2px] px-3 py-2.5 text-base text-[#8E8891] transition-colors hover:bg-[#0A0A0D] hover:text-[#CFC9C2]">05 Contact</a>
         <div class="pt-2">
           <a href="contact.html" class="mobile-cta min-h-[44px] flex items-center justify-center rounded-[2px] bg-[var(--accent-solid)] px-4 py-3 text-center text-sm font-semibold text-[var(--accent-fg)]">Send a Message</a>
         </div>
@@ -105,13 +105,13 @@
     <section class="mx-auto max-w-6xl px-5 pt-12 pb-24 relative z-10">
 
       <!-- Top Header + Category Filters -->
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#2B2933] pb-7">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#1F1C22] pb-7">
         <div class="max-w-2xl">
           <p class="eyebrow font-mono text-xs uppercase">✦ Side A // 03 // Relic Draft</p>
-          <h1 class="duotone-title mt-3 font-display text-4xl sm:text-5xl font-extrabold text-[#F2F0EB]">
+          <h1 class="duotone-title mt-3 font-display text-4xl sm:text-5xl font-extrabold text-[#CFC9C2]">
             Achievements &amp; Track Record
           </h1>
-          <p class="mt-3 text-sm sm:text-base leading-relaxed text-[#A8A6AE]">
+          <p class="mt-3 text-sm sm:text-base leading-relaxed text-[#8E8891]">
             3 relic cards are dealt at a time. Reroll for a fresh draw, open Collection to browse every record, or click any card to inspect full details.
           </p>
         </div>
@@ -122,11 +122,11 @@
             All
           </button>
           <button type="button" onclick="setFilter('Competition')" id="btn-Competition"
-            class="filter-btn min-h-[44px] rounded-none border border-[#5E5B66] bg-[#111114] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#A8A6AE] hover:text-[#F2F0EB]">
+            class="filter-btn min-h-[44px] rounded-none border border-[#46404D] bg-[#0A0A0D] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#8E8891] hover:text-[#CFC9C2]">
             Competitions
           </button>
           <button type="button" onclick="setFilter('Training')" id="btn-Training"
-            class="filter-btn min-h-[44px] rounded-none border border-[#5E5B66] bg-[#111114] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#A8A6AE] hover:text-[#F2F0EB]">
+            class="filter-btn min-h-[44px] rounded-none border border-[#46404D] bg-[#0A0A0D] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#8E8891] hover:text-[#CFC9C2]">
             Trainings
           </button>
         </div>
@@ -136,9 +136,9 @@
       <div id="rogueDraftTable" class="rogue-table mt-8 p-5 sm:p-8">
 
         <!-- Top Status Bar -->
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-7 pb-4 border-b border-[#2B2933]">
-          <span class="font-arcade-score text-[10px] sm:text-xs text-[var(--accent)]"><span class="inline-flex items-center gap-2"><span class="font-gothic text-base sm:text-lg tracking-normal text-[#EAE3D9]" aria-hidden="true">✦</span><span>CHOOSE A RELIC</span></span></span>
-          <span id="rogueDeckStatus" class="font-arcade-score text-[9px] sm:text-[10px] text-[#EAE3D9]">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-7 pb-4 border-b border-[#1F1C22]">
+          <span class="font-arcade-score text-[10px] sm:text-xs text-[var(--accent)]"><span class="inline-flex items-center gap-2"><span class="font-gothic text-base sm:text-lg tracking-normal text-[#CFC9C2]" aria-hidden="true">✦</span><span>CHOOSE A RELIC</span></span></span>
+          <span id="rogueDeckStatus" class="font-arcade-score text-[9px] sm:text-[10px] text-[#CFC9C2]">
             SHOWING 03 / 05 CARDS
           </span>
         </div>
@@ -147,49 +147,49 @@
         <div id="rogueCardHand" data-cms-list="achievements.items"
           class="mx-auto max-w-4xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 justify-items-center">
           <button type="button" class="poker-card" data-rarity="legendary" data-card-id="item-1" data-comic-pop="INSPECT!" onclick="openAchievementModal('item-1')">
-            <div class="flex items-center justify-between gap-2 border-b border-[#2B2933] pb-2">
+            <div class="flex items-center justify-between gap-2 border-b border-[#1F1C22] pb-2">
               <span class="font-arcade-score text-xs text-[var(--accent)]">01</span>
               <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--accent)]">LEGENDARY</span>
             </div>
             <div class="poker-art-stage my-2.5 h-32 w-full" data-rarity="legendary">
               <svg class="poker-art-icon size-20" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true">
-                <rect x="6" y="3" width="12" height="2" fill="#F59E0B" />
-                <rect x="4" y="5" width="2" height="5" fill="#F05252" />
-                <rect x="18" y="5" width="2" height="5" fill="#F05252" />
-                <rect x="6" y="5" width="12" height="6" fill="#B81D24" />
-                <rect x="8" y="6" width="8" height="3" fill="#F05252" />
-                <rect x="7" y="11" width="10" height="2" fill="#B81D24" />
-                <rect x="10" y="13" width="4" height="4" fill="#F59E0B" />
-                <rect x="8" y="17" width="8" height="2" fill="#F59E0B" />
-                <rect x="6" y="19" width="12" height="2" fill="#F2F0EB" />
+                <rect x="6" y="3" width="12" height="2" fill="#B5893D" />
+                <rect x="4" y="5" width="2" height="5" fill="#D94654" />
+                <rect x="18" y="5" width="2" height="5" fill="#D94654" />
+                <rect x="6" y="5" width="12" height="6" fill="#5C0A12" />
+                <rect x="8" y="6" width="8" height="3" fill="#D94654" />
+                <rect x="7" y="11" width="10" height="2" fill="#5C0A12" />
+                <rect x="10" y="13" width="4" height="4" fill="#B5893D" />
+                <rect x="8" y="17" width="8" height="2" fill="#B5893D" />
+                <rect x="6" y="19" width="12" height="2" fill="#CFC9C2" />
               </svg>
             </div>
             <div class="flex-1 flex flex-col justify-between gap-2 min-w-0">
               <div class="min-w-0">
-                <h2 class="font-display text-sm font-bold text-[#F2F0EB] leading-snug line-clamp-2">
+                <h2 class="font-display text-sm font-bold text-[#CFC9C2] leading-snug line-clamp-2">
                   National Youth Accounting Competition “ACCOUNTANT 2026”
                 </h2>
-                <p class="mt-1 font-mono text-[10px] uppercase tracking-wider text-[#A8A6AE]">
+                <p class="mt-1 font-mono text-[10px] uppercase tracking-wider text-[#8E8891]">
                   + National Finalist Buff
                 </p>
               </div>
-              <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#2B2933]">
-                <span class="inline-flex border border-[var(--accent)] bg-[#070709] px-2 py-1 font-arcade-score text-[9px] text-[var(--accent)]">Finalist</span>
-                <span class="font-arcade-score text-[9px] text-[#A8A6AE]">01♠</span>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#1F1C22]">
+                <span class="inline-flex border border-[var(--accent)] bg-[#040405] px-2 py-1 font-arcade-score text-[9px] text-[var(--accent)]">Finalist</span>
+                <span class="font-arcade-score text-[9px] text-[#8E8891]">01♠</span>
               </div>
             </div>
           </button>
         </div>
 
         <!-- Reroll & Collection Controls Below Cards -->
-        <div class="mt-8 pt-6 border-t border-[#2A222E] flex flex-col items-center gap-3">
+        <div class="mt-8 pt-6 border-t border-[#1F1C22] flex flex-col items-center gap-3">
           <div class="flex flex-wrap items-center justify-center gap-3">
             <button type="button" id="rogueRerollBtn" onclick="rerollAchievementCards()" data-comic-pop="REROLL!"
               class="btn-arcade min-h-[44px] bg-[var(--accent-solid)] px-6 py-3 font-arcade-score text-[10px] sm:text-xs uppercase text-[var(--accent-fg)]">
               Reroll 3 Cards [R]
             </button>
             <button type="button" id="rogueCollectionBtn" onclick="openCollectionModal()" data-comic-pop="COLLECTION!"
-              class="btn-arcade-secondary min-h-[44px] inline-flex items-center justify-center gap-2.5 border-2 border-[#63546A] bg-[#0F0D12] px-5 py-3 font-arcade-score text-[10px] sm:text-xs uppercase text-[#EAE3D9] hover:border-[#EAE3D9] hover:bg-[#180E1B]">
+              class="btn-arcade-secondary min-h-[44px] inline-flex items-center justify-center gap-2.5 border-2 border-[#46404D] bg-[#0A0A0D] px-5 py-3 font-arcade-score text-[10px] sm:text-xs uppercase text-[#CFC9C2] hover:border-[#CFC9C2] hover:bg-[#110B0E]">
               <svg class="size-4 shrink-0 text-[var(--accent-alt)]" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                 <rect x="1" y="1" width="6" height="6" />
                 <rect x="9" y="1" width="6" height="6" />
@@ -197,10 +197,10 @@
                 <rect x="9" y="9" width="6" height="6" />
               </svg>
               <span>Collection</span>
-              <span id="rogueCollectionBadge" class="border border-[var(--accent)] bg-[#060508] px-1.5 py-0.5 text-[9px] text-[var(--accent)]">05</span>
+              <span id="rogueCollectionBadge" class="border border-[var(--accent)] bg-[#040405] px-1.5 py-0.5 text-[9px] text-[var(--accent)]">05</span>
             </button>
           </div>
-          <p class="font-mono text-[11px] uppercase tracking-widest text-[#ACA2AB]">
+          <p class="font-mono text-[11px] uppercase tracking-widest text-[#8E8891]">
             Press [C] to open full relic archive
           </p>
         </div>
@@ -213,10 +213,10 @@
           <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--accent-alt)]">
             Bonus Card // Open Challenger
           </p>
-          <h2 class="mt-2 font-display text-2xl text-[#F2F0EB] font-bold">
+          <h2 class="mt-2 font-display text-2xl text-[#CFC9C2] font-bold">
             <span data-cms="achievements.internship.title">Internship experience</span>
           </h2>
-          <p data-cms="achievements.internship.description" class="mt-2.5 text-sm sm:text-base text-[#D8D6D0] leading-relaxed">
+          <p data-cms="achievements.internship.description" class="mt-2.5 text-sm sm:text-base text-[#B8B2AC] leading-relaxed">
             No internship completed yet. Currently seeking a placement in finance, accounting operations, or data reconciliation, ideally with an organization focused on sustainability and social impact.
           </p>
         </div>
@@ -230,17 +230,17 @@
 
     <!-- ================= ARCANA RELIC COLLECTION MODAL ================= -->
     <div id="collectionModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="collectionModalTitle"
-      class="fixed inset-0 z-[9990] flex items-center justify-center bg-[#060508]/95 p-3 sm:p-5" onclick="closeCollectionModal()">
+      class="fixed inset-0 z-[9990] flex items-center justify-center bg-[#040405]/95 p-3 sm:p-5" onclick="closeCollectionModal()">
       <div class="collection-modal-panel w-full max-w-5xl max-h-[90dvh] flex flex-col overflow-hidden" onclick="event.stopPropagation()">
 
         <!-- Collection Header HUD -->
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#2A222E] bg-[var(--bg-plum)] px-4 sm:px-6 py-3.5 shrink-0">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#1F1C22] bg-[var(--bg-plum)] px-4 sm:px-6 py-3.5 shrink-0">
           <div class="flex flex-wrap items-center gap-3 min-w-0">
-            <h2 id="collectionModalTitle" class="font-display text-lg sm:text-xl font-extrabold text-[#EAE3D9] flex items-center gap-2">
+            <h2 id="collectionModalTitle" class="font-display text-lg sm:text-xl font-extrabold text-[#CFC9C2] flex items-center gap-2">
               <span class="font-gothic text-xl text-[var(--accent)]" aria-hidden="true">✦</span>
               <span>Relic Collection</span>
             </h2>
-            <span id="collectionCountLabel" class="font-arcade-score text-[9px] sm:text-[10px] text-[var(--accent-alt)] border border-[#63546A] bg-[#060508] px-2.5 py-1">
+            <span id="collectionCountLabel" class="font-arcade-score text-[9px] sm:text-[10px] text-[var(--accent-alt)] border border-[#46404D] bg-[#040405] px-2.5 py-1">
               05 RELICS
             </span>
           </div>
@@ -252,46 +252,46 @@
                 All
               </button>
               <button type="button" onclick="setCollectionFilter('Competition')" data-col-filter="Competition"
-                class="col-filter-btn min-h-[44px] border border-[#63546A] bg-[#0F0D12] px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#ACA2AB] hover:text-[#EAE3D9]">
+                class="col-filter-btn min-h-[44px] border border-[#46404D] bg-[#0A0A0D] px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#8E8891] hover:text-[#CFC9C2]">
                 Competitions
               </button>
               <button type="button" onclick="setCollectionFilter('Training')" data-col-filter="Training"
-                class="col-filter-btn min-h-[44px] border border-[#63546A] bg-[#0F0D12] px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#ACA2AB] hover:text-[#EAE3D9]">
+                class="col-filter-btn min-h-[44px] border border-[#46404D] bg-[#0A0A0D] px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#8E8891] hover:text-[#CFC9C2]">
                 Trainings
               </button>
             </div>
             <button type="button" aria-label="Close relic collection" onclick="closeCollectionModal()"
-              class="grid size-11 shrink-0 place-items-center border-2 border-[#63546A] bg-[#060508] text-[#EAE3D9] hover:border-[var(--accent)]">
+              class="grid size-11 shrink-0 place-items-center border-2 border-[#46404D] bg-[#040405] text-[#CFC9C2] hover:border-[var(--accent)]">
               <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
           </div>
         </div>
 
         <!-- Mobile Filter Bar -->
-        <div class="flex sm:hidden flex-wrap items-center gap-1.5 border-b border-[#2A222E] bg-[#0B090E] px-4 py-2.5 shrink-0" role="group" aria-label="Filter collection mobile">
+        <div class="flex sm:hidden flex-wrap items-center gap-1.5 border-b border-[#1F1C22] bg-[#060608] px-4 py-2.5 shrink-0" role="group" aria-label="Filter collection mobile">
           <button type="button" onclick="setCollectionFilter('All')" data-col-filter="All"
             class="col-filter-btn min-h-[44px] border border-[var(--accent-solid)] bg-[var(--accent-solid)] px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-fg)]">
             All
           </button>
           <button type="button" onclick="setCollectionFilter('Competition')" data-col-filter="Competition"
-            class="col-filter-btn min-h-[44px] border border-[#63546A] bg-[#0F0D12] px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#ACA2AB]">
+            class="col-filter-btn min-h-[44px] border border-[#46404D] bg-[#0A0A0D] px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#8E8891]">
             Competitions
           </button>
           <button type="button" onclick="setCollectionFilter('Training')" data-col-filter="Training"
-            class="col-filter-btn min-h-[44px] border border-[#63546A] bg-[#0F0D12] px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#ACA2AB]">
+            class="col-filter-btn min-h-[44px] border border-[#46404D] bg-[#0A0A0D] px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#8E8891]">
             Trainings
           </button>
         </div>
 
         <!-- Scrollable 5-Column Arcana Tarot Compendium Grid -->
-        <div class="flex-1 overflow-y-auto p-4 sm:p-6 bg-[#08060B]">
+        <div class="flex-1 overflow-y-auto p-4 sm:p-6 bg-[#060608]">
           <div id="collectionGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4" aria-label="All achievement relics">
             <!-- Populated dynamically by music-player.js -->
           </div>
         </div>
 
         <!-- Collection Footer Legend -->
-        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#2A222E] bg-[#0B090E] px-4 sm:px-6 py-3 shrink-0 font-mono text-[11px] text-[#ACA2AB]">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#1F1C22] bg-[#060608] px-4 sm:px-6 py-3 shrink-0 font-mono text-[11px] text-[#8E8891]">
           <span class="inline-flex items-center gap-2">
             <span class="inline-block size-2.5 border border-[var(--accent-alt)] bg-[var(--accent-alt-solid)]" aria-hidden="true"></span>
             <span>Highlighted border = currently dealt in 3-card hand</span>
@@ -304,20 +304,20 @@
 
     <!-- ================= POP-UP CARD INSPECTOR MODAL ================= -->
     <div id="achievementModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalCardTitle"
-      class="fixed inset-0 z-[9999] flex items-center justify-center bg-[#070709]/95 p-4" onclick="closeAchievementModal()">
+      class="fixed inset-0 z-[9999] flex items-center justify-center bg-[#040405]/95 p-4" onclick="closeAchievementModal()">
       <div class="rogue-modal-panel w-full max-w-3xl max-h-[90dvh] overflow-y-auto" onclick="event.stopPropagation()">
 
         <!-- Top Modal HUD -->
-        <div class="flex items-center justify-between gap-3 border-b border-[#2B2933] bg-[var(--bg-plum)] px-5 sm:px-7 py-3.5">
+        <div class="flex items-center justify-between gap-3 border-b border-[#1F1C22] bg-[var(--bg-plum)] px-5 sm:px-7 py-3.5">
           <div class="flex flex-wrap items-center gap-2.5">
             <span id="modalCardCode" class="font-arcade-score text-[10px] sm:text-xs text-[var(--accent)]">CARD 01</span>
-            <span class="font-mono text-xs text-[#5E5B66]">//</span>
+            <span class="font-mono text-xs text-[#46404D]">//</span>
             <span id="modalCardRarity" class="font-mono text-xs font-bold uppercase tracking-widest text-[var(--accent-alt)]">LEGENDARY</span>
-            <span class="font-mono text-xs text-[#5E5B66]">//</span>
-            <span id="modalCardCategory" class="font-mono text-xs uppercase tracking-wider text-[#A8A6AE]">Competition</span>
+            <span class="font-mono text-xs text-[#46404D]">//</span>
+            <span id="modalCardCategory" class="font-mono text-xs uppercase tracking-wider text-[#8E8891]">Competition</span>
           </div>
           <button type="button" aria-label="Close card inspector" onclick="closeAchievementModal()"
-            class="grid size-11 shrink-0 place-items-center border-2 border-[#5E5B66] bg-[#070709] text-[#F2F0EB] hover:border-[var(--accent)]">
+            class="grid size-11 shrink-0 place-items-center border-2 border-[#46404D] bg-[#040405] text-[#CFC9C2] hover:border-[var(--accent)]">
             <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
         </div>
@@ -327,15 +327,15 @@
           <div class="space-y-4">
             <div id="modalCardArt" class="poker-art-stage w-full aspect-[4/3] md:aspect-[5/6]" data-rarity="legendary">
               <svg class="poker-art-icon size-28 sm:size-32" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true">
-                <rect x="6" y="3" width="12" height="2" fill="#F59E0B" />
-                <rect x="4" y="5" width="2" height="5" fill="#F05252" />
-                <rect x="18" y="5" width="2" height="5" fill="#F05252" />
-                <rect x="6" y="5" width="12" height="6" fill="#B81D24" />
-                <rect x="8" y="6" width="8" height="3" fill="#F05252" />
-                <rect x="7" y="11" width="10" height="2" fill="#B81D24" />
-                <rect x="10" y="13" width="4" height="4" fill="#F59E0B" />
-                <rect x="8" y="17" width="8" height="2" fill="#F59E0B" />
-                <rect x="6" y="19" width="12" height="2" fill="#F2F0EB" />
+                <rect x="6" y="3" width="12" height="2" fill="#B5893D" />
+                <rect x="4" y="5" width="2" height="5" fill="#D94654" />
+                <rect x="18" y="5" width="2" height="5" fill="#D94654" />
+                <rect x="6" y="5" width="12" height="6" fill="#5C0A12" />
+                <rect x="8" y="6" width="8" height="3" fill="#D94654" />
+                <rect x="7" y="11" width="10" height="2" fill="#5C0A12" />
+                <rect x="10" y="13" width="4" height="4" fill="#B5893D" />
+                <rect x="8" y="17" width="8" height="2" fill="#B5893D" />
+                <rect x="6" y="19" width="12" height="2" fill="#CFC9C2" />
               </svg>
             </div>
             <div class="flex items-center justify-between gap-3">
@@ -345,20 +345,20 @@
           </div>
 
           <div class="min-w-0 space-y-4">
-            <h2 id="modalCardTitle" class="font-display text-2xl sm:text-3xl font-extrabold text-[#F2F0EB] leading-snug">
+            <h2 id="modalCardTitle" class="font-display text-2xl sm:text-3xl font-extrabold text-[#CFC9C2] leading-snug">
               National Youth Accounting Competition “ACCOUNTANT 2026”
             </h2>
             <div class="grid gap-3">
-              <div class="border border-[#2B2933] bg-[#070709] p-3.5">
-                <p class="font-mono text-[10px] uppercase tracking-widest text-[#A8A6AE]">ORGANIZER</p>
-                <p id="modalCardOrganizer" class="mt-1 text-sm font-medium text-[#F2F0EB]">Ikatan Akuntan Indonesia (IAI Muda Malang Raya)</p>
+              <div class="border border-[#1F1C22] bg-[#040405] p-3.5">
+                <p class="font-mono text-[10px] uppercase tracking-widest text-[#8E8891]">ORGANIZER</p>
+                <p id="modalCardOrganizer" class="mt-1 text-sm font-medium text-[#CFC9C2]">Ikatan Akuntan Indonesia (IAI Muda Malang Raya)</p>
               </div>
-              <div class="border border-[#2B2933] bg-[#070709] p-3.5">
-                <p class="font-mono text-[10px] uppercase tracking-widest text-[#A8A6AE]">PERIOD</p>
+              <div class="border border-[#1F1C22] bg-[#040405] p-3.5">
+                <p class="font-mono text-[10px] uppercase tracking-widest text-[#8E8891]">PERIOD</p>
                 <p id="modalCardPeriod" class="mt-1 font-mono text-xs text-[var(--accent)] font-semibold">January - February 2026</p>
               </div>
             </div>
-            <p id="modalCardDescription" class="text-sm sm:text-base leading-relaxed text-[#D8D6D0] pt-1">
+            <p id="modalCardDescription" class="text-sm sm:text-base leading-relaxed text-[#B8B2AC] pt-1">
               Selected as a national finalist after multiple qualifying rounds covering financial accounting theory, case analysis, and applied reporting under time pressure.
             </p>
             <a id="modalBonusCta" href="contact.html" onclick="closeAchievementModal()"
@@ -369,14 +369,14 @@
         </div>
 
         <!-- Modal Footer Controls -->
-        <div class="px-5 sm:px-7 py-4 border-t border-[#2B2933] bg-[#09090D] flex items-center justify-between gap-3">
+        <div class="px-5 sm:px-7 py-4 border-t border-[#1F1C22] bg-[#060608] flex items-center justify-between gap-3">
           <button type="button" onclick="stepAchievementModal(-1)" data-comic-pop="PREV!"
-            class="btn-arcade-secondary min-h-[44px] border border-[#5E5B66] bg-[#111114] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#F2F0EB]">
+            class="btn-arcade-secondary min-h-[44px] border border-[#46404D] bg-[#0A0A0D] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#CFC9C2]">
             Prev Card
           </button>
-          <span id="modalCardCounter" class="font-arcade-score text-[10px] text-[#A8A6AE]">01 / 05</span>
+          <span id="modalCardCounter" class="font-arcade-score text-[10px] text-[#8E8891]">01 / 05</span>
           <button type="button" onclick="stepAchievementModal(1)" data-comic-pop="NEXT!"
-            class="btn-arcade-secondary min-h-[44px] border border-[#5E5B66] bg-[#111114] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#F2F0EB]">
+            class="btn-arcade-secondary min-h-[44px] border border-[#46404D] bg-[#0A0A0D] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#CFC9C2]">
             Next Card
           </button>
         </div>
@@ -390,36 +390,36 @@
   <footer>
     <div class="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
       <div>
-        <p data-cms="profile.name" class="font-display text-2xl font-bold text-[#F2F0EB]">Bima Arya Dewa</p>
-        <p data-cms="profile.shortBio" class="mt-2 max-w-sm text-sm text-[#A8A6AE] leading-relaxed">
+        <p data-cms="profile.name" class="font-display text-2xl font-bold text-[#CFC9C2]">Bima Arya Dewa</p>
+        <p data-cms="profile.shortBio" class="mt-2 max-w-sm text-sm text-[#8E8891] leading-relaxed">
           Computerized Accounting Student, focused on accurate financial reporting, reconciliation, and ERP-supported data processing.
         </p>
       </div>
 
       <div class="space-y-3 text-sm">
         <p class="font-mono text-xs uppercase tracking-widest text-[var(--accent)] font-semibold">Contact</p>
-        <a data-cms-href="contact.phoneTel" href="tel:+6285111217733" class="flex items-center gap-2 text-[#A8A6AE] hover:text-[#F2F0EB] transition-colors">
+        <a data-cms-href="contact.phoneTel" href="tel:+6285111217733" class="flex items-center gap-2 text-[#8E8891] hover:text-[#CFC9C2] transition-colors">
           <span data-cms="contact.phone">0851-1121-7733</span>
         </a>
-        <a data-cms-href="contact.emailMailto" href="mailto:email.bimaaryadewa@gmail.com" class="flex items-center gap-2 text-[#A8A6AE] hover:text-[#F2F0EB] transition-colors break-all">
+        <a data-cms-href="contact.emailMailto" href="mailto:email.bimaaryadewa@gmail.com" class="flex items-center gap-2 text-[#8E8891] hover:text-[#CFC9C2] transition-colors break-all">
           <span data-cms="contact.email">email.bimaaryadewa@gmail.com</span>
         </a>
-        <p class="text-[#A8A6AE]"><span data-cms="contact.location">Semarang, Indonesia</span></p>
+        <p class="text-[#8E8891]"><span data-cms="contact.location">Semarang, Indonesia</span></p>
       </div>
 
       <div class="space-y-2.5 text-sm">
         <p class="font-mono text-xs uppercase tracking-widest text-[var(--accent)] font-semibold">Pages</p>
-        <a href="bio.html" class="block text-[#A8A6AE] hover:text-[#F2F0EB]">01 Bio</a>
-        <a href="expertise.html" class="block text-[#A8A6AE] hover:text-[#F2F0EB]">02 Expertise</a>
-        <a href="achievements.html" class="block text-[#A8A6AE] hover:text-[#F2F0EB]">03 Track Record</a>
-        <a href="gallery.html" class="block text-[#A8A6AE] hover:text-[#F2F0EB]">04 Gallery</a>
-        <a href="contact.html" class="block text-[#A8A6AE] hover:text-[#F2F0EB]">05 Contact</a>
-        <a href="admin.html" class="block font-mono text-xs text-[#A8A6AE] hover:text-[var(--accent)] pt-1">CMS Editor</a>
+        <a href="bio.html" class="block text-[#8E8891] hover:text-[#CFC9C2]">01 Bio</a>
+        <a href="expertise.html" class="block text-[#8E8891] hover:text-[#CFC9C2]">02 Expertise</a>
+        <a href="achievements.html" class="block text-[#8E8891] hover:text-[#CFC9C2]">03 Track Record</a>
+        <a href="gallery.html" class="block text-[#8E8891] hover:text-[#CFC9C2]">04 Gallery</a>
+        <a href="contact.html" class="block text-[#8E8891] hover:text-[#CFC9C2]">05 Contact</a>
+        <a href="admin.html" class="block font-mono text-xs text-[#8E8891] hover:text-[var(--accent)] pt-1">CMS Editor</a>
       </div>
     </div>
 
-    <div class="border-t border-[#2B2933]">
-      <p class="mx-auto max-w-6xl px-5 py-5 font-mono text-xs text-[#A8A6AE]">
+    <div class="border-t border-[#1F1C22]">
+      <p class="mx-auto max-w-6xl px-5 py-5 font-mono text-xs text-[#8E8891]">
         © <span id="year">2026</span> <span data-cms="profile.name">Bima Arya Dewa</span>. <span data-cms="site.footerNote">Curriculum vitae.</span>
       </p>
     </div>
