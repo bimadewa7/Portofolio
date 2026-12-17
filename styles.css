@@ -826,13 +826,6 @@ button:not(.poker-card):not(.dossier-card):not(.dossier-list-row):not(.arcana-ti
   transition: transform 0.28s var(--ease-editorial), box-shadow 0.28s var(--ease-editorial);
 }
 
-@media (hover: hover) {
-  .photo-hero-card:hover .dossier-photo-shell {
-    transform: rotate(-0.6deg) translate3d(0, -3px, 0);
-    box-shadow: 10px 10px 0 var(--accent-solid), -6px 7px 0 #1B1820;
-  }
-}
-
 .dossier-gaffer-tape {
   position: absolute;
   top: -11px;
@@ -907,16 +900,15 @@ button:not(.poker-card):not(.dossier-card):not(.dossier-list-row):not(.arcana-ti
   inset: 0;
   z-index: 15;
   pointer-events: none;
-  background-image: var(--film-grain-tile), var(--film-grain-tile);
-  background-size: 73px 73px, 127px 127px;
-  background-position: 0 0, 31px 47px;
-  background-repeat: repeat, repeat;
-  opacity: 1;
+  background-image: var(--film-grain-tile);
+  background-size: 96px 96px;
+  background-repeat: repeat;
+  opacity: 0.36;
   transition: opacity 0.55s var(--ease-editorial);
 }
 
 .bio-portrait-frame.is-color-active::after {
-  opacity: 0.62;
+  opacity: 0.18;
 }
 
 .zine-stamp {
@@ -1010,15 +1002,6 @@ button:not(.poker-card):not(.dossier-card):not(.dossier-list-row):not(.arcana-ti
     width: 132px;
     height: 132px;
     transform: rotate(180deg);
-  }
-}
-
-@media (hover: hover) {
-  .photo-hero-card:hover .emo-rose-bl {
-    transform: scale(1.03);
-  }
-  .photo-hero-card:hover .emo-rose-tr {
-    transform: rotate(180deg) scale(1.03);
   }
 }
 
