@@ -920,36 +920,6 @@ button:not(.poker-card):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame
   opacity: 0.62;
 }
 
-.bio-portrait-hint {
-  position: absolute;
-  bottom: 0.6rem;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 20;
-  pointer-events: none;
-  white-space: nowrap;
-  padding: 0.24rem 0.6rem;
-  background: rgba(4, 4, 5, 0.86);
-  border: 1px solid rgba(207, 201, 194, 0.28);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: #CFC9C2;
-  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
-}
-
-.bio-portrait-frame:hover .bio-portrait-hint {
-  border-color: var(--accent);
-  color: #E4DFD9;
-}
-
-.bio-portrait-frame.is-color-active .bio-portrait-hint {
-  border-color: rgba(217, 70, 84, 0.65);
-  color: var(--accent);
-}
-
 .zine-stamp {
   background: var(--bg-void);
   border: 1.5px solid var(--accent);

@@ -1613,7 +1613,6 @@
       portraitToggle._hasBleedHandler = true;
       const colorImg = document.getElementById('bioPortraitColor');
       const bwImg = document.getElementById('bioPortraitBw');
-      const hintEl = document.getElementById('bioPortraitHint');
       const railTextEl = document.getElementById('bioFilmRailText');
 
       const syncBwSrc = () => {
@@ -1670,9 +1669,6 @@
         isColor = !isColor;
         portraitToggle.setAttribute('aria-pressed', String(isColor));
         portraitToggle.classList.toggle('is-color-active', isColor);
-        if (hintEl) {
-          hintEl.textContent = isColor ? '❖ COLOR DEVELOPED' : '❖ TAP PHOTO // BLEED COLOR';
-        }
         if (railTextEl) {
           railTextEl.textContent = isColor ? 'NEG.05A ◈ COLOR' : 'NEG.05A ◈ MONO';
         }
