@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Ma+Shan+Zheng&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap');
 
-/* Alt-Rock Editorial Design System (Vinyl Liner Notes & Zine) */
+/* Scott Pilgrim Split-LP & Alt-Rock Editorial Design System */
 :root {
   --bg-void: #070709;
   --bg-surface: #111114;
@@ -12,7 +12,27 @@
   --accent: #F05252;
   --accent-solid: #B81D24;
   --accent-fg: #FFFFFF;
+  --accent-alt: #B794F4;
+  --accent-alt-solid: #6D28D9;
   --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root[data-theme="split-duotone"][data-side="b"] {
+  --bg-plum: #151021;
+  --accent: #B794F4;
+  --accent-solid: #6D28D9;
+  --accent-fg: #FFFFFF;
+  --accent-alt: #F05252;
+  --accent-alt-solid: #B81D24;
+}
+
+:root[data-theme="crimson"] {
+  --bg-plum: #17131D;
+  --accent: #F05252;
+  --accent-solid: #B81D24;
+  --accent-fg: #FFFFFF;
+  --accent-alt: #B794F4;
+  --accent-alt-solid: #6D28D9;
 }
 
 :root[data-theme="violet"] {
@@ -20,6 +40,8 @@
   --accent: #B794F4;
   --accent-solid: #6D28D9;
   --accent-fg: #FFFFFF;
+  --accent-alt: #F05252;
+  --accent-alt-solid: #B81D24;
 }
 
 :root[data-theme="noir"] {
@@ -27,6 +49,8 @@
   --accent: #F2F0EB;
   --accent-solid: #F2F0EB;
   --accent-fg: #070709;
+  --accent-alt: #A8A6AE;
+  --accent-alt-solid: #5E5B66;
 }
 
 html {
@@ -57,7 +81,7 @@ body::after {
   height: 100%;
   pointer-events: none;
   z-index: 999;
-  opacity: 0.038;
+  opacity: 0.036;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
   background-repeat: repeat;
 }
@@ -116,6 +140,44 @@ pre {
   font-weight: 600;
 }
 
+.duotone-title {
+  text-shadow: 2px 2px 0 var(--accent-alt-solid);
+}
+
+/* Comic Halftone Corner Dots */
+.halftone-corner-tr,
+.halftone-corner-bl {
+  position: fixed;
+  width: 340px;
+  height: 340px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.11;
+}
+
+.halftone-corner-tr {
+  top: 64px;
+  right: 0;
+  background-image: radial-gradient(var(--accent) 1.5px, transparent 1.5px);
+  background-size: 12px 12px;
+  -webkit-mask-image: radial-gradient(circle at top right, #000 0%, transparent 72%);
+  mask-image: radial-gradient(circle at top right, #000 0%, transparent 72%);
+}
+
+.halftone-corner-bl {
+  bottom: 0;
+  left: 0;
+  background-image: radial-gradient(var(--accent-alt) 1.5px, transparent 1.5px);
+  background-size: 12px 12px;
+  -webkit-mask-image: radial-gradient(circle at bottom left, #000 0%, transparent 72%);
+  mask-image: radial-gradient(circle at bottom left, #000 0%, transparent 72%);
+}
+
+.comic-fx-off .halftone-corner-tr,
+.comic-fx-off .halftone-corner-bl {
+  display: none;
+}
+
 /* Header & Tracklist Navigation */
 #siteHeader {
   background: rgba(7, 7, 9, 0.94);
@@ -171,7 +233,7 @@ a.nav-link.is-active::after {
 .reveal {
   opacity: 0;
   transform: translateY(10px);
-  transition: opacity 0.5s var(--ease-editorial), transform 0.5s var(--ease-editorial);
+  transition: opacity 0.45s var(--ease-editorial), transform 0.45s var(--ease-editorial);
   will-change: opacity, transform;
 }
 
@@ -184,6 +246,47 @@ a.nav-link.is-active::after {
   transition-delay: var(--delay);
 }
 
+/* Arcade Hard Shadows & Comic Panels (Scott Pilgrim Style) */
+.comic-panel {
+  border: 1.5px solid var(--border-interactive);
+  box-shadow: 5px 5px 0 var(--accent-alt-solid);
+}
+
+.comic-panel-primary {
+  border: 1.5px solid var(--border-interactive);
+  box-shadow: 5px 5px 0 var(--accent-solid);
+}
+
+.btn-arcade {
+  box-shadow: 4px 4px 0 var(--accent-alt-solid);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s ease, opacity 0.2s ease !important;
+}
+
+.btn-arcade:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--accent-alt-solid);
+}
+
+.btn-arcade:active {
+  transform: translate(3px, 3px) !important;
+  box-shadow: 1px 1px 0 var(--accent-alt-solid) !important;
+}
+
+.btn-arcade-secondary {
+  box-shadow: 4px 4px 0 var(--accent-solid);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.2s ease, background-color 0.2s ease !important;
+}
+
+.btn-arcade-secondary:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--accent-solid);
+}
+
+.btn-arcade-secondary:active {
+  transform: translate(3px, 3px) !important;
+  box-shadow: 1px 1px 0 var(--accent-solid) !important;
+}
+
 /* Zine & Ledger Surface Hover */
 .card-hover-effect {
   transition: border-color 0.2s ease, background-color 0.2s ease;
@@ -191,6 +294,68 @@ a.nav-link.is-active::after {
 
 .card-hover-effect:hover {
   border-color: var(--text-primary) !important;
+}
+
+/* Comic Pop Onomatopoeia Burst */
+.comic-pop-burst {
+  position: fixed;
+  z-index: 10050;
+  pointer-events: none;
+  padding: 0.25rem 0.65rem;
+  border: 2px solid #070709;
+  border-radius: 2px;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  background: var(--accent-solid);
+  box-shadow: 3px 3px 0 #070709;
+  animation: comicPopBurst 0.48s var(--ease-editorial) forwards;
+}
+
+.comic-pop-burst.is-alt {
+  background: var(--accent-alt-solid);
+}
+
+@keyframes comicPopBurst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -20%) scale(0.6) rotate(-8deg);
+  }
+  28% {
+    opacity: 1;
+    transform: translate(-50%, -95%) scale(1.08) rotate(-4deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -155%) scale(0.95) rotate(2deg);
+  }
+}
+
+/* Stage Wipe SPA Transition Overlay */
+#stageWipeOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-void);
+  border-top: 3px solid var(--accent);
+  border-bottom: 3px solid var(--accent-alt);
+  transform: translateX(-105%);
+  transition: transform 0.22s var(--ease-editorial);
+}
+
+#stageWipeOverlay.is-entering {
+  transform: translateX(0);
+}
+
+#stageWipeOverlay.is-exiting {
+  transform: translateX(105%);
 }
 
 /* Kinetic Zine Marquee (used once on Overview page) */
@@ -222,12 +387,13 @@ a.nav-link.is-active::after {
 /* Vinyl Sleeve Noir Photo Filter */
 .noir-photo {
   filter: grayscale(100%) contrast(1.08);
-  transition: filter 0.35s var(--ease-editorial), transform 0.5s var(--ease-editorial);
+  transition: filter 0.35s var(--ease-editorial), transform 0.45s var(--ease-editorial);
 }
 
 .group:hover .noir-photo,
 .group:focus-visible .noir-photo,
-.photo-hero-card:hover .noir-photo {
+.photo-hero-card:hover .noir-photo,
+.album-card.is-top .noir-photo {
   filter: grayscale(0%) contrast(1.04);
 }
 
@@ -240,7 +406,8 @@ a.nav-link.is-active::after {
 /* Editorial Corner Stamp */
 .zine-stamp {
   background: var(--bg-void);
-  border: 1px solid var(--accent);
+  border: 1.5px solid var(--accent);
+  box-shadow: 3px 3px 0 var(--accent-alt-solid);
   border-radius: 2px;
   transform: rotate(-2deg);
 }
@@ -248,14 +415,15 @@ a.nav-link.is-active::after {
 /* Concert Ticket Stub (Achievements) */
 .ticket-stub {
   position: relative;
-  border: 1px solid var(--border-subtle);
+  border: 1.5px solid var(--border-interactive);
+  box-shadow: 4px 4px 0 var(--accent-alt-solid);
   border-radius: 2px;
   background: var(--bg-surface);
   transition: border-color 0.2s ease;
 }
 
 .ticket-stub:hover {
-  border-color: var(--border-interactive);
+  border-color: var(--text-primary);
 }
 
 .ticket-stub-seam {
@@ -269,6 +437,136 @@ a.nav-link.is-active::after {
   }
 }
 
+/* Gallery: Swipeable Album Stack */
+.album-stack-stage {
+  position: relative;
+  width: 100%;
+  height: 390px;
+  touch-action: pan-y;
+}
+
+@media (min-width: 640px) {
+  .album-stack-stage {
+    height: 450px;
+  }
+}
+
+.album-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  border: 1.5px solid var(--border-interactive);
+  background: var(--bg-surface);
+  overflow: hidden;
+  transition: transform 0.38s var(--ease-editorial), opacity 0.3s ease, box-shadow 0.3s ease;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
+}
+
+.album-card.is-top {
+  z-index: 30;
+  cursor: grab;
+  border-color: var(--text-primary);
+  box-shadow: 6px 6px 0 var(--accent-solid);
+}
+
+.album-card.is-dragging {
+  cursor: grabbing;
+  transition: none !important;
+}
+
+.album-card.is-behind-1 {
+  z-index: 20;
+  transform: rotate(-3.2deg) translate(-10px, 8px) scale(0.96);
+  box-shadow: 4px 4px 0 var(--accent-alt-solid);
+  opacity: 0.86;
+  pointer-events: none;
+}
+
+.album-card.is-behind-2 {
+  z-index: 10;
+  transform: rotate(2.8deg) translate(12px, 14px) scale(0.92);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.album-card.is-hidden-back {
+  z-index: 0;
+  transform: scale(0.88);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Gallery: Looping 35mm Film Roll */
+.film-roll-shell {
+  border: 1.5px solid var(--border-interactive);
+  border-radius: 2px;
+  background: #0B0B0E;
+  box-shadow: 5px 5px 0 var(--accent-solid);
+  overflow: hidden;
+}
+
+.film-sprockets {
+  height: 16px;
+  background-color: #070709;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 10px,
+    #2B2933 10px 22px,
+    transparent 22px 32px
+  );
+  background-size: 32px 8px;
+  background-position: 0 center;
+  background-repeat: repeat-x;
+  border-top: 1px solid #2B2933;
+  border-bottom: 1px solid #2B2933;
+}
+
+.film-roll-viewport {
+  overflow: hidden;
+  padding: 0.85rem 0;
+  cursor: pointer;
+}
+
+.film-roll-track {
+  display: flex;
+  width: max-content;
+  gap: 0.85rem;
+  padding-left: 0.85rem;
+  animation: filmRollLoop 28s linear infinite;
+  will-change: transform;
+}
+
+.film-roll-track.is-paused {
+  animation-play-state: paused !important;
+}
+
+@keyframes filmRollLoop {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.film-frame {
+  width: 170px;
+  flex-shrink: 0;
+  border: 1.5px solid #2B2933;
+  border-radius: 2px;
+  background: #111114;
+  overflow: hidden;
+  text-align: left;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.film-frame:hover {
+  border-color: var(--text-primary);
+}
+
+.film-frame.is-active {
+  border-color: var(--accent);
+  box-shadow: 3px 3px 0 var(--accent-alt-solid);
+}
+
 /* EQ Studio Meter Bar */
 .eq-meter {
   height: 6px;
@@ -280,7 +578,7 @@ a.nav-link.is-active::after {
 .eq-meter-fill {
   height: 100%;
   border-radius: 2px;
-  background: var(--accent);
+  background: linear-gradient(90deg, var(--accent-solid) 0%, var(--accent) 60%, var(--accent-alt) 100%);
   transition: width 0.8s var(--ease-editorial);
 }
 
@@ -421,15 +719,21 @@ footer a:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .zine-marquee-track {
-    animation: none;
+  .zine-marquee-track,
+  .film-roll-track {
+    animation: none !important;
   }
   .reveal {
     opacity: 1;
     transform: none;
     transition: none;
   }
-  .noir-photo {
-    transition: none;
+  .noir-photo,
+  .album-card,
+  #stageWipeOverlay {
+    transition: none !important;
+  }
+  .comic-pop-burst {
+    display: none !important;
   }
 }

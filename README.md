@@ -26,10 +26,10 @@ Template portofolio statis (HTML + Tailwind CDN + Vanilla JS) dengan **CMS Edito
    - **Pendidikan & Statistik:** Angka statistik, institusi, dan daftar mata kuliah.
    - **Keahlian & Skills:** 4 domain keahlian, progress bar teknis, sertifikasi, dan bahasa.
    - **Prestasi & Pengalaman:** Timeline pencapaian & banner ketersediaan magang/kerja.
-   - **Galeri Foto:** Daftar foto bento grid + lightbox.
+   - **Galeri Foto:** Tumpukan album swipeable (loop) + roll film 35mm otomatis (berhenti saat ditekan). Mendukung upload gambar lokal (auto-compress WebP/JPEG) dan auto-convert link share Google Drive.
    - **Informasi Kontak:** Telepon, email (otomatis terhubung ke FormSubmit.co), dan lokasi.
-   - **Pemutar Musik:** Daftar MP3 untuk widget pemutar musik.
-   - **Tampilan & Situs:** Warna aksen tema (`--accent-moody`), catatan copyright footer, watermark kaligrafi (teks, stempel merah, opasitas, aktif/nonaktif), dan toggle widget musik.
+   - **Pemutar Musik:** Hybrid player mendukung file MP3 lokal, URL audio langsung, maupun link YouTube (nonstop lintas halaman).
+   - **Tampilan & Situs:** Theme Preset (Split-LP Duotone Crimson+Violet, Crimson, Violet, Noir), warna aksen, catatan footer, watermark kaligrafi, toggle efek komik Scott Pilgrim (button pop, stage wipe, halftone), dan toggle widget musik.
 
 5. **Simpan ke Website Anda**
    - Perubahan di `admin.html` otomatis tersimpan sebagai **Draft Preview** di browser (`localStorage`), sehingga Anda bisa klik **"Buka Website Preview"** untuk melihat hasilnya langsung.

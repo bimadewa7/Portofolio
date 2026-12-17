@@ -23,6 +23,20 @@
       .replace(/'/g, '&#39;');
   }
 
+  // Convert Google Drive share URLs into direct image URLs; keep local paths and data URLs intact
+  function normalizeImageUrl(url) {
+    if (!url || typeof url !== 'string') return url;
+    const trimmed = url.trim();
+    if (trimmed.startsWith('data:') || !trimmed.includes('drive.google.com')) return trimmed;
+    const fileMatch = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+    const idParamMatch = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+    const fileId = (fileMatch && fileMatch[1]) || (idParamMatch && idParamMatch[1]);
+    if (fileId) {
+      return `https://lh3.googleusercontent.com/d/${fileId}=w1600`;
+    }
+    return trimmed;
+  }
+
   // Helper to extract nested properties: getVal(obj, "profile.name")
   function getVal(obj, path) {
     if (!obj || !path) return undefined;
@@ -100,7 +114,7 @@
       const path = el.getAttribute('data-cms-src');
       const val = getVal(data, path);
       if (val !== undefined && val !== null) {
-        el.setAttribute('src', val);
+        el.setAttribute('src', normalizeImageUrl(val));
       }
     });
 
@@ -151,7 +165,7 @@
 
         return `
           <div class="reveal is-visible" style="--delay: ${delay}s">
-            <div class="h-full rounded-[2px] border border-[#2B2933] ${surfaceClass} p-6 sm:p-7 flex flex-col justify-between card-hover-effect">
+            <div class="comic-panel h-full rounded-[2px] ${surfaceClass} p-6 sm:p-7 flex flex-col justify-between card-hover-effect">
               <div>
                 <div class="flex items-baseline justify-between border-b border-[#2B2933] pb-4">
                   <span class="font-display text-3xl font-extrabold text-[var(--accent)]">${num}</span>
@@ -264,7 +278,7 @@
                 </div>
 
                 <div>
-                  <button type="button" id="btn-acc-${itemId}" onclick="toggleAccordion('${itemId}')" aria-expanded="${isFirst ? 'true' : 'false'}" aria-controls="content-${itemId}"
+                  <button type="button" id="btn-acc-${itemId}" data-comic-pop="OPEN!" onclick="toggleAccordion('${itemId}')" aria-expanded="${isFirst ? 'true' : 'false'}" aria-controls="content-${itemId}"
                     class="w-full min-h-[44px] p-5 sm:p-6 text-left flex items-start justify-between gap-4 hover:bg-[#17171C] transition-colors">
                     <div>
                       <h3 class="font-display text-xl leading-snug text-[#F2F0EB] font-bold">
@@ -291,32 +305,37 @@
       }
     }
 
-    // 7. Gallery Page: Darkroom Contact Sheet
-    const galleryContainer = document.querySelector('[data-cms-list="gallery.photos"]');
-    if (galleryContainer && Array.isArray(data.gallery)) {
-      window.photos = data.gallery;
-      galleryContainer.innerHTML = data.gallery.map((photo, index) => {
-        const delay = (0.05 + (index % 6) * 0.05).toFixed(2);
-        const frameNo = String(index + 1).padStart(2, '0') + 'A';
-        const src = escapeHtml(photo.src);
-        const alt = escapeHtml(photo.alt || photo.caption || '');
-        const caption = escapeHtml(photo.caption || photo.alt || 'View photo');
-
-        return `
-          <div class="reveal is-visible" style="--delay: ${delay}s">
-            <button type="button" onclick="openLightbox(${index})" class="card-hover-effect group relative block aspect-[4/3] w-full overflow-hidden rounded-[2px] border border-[#2B2933] bg-[#111114] text-left">
-              <img src="${src}" alt="${alt}" class="noir-photo h-full w-full object-cover" loading="lazy" />
-              <span class="absolute top-3 left-3 rounded-[2px] bg-[#070709]/85 border border-[#5E5B66] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#F2F0EB]">
-                ${frameNo}
-              </span>
-              <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#070709] via-[#070709]/80 to-transparent px-4 pb-3.5 pt-10 flex items-center justify-between gap-2">
-                <span class="text-sm font-semibold text-[#F2F0EB] truncate">${caption}</span>
-                <span class="font-mono text-[11px] text-[var(--accent)] shrink-0">OPEN</span>
-              </span>
-            </button>
-          </div>
-        `;
-      }).join('');
+    // 7. Gallery Page: Swipeable Album Stack + Looping 35mm Film Roll
+    if (Array.isArray(data.gallery)) {
+      const normalizedPhotos = data.gallery.map((photo) => ({
+        ...photo,
+        src: normalizeImageUrl(photo.src)
+      }));
+      window.photos = normalizedPhotos;
+      if (typeof window.renderGalleryExperience === 'function') {
+        window.renderGalleryExperience(normalizedPhotos);
+      } else {
+        const galleryContainer = document.querySelector('[data-cms-list="gallery.photos"]');
+        if (galleryContainer) {
+          const doubled = normalizedPhotos.concat(normalizedPhotos);
+          galleryContainer.innerHTML = doubled.map((photo, idx) => {
+            const origIdx = idx % normalizedPhotos.length;
+            const frameNo = String(origIdx + 1).padStart(2, '0') + 'A';
+            const src = escapeHtml(photo.src);
+            const alt = escapeHtml(photo.alt || photo.caption || '');
+            const caption = escapeHtml(photo.caption || photo.alt || 'Frame');
+            return `
+              <button type="button" class="film-frame ${origIdx === 0 ? 'is-active' : ''}" data-frame-index="${origIdx}">
+                <div class="relative h-24 w-full overflow-hidden border-b border-[#2B2933]">
+                  <img src="${src}" alt="${alt}" class="h-full w-full object-cover" loading="lazy" />
+                  <span class="absolute top-1.5 left-1.5 rounded-[2px] bg-[#070709]/85 px-1.5 py-0.5 font-mono text-[10px] text-[#F2F0EB]">${frameNo}</span>
+                </div>
+                <p class="truncate px-2.5 py-1.5 font-mono text-[11px] text-[#F2F0EB]">${caption}</p>
+              </button>
+            `;
+          }).join('');
+        }
+      }
     }
   }
 
@@ -388,25 +407,43 @@
       document.title = `${name} - ${role}`;
     }
 
-    // 2. Dynamic SVG Favicon from profile.monogram (sharp 2px style)
-    const monogram = escapeHtml(profile.monogram || 'Dv');
-    const faviconEl = document.querySelector('link[rel="icon"]');
-    if (faviconEl) {
-      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='6' fill='%23070709' stroke='%23F05252' stroke-width='5'/><text x='50%' y='55%' dominant-baseline='central' text-anchor='middle' fill='%23F2F0EB' font-family='sans-serif' font-size='44' font-weight='bold' letter-spacing='-1.5'>${monogram}</text></svg>`;
-      faviconEl.setAttribute('href', 'data:image/svg+xml,' + encodeURIComponent(svg));
-    }
+    // 2. Split-LP Side & Theme Preset + Optional Custom Accent Override
+    const isSideB = path.includes('gallery.html') || path.includes('contact.html');
+    const side = isSideB ? 'b' : 'a';
+    document.documentElement.setAttribute('data-side', side);
 
-    // 3. Theme Preset + Optional Custom Accent Override
-    const presetDefaults = { crimson: '#F05252', violet: '#B794F4', noir: '#F2F0EB' };
-    const preset = ['crimson', 'violet', 'noir'].includes(site.themePreset) ? site.themePreset : 'crimson';
+    const validPresets = ['split-duotone', 'crimson', 'violet', 'noir'];
+    const preset = validPresets.includes(site.themePreset) ? site.themePreset : 'split-duotone';
     document.documentElement.setAttribute('data-theme', preset);
-    if (site.accentColor && site.accentColor.toUpperCase() !== presetDefaults[preset]) {
+
+    const presetDefaults = {
+      'split-duotone': isSideB ? '#B794F4' : '#F05252',
+      crimson: '#F05252',
+      violet: '#B794F4',
+      noir: '#F2F0EB'
+    };
+    const isDefaultCrimsonCarryOver = preset === 'split-duotone' && isSideB && site.accentColor && site.accentColor.toUpperCase() === '#F05252';
+    if (site.accentColor && site.accentColor.toUpperCase() !== presetDefaults[preset] && !isDefaultCrimsonCarryOver) {
       document.documentElement.style.setProperty('--accent', site.accentColor);
     } else {
       document.documentElement.style.removeProperty('--accent');
     }
 
-    // 4. Watermark Controls (#ruanmeiWatermark)
+    // 3. Comic FX Toggle (Scott Pilgrim visual effects)
+    const comicFx = site.comicFxEnabled !== false;
+    window.CMS_COMIC_FX = comicFx;
+    document.documentElement.classList.toggle('comic-fx-off', !comicFx);
+
+    // 4. Dynamic SVG Favicon from profile.monogram (sharp 2px style matching Side A/B)
+    const monogram = escapeHtml(profile.monogram || 'Dv');
+    const faviconEl = document.querySelector('link[rel="icon"]');
+    if (faviconEl) {
+      const strokeHex = preset === 'noir' ? '#F2F0EB' : ((preset === 'violet' || (preset === 'split-duotone' && isSideB)) ? '#B794F4' : '#F05252');
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='6' fill='%23070709' stroke='${strokeHex}' stroke-width='5'/><text x='50%' y='55%' dominant-baseline='central' text-anchor='middle' fill='%23F2F0EB' font-family='sans-serif' font-size='44' font-weight='bold' letter-spacing='-1.5'>${monogram}</text></svg>`;
+      faviconEl.setAttribute('href', 'data:image/svg+xml,' + encodeURIComponent(svg));
+    }
+
+    // 5. Watermark Controls (#ruanmeiWatermark)
     const wm = document.getElementById('ruanmeiWatermark');
     if (wm) {
       if (site.watermarkEnabled === false) {
@@ -433,7 +470,7 @@
       }
     }
 
-    // 5. Music Widget Visibility (#musicBoxRoot)
+    // 6. Music Widget Visibility (#musicBoxRoot)
     const musicRoot = document.getElementById('musicBoxRoot');
     if (musicRoot) {
       musicRoot.style.display = site.musicEnabled === false ? 'none' : '';

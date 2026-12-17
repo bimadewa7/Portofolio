@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth" data-theme="split-duotone" data-side="b">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gallery - Bima Arya Dewa</title>
-  <meta name="description" content="Contact sheet of campus, competition, and project moments." />
+  <meta name="description" content="Swipeable album stack and looping 35mm film roll gallery." />
 
   <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='6' fill='%23070709' stroke='%23F05252' stroke-width='5'/><text x='50%' y='55%' dominant-baseline='central' text-anchor='middle' fill='%23F2F0EB' font-family='sans-serif' font-size='44' font-weight='bold' letter-spacing='-1.5'>Dv</text></svg>" />
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='6' fill='%23070709' stroke='%23B794F4' stroke-width='5'/><text x='50%' y='55%' dominant-baseline='central' text-anchor='middle' fill='%23F2F0EB' font-family='sans-serif' font-size='44' font-weight='bold' letter-spacing='-1.5'>Dv</text></svg>" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,12 +30,12 @@
           colors: {
             background: '#070709',
             surface: '#111114',
-            plum: '#17131D',
+            plum: '#151021',
             foreground: '#F2F0EB',
             primary: { DEFAULT: '#F2F0EB', foreground: '#070709' },
-            secondary: { DEFAULT: '#17131D', foreground: '#F2F0EB' },
+            secondary: { DEFAULT: '#151021', foreground: '#F2F0EB' },
             muted: { DEFAULT: '#A8A6AE', foreground: '#A8A6AE' },
-            accent: { DEFAULT: '#F05252', foreground: '#FFFFFF' },
+            accent: { DEFAULT: '#B794F4', foreground: '#FFFFFF' },
             border: '#2B2933',
           }
         }
@@ -67,7 +67,7 @@
 
       <div class="flex items-center gap-3 shrink-0">
         <a href="contact.html"
-          class="hidden sm:inline-flex min-h-[44px] items-center justify-center rounded-[2px] bg-[var(--accent-solid)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-fg)] whitespace-nowrap hover:opacity-90">
+          class="btn-arcade hidden sm:inline-flex min-h-[44px] items-center justify-center rounded-[2px] bg-[var(--accent-solid)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-fg)] whitespace-nowrap hover:opacity-95">
           Send a Message
         </a>
 
@@ -103,28 +103,88 @@
   <main id="pageMain" class="flex-1 relative overflow-hidden">
     <section class="mx-auto max-w-6xl px-5 pt-14 pb-24 relative z-10">
 
-      <!-- Left-Aligned Darkroom Contact Sheet Header -->
+      <!-- Left-Aligned Header -->
       <div class="max-w-3xl border-b border-[#2B2933] pb-8">
         <p class="eyebrow font-mono text-xs uppercase">Side B // 04</p>
-        <h1 class="mt-3 font-display text-4xl sm:text-6xl font-extrabold text-[#F2F0EB]">
-          Contact Sheet
+        <h1 class="duotone-title mt-3 font-display text-4xl sm:text-6xl font-extrabold text-[#F2F0EB]">
+          Album Stack &amp; 35mm Roll
         </h1>
         <p class="mt-4 text-base sm:text-lg leading-relaxed text-[#A8A6AE] max-w-2xl">
-          Moments from campus, study sessions, and competition days. Select any frame to inspect full color (arrow keys navigate, Esc closes).
+          Swipe or drag the top sleeve to cycle through the deck, or hold the 35mm film strip below to pause and pick any frame.
         </p>
       </div>
 
-      <!-- 6-Frame Contact Sheet Grid -->
-      <div class="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" data-cms-list="gallery.photos">
-        <div class="reveal" style="--delay: 0.05s">
-          <button type="button" onclick="openLightbox(0)" class="card-hover-effect group relative block aspect-[4/3] w-full overflow-hidden rounded-[2px] border border-[#2B2933] bg-[#111114] text-left">
-            <img src="images/photo-portrait.jpg" alt="Portrait of Bima Arya Dewa" class="noir-photo h-full w-full object-cover" loading="lazy" />
-            <span class="absolute top-3 left-3 rounded-[2px] bg-[#070709]/85 border border-[#5E5B66] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#F2F0EB]">01A</span>
-            <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#070709] via-[#070709]/80 to-transparent px-4 pb-3.5 pt-10 flex items-center justify-between gap-2">
-              <span class="text-sm font-semibold text-[#F2F0EB] truncate">Portrait</span>
-              <span class="font-mono text-[11px] text-[var(--accent)] shrink-0">OPEN</span>
+      <!-- Top Stage: Swipeable Album Stack + Sleeve Liner Notes -->
+      <div class="mt-10 grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+
+        <!-- Swipeable Album Deck -->
+        <div class="px-2 sm:px-4">
+          <div id="albumStack" class="album-stack-stage" aria-label="Swipeable photo album stack">
+            <!-- Populated dynamically by music-player.js / cms-loader.js -->
+          </div>
+        </div>
+
+        <!-- Active Sleeve Metadata & Controls -->
+        <div class="comic-panel rounded-[2px] bg-[var(--bg-plum)] p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div>
+            <div class="flex items-center justify-between border-b border-[#2B2933] pb-3">
+              <span class="font-mono text-xs uppercase tracking-widest text-[var(--accent)] font-semibold">NOW ON DECK</span>
+              <span id="albumCounter" class="font-mono text-xs font-semibold text-[#F2F0EB]">01A / 06</span>
+            </div>
+
+            <h2 id="albumCaption" class="mt-5 font-display text-2xl sm:text-3xl font-extrabold text-[#F2F0EB]">
+              Portrait
+            </h2>
+            <p id="albumAlt" class="mt-2.5 text-sm sm:text-base leading-relaxed text-[#A8A6AE]">
+              Drag or swipe the sleeve left or right to cycle infinitely through the stack.
+            </p>
+          </div>
+
+          <div class="space-y-3 border-t border-[#2B2933] pt-5">
+            <div class="flex items-center gap-3">
+              <button type="button" id="albumPrevBtn" data-comic-pop="PREV!"
+                class="btn-arcade-secondary min-h-[44px] flex-1 rounded-[2px] border border-[#5E5B66] bg-[#111114] px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#F2F0EB] hover:border-[#F2F0EB]">
+                Prev Sleeve
+              </button>
+              <button type="button" id="albumNextBtn" data-comic-pop="NEXT!"
+                class="btn-arcade-secondary min-h-[44px] flex-1 rounded-[2px] border border-[#5E5B66] bg-[#111114] px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#F2F0EB] hover:border-[#F2F0EB]">
+                Next Sleeve
+              </button>
+            </div>
+
+            <button type="button" id="albumInspectBtn" data-comic-pop="ZOOM!"
+              class="btn-arcade w-full min-h-[44px] rounded-[2px] bg-[var(--accent-solid)] px-5 py-3 text-sm font-semibold text-[var(--accent-fg)]">
+              Inspect Full Frame
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Stage: Looping 35mm Film Roll (Hold / Hover to Pause) -->
+      <div class="mt-12">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div class="flex items-center gap-3">
+            <span id="filmRollStatus" class="font-mono text-xs font-semibold uppercase tracking-widest text-[#A8A6AE]">
+              ROLL: RUNNING
             </span>
+            <span class="font-mono text-xs text-[#A8A6AE]">Hold or hover film strip to pause</span>
+          </div>
+
+          <button type="button" id="filmRollToggleBtn" aria-pressed="false" data-comic-pop="CLICK!"
+            class="min-h-[44px] rounded-[2px] border border-[#5E5B66] bg-[#111114] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#F2F0EB] hover:border-[var(--accent)]">
+            Pause Roll
           </button>
+        </div>
+
+        <div class="film-roll-shell">
+          <div class="film-sprockets" aria-hidden="true"></div>
+          <div id="filmRollViewport" class="film-roll-viewport">
+            <div id="filmRollTrack" class="film-roll-track" data-cms-list="gallery.photos">
+              <!-- Populated dynamically by music-player.js / cms-loader.js -->
+            </div>
+          </div>
+          <div class="film-sprockets" aria-hidden="true"></div>
         </div>
       </div>
 

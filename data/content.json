@@ -1,6 +1,7 @@
 {
   "site": {
-    "themePreset": "crimson",
+    "themePreset": "split-duotone",
+    "comicFxEnabled": true,
     "titleSuffix": "Portfolio & CV",
     "footerNote": "Curriculum vitae.",
     "accentColor": "#F05252",

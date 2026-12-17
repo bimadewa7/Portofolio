@@ -276,11 +276,18 @@
                 <input type="text" id="prof-location" class="admin-input" oninput="updateField('profile.location', this.value)" />
               </div>
               <div class="sm:col-span-2">
-                <label class="admin-label">Path Foto Profil (Avatar)</label>
-                <div class="flex gap-3 items-center">
-                  <input type="text" id="prof-avatar" class="admin-input font-mono text-xs" oninput="updateAvatarPreview(this.value)" />
+                <label class="admin-label">Foto Profil (Path Lokal, Link Google Drive, atau Upload)</label>
+                <div class="flex flex-wrap gap-3 items-center">
+                  <input type="text" id="prof-avatar" class="admin-input flex-1 min-w-[200px] font-mono text-xs"
+                    placeholder="images/photo-portrait.jpg atau tempel link Google Drive"
+                    oninput="updateAvatarPreview(this.value)" />
+                  <label class="cursor-pointer py-2 px-3 rounded border border-[#2E2E30] bg-[#141416] text-xs font-medium text-white hover:border-[#F2F2F0] shrink-0">
+                    <span>Upload Foto</span>
+                    <input type="file" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)" />
+                  </label>
                   <img id="avatarPreview" src="" alt="Pratinjau Foto" class="w-10 h-10 object-cover rounded border border-[#2E2E30] bg-[#0B0B0C] shrink-0" />
                 </div>
+                <span class="admin-hint">Upload lokal dikompres otomatis ke WebP/JPEG ringan. Link share Google Drive (Anyone with the link) dikonversi otomatis.</span>
               </div>
             </div>
 
@@ -524,6 +531,7 @@
               <div class="sm:col-span-2">
                 <label class="admin-label">Theme Preset (Vibe Situs)</label>
                 <select id="site-themePreset" class="admin-input cursor-pointer" onchange="updateSiteThemePreset(this.value)">
+                  <option value="split-duotone">Split-LP Duotone (Side A Crimson + Side B Smoky Violet)</option>
                   <option value="crimson">Crimson Liner Notes (MCR / PTV - Dried Crimson)</option>
                   <option value="violet">After Hours Violet (Chase Atlantic - Smoky Violet)</option>
                   <option value="noir">Wiped Out Monochrome (The Neighbourhood - High-Contrast Noir)</option>
@@ -589,6 +597,20 @@
             </div>
           </div>
 
+          <div class="panel-box space-y-4">
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <h3 class="font-display font-semibold text-base text-white">Efek Komik Scott Pilgrim (Visual)</h3>
+                <p class="text-xs text-muted mt-1">Button Pop (POW!, COPIED!, SPIN!), transisi Stage Wipe SPA, dan halftone sudut background.</p>
+              </div>
+              <label class="flex items-center gap-2 text-xs font-medium text-white cursor-pointer select-none">
+                <input type="checkbox" id="site-comicFxEnabled" class="size-4 accent-[#F05252]"
+                  onchange="updateField('site.comicFxEnabled', this.checked)" />
+                <span>Aktifkan Efek Komik</span>
+              </label>
+            </div>
+          </div>
+
           <div class="panel-box">
             <div class="flex items-center justify-between gap-4">
               <div>
@@ -596,7 +618,7 @@
                 <p class="text-xs text-muted mt-1">Tampilkan atau sembunyikan Music Box mengambang di pojok kanan bawah.</p>
               </div>
               <label class="flex items-center gap-2 text-xs font-medium text-white cursor-pointer select-none">
-                <input type="checkbox" id="site-musicEnabled" class="size-4 accent-[#A0938A]"
+                <input type="checkbox" id="site-musicEnabled" class="size-4 accent-[#F05252]"
                   onchange="updateField('site.musicEnabled', this.checked)" />
                 <span>Aktifkan Widget Pemutar Musik</span>
               </label>
@@ -689,7 +711,93 @@
         updateRawJsonView();
       } catch (err) {
         console.error('Failed to save draft:', err);
+        if (err && (err.name === 'QuotaExceededError' || err.code === 22)) {
+          showToast('Batas 5MB browser penuh. Gunakan link Google Drive atau unduh content.json langsung.', 'error');
+        } else {
+          showToast('Gagal menyimpan draft lokal', 'error');
+        }
       }
+    }
+
+    // Media helpers: Google Drive converter, local image compressor, YouTube detector
+    function normalizeImageUrl(url) {
+      if (!url || typeof url !== 'string') return url;
+      const trimmed = url.trim();
+      if (trimmed.startsWith('data:') || !trimmed.includes('drive.google.com')) return trimmed;
+      const fileMatch = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      const idParamMatch = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      const fileId = (fileMatch && fileMatch[1]) || (idParamMatch && idParamMatch[1]);
+      if (fileId) {
+        return `https://lh3.googleusercontent.com/d/${fileId}=w1600`;
+      }
+      return trimmed;
+    }
+
+    function extractYouTubeId(url) {
+      if (!url || typeof url !== 'string') return null;
+      const m = url.trim().match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    function compressImageFile(file, maxDim = 1200, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Gagal membaca file gambar'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Format gambar tidak didukung'));
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (Math.max(w, h) > maxDim) {
+              const ratio = maxDim / Math.max(w, h);
+              w = Math.round(w * ratio);
+              h = Math.round(h * ratio);
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            let dataUrl = canvas.toDataURL('image/webp', quality);
+            if (!dataUrl.startsWith('data:image/webp')) {
+              dataUrl = canvas.toDataURL('image/jpeg', quality);
+            }
+            resolve({ dataUrl, kb: Math.round((dataUrl.length * 3) / 4 / 1024) });
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleAvatarUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const { dataUrl, kb } = await compressImageFile(file, 900, 0.82);
+        document.getElementById('prof-avatar').value = dataUrl;
+        updateAvatarPreview(dataUrl);
+        showToast(`Avatar dikompres (${kb} KB)`);
+      } catch (err) {
+        showToast(err.message || 'Gagal upload avatar', 'error');
+      }
+      e.target.value = '';
+    }
+
+    async function handleGalleryUpload(idx, e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const { dataUrl, kb } = await compressImageFile(file, 1200, 0.8);
+        CMS_DATA.gallery[idx].src = dataUrl;
+        renderGalleryList();
+        triggerAutoSave();
+        showToast(`Foto #${idx + 1} dikompres (${kb} KB)`);
+      } catch (err) {
+        showToast(err.message || 'Gagal upload foto', 'error');
+      }
+      e.target.value = '';
     }
 
     function triggerAutoSave() {
@@ -749,8 +857,11 @@
     }
 
     function updateAvatarPreview(src) {
-      updateField('profile.avatar', src);
-      document.getElementById('avatarPreview').src = src;
+      const normalized = normalizeImageUrl(src);
+      updateField('profile.avatar', normalized);
+      const inputEl = document.getElementById('prof-avatar');
+      if (inputEl && normalized !== src) inputEl.value = normalized;
+      document.getElementById('avatarPreview').src = normalized;
     }
 
     function updateSiteAccent(val) {
@@ -764,11 +875,12 @@
 
     function updateSiteThemePreset(preset) {
       const presetMap = {
+        'split-duotone': '#F05252',
         crimson: '#F05252',
         violet: '#B794F4',
         noir: '#F2F0EB'
       };
-      const safePreset = presetMap[preset] ? preset : 'crimson';
+      const safePreset = presetMap[preset] ? preset : 'split-duotone';
       updateField('site.themePreset', safePreset);
       updateSiteAccent(presetMap[safePreset]);
     }
@@ -864,7 +976,8 @@
 
       // 9. Site & Appearance
       const site = CMS_DATA.site || {};
-      const preset = ['crimson', 'violet', 'noir'].includes(site.themePreset) ? site.themePreset : 'crimson';
+      const validPresets = ['split-duotone', 'crimson', 'violet', 'noir'];
+      const preset = validPresets.includes(site.themePreset) ? site.themePreset : 'split-duotone';
       document.getElementById('site-themePreset').value = preset;
       const accent = site.accentColor || '#F05252';
       document.getElementById('site-accentColor').value = accent;
@@ -879,6 +992,7 @@
       const wmOp = site.watermarkOpacity !== undefined ? site.watermarkOpacity : 0.048;
       document.getElementById('site-watermarkOpacity').value = wmOp;
       document.getElementById('site-watermarkOpacityVal').textContent = String(wmOp);
+      document.getElementById('site-comicFxEnabled').checked = site.comicFxEnabled !== false;
       document.getElementById('site-musicEnabled').checked = site.musicEnabled !== false;
 
       updateRawJsonView();
@@ -1156,18 +1270,28 @@
     function renderGalleryList() {
       const container = document.getElementById('galleryListContainer');
       const list = CMS_DATA.gallery || [];
-      container.innerHTML = list.map((photo, idx) => `
-        <div class="border border-[#2E2E30] bg-[#141416] p-3 rounded space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs text-muted font-mono">Foto #${idx + 1}</span>
-            <button type="button" onclick="deleteGalleryItem(${idx})" class="text-xs text-red-400 hover:underline">Hapus</button>
+      container.innerHTML = list.map((photo, idx) => {
+        const previewSrc = normalizeImageUrl(photo.src || '');
+        const isDataUrl = (photo.src || '').startsWith('data:');
+        return `
+        <div class="border border-[#2E2E30] bg-[#141416] p-3 rounded space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs text-muted font-mono">Foto #${idx + 1} ${isDataUrl ? '(Upload Lokal)' : ''}</span>
+            <div class="flex items-center gap-2">
+              <label class="cursor-pointer py-1 px-2.5 rounded border border-[#2E2E30] bg-[#0B0B0C] text-[11px] font-medium text-white hover:border-[#F2F2F0]">
+                <span>Upload Lokal</span>
+                <input type="file" accept="image/*" class="hidden" onchange="handleGalleryUpload(${idx}, event)" />
+              </label>
+              <button type="button" onclick="deleteGalleryItem(${idx})" class="text-xs text-red-400 hover:underline">Hapus</button>
+            </div>
           </div>
           <div class="h-32 w-full rounded overflow-hidden bg-[#0B0B0C] border border-[#2E2E30]">
-            <img src="${photo.src || ''}" alt="${photo.alt || ''}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x400/141416/9A9A9E?text=Foto'" />
+            <img id="gallery-preview-${idx}" src="${previewSrc}" alt="${photo.alt || ''}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x400/141416/9A9A9E?text=Foto'" />
           </div>
           <div>
-            <label class="admin-label">Path Gambar</label>
-            <input type="text" class="admin-input py-1 text-xs font-mono" value="${photo.src || ''}" oninput="updateGalleryItem(${idx}, 'src', this.value)" placeholder="images/foto.jpg" />
+            <label class="admin-label">Path Gambar / Link Google Drive</label>
+            <input type="text" class="admin-input py-1 text-xs font-mono" value="${isDataUrl ? '[Uploaded Local Image]' : (photo.src || '')}"
+              oninput="updateGallerySrc(${idx}, this)" placeholder="images/foto.jpg atau link share Google Drive" />
           </div>
           <div>
             <label class="admin-label">Judul Foto (Caption)</label>
@@ -1178,7 +1302,19 @@
             <input type="text" class="admin-input py-1 text-xs" value="${photo.alt || ''}" oninput="updateGalleryItem(${idx}, 'alt', this.value)" />
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
+    }
+
+    function updateGallerySrc(idx, inputEl) {
+      const raw = inputEl.value;
+      if (raw === '[Uploaded Local Image]') return;
+      const normalized = normalizeImageUrl(raw);
+      if (normalized !== raw) inputEl.value = normalized;
+      CMS_DATA.gallery[idx].src = normalized;
+      const prev = document.getElementById('gallery-preview-' + idx);
+      if (prev) prev.src = normalized;
+      triggerAutoSave();
     }
 
     function addGalleryItem() {
@@ -1206,10 +1342,15 @@
     function renderPlaylistList() {
       const container = document.getElementById('playlistContainer');
       const list = CMS_DATA.playlist || [];
-      container.innerHTML = list.map((track, idx) => `
+      container.innerHTML = list.map((track, idx) => {
+        const isYt = !!extractYouTubeId(track.file || '');
+        return `
         <div class="border border-[#2E2E30] bg-[#141416] p-4 rounded space-y-3">
           <div class="flex items-center justify-between border-b border-[#2E2E30] pb-2">
-            <span class="text-xs font-mono text-white">#${idx + 1}: ${track.title || 'Lagu'}</span>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-mono text-white">#${idx + 1}: ${track.title || 'Lagu'}</span>
+              <span id="track-source-badge-${idx}" class="rounded px-2 py-0.5 font-mono text-[10px] font-semibold ${isYt ? 'bg-red-900/50 text-red-300 border border-red-500/40' : 'bg-[#1C1C1E] text-[#A8A6AE] border border-[#2E2E30]'}">${isYt ? 'YouTube' : 'MP3'}</span>
+            </div>
             <button type="button" onclick="deletePlaylistItem(${idx})" class="text-xs text-red-400 hover:underline">Hapus</button>
           </div>
           <div class="grid gap-3 sm:grid-cols-2">
@@ -1233,11 +1374,26 @@
             </div>
           </div>
           <div>
-            <label class="admin-label">Path File Audio (MP3)</label>
-            <input type="text" class="admin-input py-1 text-xs font-mono" value="${track.file || ''}" oninput="updatePlaylistItem(${idx}, 'file', this.value)" />
+            <label class="admin-label">Path File Audio (MP3) atau Link YouTube</label>
+            <input type="text" class="admin-input py-1 text-xs font-mono" value="${track.file || ''}"
+              placeholder="sounds/lagu.mp3 atau https://youtu.be/VIDEO_ID"
+              oninput="updatePlaylistSource(${idx}, this.value)" />
+            <span class="admin-hint">Mendukung file MP3 lokal, URL MP3 langsung, atau link YouTube (video dengan embed aktif).</span>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
+    }
+
+    function updatePlaylistSource(idx, val) {
+      CMS_DATA.playlist[idx].file = val;
+      const isYt = !!extractYouTubeId(val);
+      const badge = document.getElementById('track-source-badge-' + idx);
+      if (badge) {
+        badge.textContent = isYt ? 'YouTube' : 'MP3';
+        badge.className = `rounded px-2 py-0.5 font-mono text-[10px] font-semibold ${isYt ? 'bg-red-900/50 text-red-300 border border-red-500/40' : 'bg-[#1C1C1E] text-[#A8A6AE] border border-[#2E2E30]'}`;
+      }
+      triggerAutoSave();
     }
 
     function addPlaylistItem() {
@@ -1333,7 +1489,8 @@
       }
       CMS_DATA = {
         site: {
-          themePreset: 'crimson',
+          themePreset: 'split-duotone',
+          comicFxEnabled: true,
           titleSuffix: 'Portfolio & CV',
           footerNote: 'Personal Portfolio.',
           accentColor: '#F05252',
