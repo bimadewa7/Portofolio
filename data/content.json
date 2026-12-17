@@ -223,6 +223,132 @@
       "tag": "Editorial Mood",
       "file": "sounds/The_Shining.mp3",
       "coverCode": "SHIN"
+    },
+    {
+      "title": "I'm Low On Gas And You Need A Jacket",
+      "artist": "Pierce The Veil",
+      "tag": "Pierce The Veil",
+      "file": "https://www.youtube.com/watch?v=qbWgtW54ork",
+      "coverCode": "PTVL"
+    },
+    {
+      "title": "Entombed",
+      "artist": "Deftones",
+      "tag": "Deftones",
+      "file": "https://www.youtube.com/watch?v=gEXbHKAuHSg",
+      "coverCode": "ENTM"
+    },
+    {
+      "title": "No. 1 Party Anthem",
+      "artist": "Arctic Monkeys",
+      "tag": "Arctic Monkeys",
+      "file": "https://www.youtube.com/watch?v=mGUjVbsYG6E",
+      "coverCode": "N1PA"
+    },
+    {
+      "title": "Swim",
+      "artist": "Chase Atlantic",
+      "tag": "Chase Atlantic",
+      "file": "https://www.youtube.com/watch?v=mC9v5FaLt84",
+      "coverCode": "SWIM"
+    },
+    {
+      "title": "Cherry Waves",
+      "artist": "Deftones",
+      "tag": "Deftones",
+      "file": "https://www.youtube.com/watch?v=jtBmowJLc94",
+      "coverCode": "CHRY"
+    },
+    {
+      "title": "JANE DOE",
+      "artist": "Kenshi Yonezu, Hikaru Utada",
+      "tag": "Kenshi Yonezu, Hikaru Utada",
+      "file": "https://www.youtube.com/watch?v=zuO2fClon98",
+      "coverCode": "JANE"
+    },
+    {
+      "title": "you!",
+      "artist": "LANY",
+      "tag": "LANY",
+      "file": "https://www.youtube.com/watch?v=4S_MovIdU9k",
+      "coverCode": "YOU!"
+    },
+    {
+      "title": "Masterpiece",
+      "artist": "Motionless In White",
+      "tag": "Motionless In White",
+      "file": "https://www.youtube.com/watch?v=rbFaVDfkI00",
+      "coverCode": "MSTP"
+    },
+    {
+      "title": "Welcome to the Black Parade",
+      "artist": "My Chemical Romance",
+      "tag": "My Chemical Romance",
+      "file": "https://www.youtube.com/watch?v=hvl3oCbBWzg",
+      "coverCode": "WTBP"
+    },
+    {
+      "title": "Helena",
+      "artist": "My Chemical Romance",
+      "tag": "My Chemical Romance",
+      "file": "https://www.youtube.com/watch?v=UCCyoocDxBA",
+      "coverCode": "HLNA"
+    },
+    {
+      "title": "Void",
+      "artist": "The Neighbourhood",
+      "tag": "The Neighbourhood",
+      "file": "https://www.youtube.com/watch?v=agdObcVqqMU",
+      "coverCode": "VOID"
+    },
+    {
+      "title": "Brick by Boring Brick",
+      "artist": "Paramore",
+      "tag": "Paramore",
+      "file": "https://www.youtube.com/watch?v=ZRJdVTXkdGI",
+      "coverCode": "BBBB"
+    },
+    {
+      "title": "Million Dollar Houses (The Painter)",
+      "artist": "Pierce The Veil",
+      "tag": "Pierce The Veil",
+      "file": "https://www.youtube.com/watch?v=df3uae1L-Q8",
+      "coverCode": "MDHP"
+    },
+    {
+      "title": "Chasing Cars",
+      "artist": "Snow Patrol",
+      "tag": "Snow Patrol",
+      "file": "https://www.youtube.com/watch?v=GemKqzILV4w",
+      "coverCode": "CARS"
+    },
+    {
+      "title": "I Knew It, I Knew You - From \"Toy Story 5\"",
+      "artist": "Taylor Swift",
+      "tag": "Taylor Swift",
+      "file": "https://www.youtube.com/watch?v=SzJXikN_4wA",
+      "coverCode": "IKIK"
+    },
+    {
+      "title": "(One of Those) Crazy Girls",
+      "artist": "Paramore",
+      "tag": "Paramore",
+      "file": "https://www.youtube.com/watch?v=u22XaV1JRqk",
+      "coverCode": "CRZY"
+    },
+    {
+      "title": "Last Night on Earth",
+      "artist": "Green Day",
+      "tag": "Green Day",
+      "file": "https://www.youtube.com/watch?v=xg_Y7Or_hWM",
+      "coverCode": "LNOE"
+    },
+    {
+      "title": "Crazy For You",
+      "artist": "Lana Del Rey",
+      "tag": "Lana Del Rey",
+      "file": "https://www.youtube.com/watch?v=8Y_mVHd_raw",
+      "coverCode": "CFYU"
     }
   ]
 }
