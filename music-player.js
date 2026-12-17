@@ -2753,7 +2753,7 @@
           rerollBtn.disabled = !canReroll;
           rerollBtn.classList.toggle('opacity-50', !canReroll);
           rerollBtn.classList.toggle('cursor-not-allowed', !canReroll);
-          rerollBtn.textContent = canReroll ? 'Reroll 3 Cards [R]' : 'All Category Cards Shown';
+          rerollBtn.innerHTML = canReroll ? 'Reroll 3 Cards <span class="hidden md:inline">[R]</span>' : 'All Category Cards Shown';
         }
 
         if (handEl) {
