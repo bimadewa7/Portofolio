@@ -131,8 +131,59 @@
 
 <body class="min-h-[100dvh] bg-[#0B0B0C] font-sans text-[#F2F2F0] antialiased">
 
+  <!-- ================= AUTHENTICATION GATE ================= -->
+  <div id="cmsAuthGate" class="fixed inset-0 z-[100] flex items-center justify-center bg-[#0B0B0C] px-4 py-8">
+    <div class="w-full max-w-sm rounded-lg border border-[#2E2E30] bg-[#141416] p-7 shadow-2xl">
+      <div class="flex items-center gap-3 pb-5 border-b border-[#2E2E30]">
+        <div class="grid size-10 shrink-0 place-items-center rounded-lg border border-[#D94654]/40 bg-[#110B0E] text-[#D94654]">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-display font-bold text-base text-white leading-tight">Akses CMS Terkunci</h1>
+          <p class="text-xs text-muted">Masuk untuk mengelola konten portofolio.</p>
+        </div>
+      </div>
+
+      <form id="cmsLoginForm" onsubmit="handleCmsLogin(event)" class="mt-6 space-y-4">
+        <div>
+          <label for="login-username" class="admin-label">Username</label>
+          <input type="text" id="login-username" class="admin-input" autocomplete="username" placeholder="Masukkan username" required />
+        </div>
+
+        <div>
+          <label for="login-password" class="admin-label">Password</label>
+          <div class="relative">
+            <input type="password" id="login-password" class="admin-input pr-11" autocomplete="current-password" placeholder="Masukkan password" required />
+            <button type="button" onclick="togglePasswordVisibility('login-password', this)"
+              class="absolute inset-y-0 right-0 flex items-center px-3 text-muted hover:text-white transition-colors"
+              aria-label="Tampilkan atau sembunyikan password" aria-pressed="false">
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <p id="loginError" class="hidden text-xs text-[#F05252]" role="alert"></p>
+
+        <button type="submit" id="loginSubmitBtn"
+          class="w-full py-2.5 px-4 rounded bg-[#F2F2F0] text-[#0B0B0C] text-xs font-semibold hover:bg-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+          Buka CMS
+        </button>
+      </form>
+
+      <a href="index.html" class="block text-center text-xs text-muted hover:text-white transition-colors mt-5">
+        Kembali ke Portofolio
+      </a>
+    </div>
+  </div>
+
   <!-- ================= LAYOUT SPLIT-PANE ================= -->
-  <div class="flex min-h-[100dvh]">
+  <div id="adminAppShell" class="flex min-h-[100dvh] hidden">
 
     <!-- SIDEBAR KIRI (Tetap) -->
     <aside class="w-64 border-r border-[#2E2E30] bg-[#0B0B0C] flex flex-col justify-between p-5 shrink-0 fixed inset-y-0 left-0 z-40 overflow-y-auto">
@@ -185,6 +236,9 @@
           <button type="button" onclick="switchTab('site')" class="sidebar-btn" id="tab-btn-site">
             <span>Tampilan & Situs</span>
           </button>
+          <button type="button" onclick="switchTab('security')" class="sidebar-btn" id="tab-btn-security">
+            <span>Keamanan & Akses</span>
+          </button>
           <div class="my-2 border-t border-[#2E2E30]"></div>
           <button type="button" onclick="switchTab('rawjson')" class="sidebar-btn font-mono text-xs" id="tab-btn-rawjson">
             <span>Editor Raw JSON</span>
@@ -206,6 +260,10 @@
         <button type="button" onclick="confirmReset()"
           class="w-full py-2 px-3 rounded border border-[#2E2E30] bg-[#141416] text-xs font-medium text-muted hover:text-red-400 hover:border-red-900 transition-colors text-center">
           Reset ke Data Asli
+        </button>
+        <button type="button" onclick="lockCms()"
+          class="w-full py-2 px-3 rounded border border-[#2E2E30] bg-[#141416] text-xs font-medium text-[#F05252] hover:border-[#F05252] transition-colors text-center">
+          Kunci / Keluar CMS
         </button>
       </div>
     </aside>
@@ -629,7 +687,100 @@
           </div>
         </section>
 
-        <!-- 9. TAB: RAW JSON -->
+        <!-- 9. TAB: KEAMANAN & AKSES -->
+        <section id="panel-security" class="space-y-6 hidden">
+          <div class="panel-box flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h3 class="font-display font-semibold text-base text-white">Status Kunci CMS</h3>
+              <p class="text-xs text-muted mt-1">
+                Akun aktif saat ini: <span id="sec-current-username" class="font-mono text-white">-</span>
+              </p>
+            </div>
+            <span id="sec-auth-source" class="rounded border border-[#2E2E30] bg-[#0B0B0C] px-3 py-1 font-mono text-[11px] text-muted">
+              Default
+            </span>
+          </div>
+
+          <div class="panel-box">
+            <h3 class="font-display font-semibold text-base text-white mb-4">Ubah Username & Password</h3>
+            <form id="cmsSecurityForm" onsubmit="handleUpdateCredentials(event)" class="space-y-4">
+              <div>
+                <label for="sec-current-password" class="admin-label">Password Saat Ini</label>
+                <div class="relative">
+                  <input type="password" id="sec-current-password" class="admin-input pr-11" autocomplete="current-password" placeholder="Masukkan password saat ini" required />
+                  <button type="button" onclick="togglePasswordVisibility('sec-current-password', this)"
+                    class="absolute inset-y-0 right-0 flex items-center px-3 text-muted hover:text-white transition-colors"
+                    aria-label="Tampilkan atau sembunyikan password" aria-pressed="false">
+                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label for="sec-new-username" class="admin-label">Username Baru</label>
+                <input type="text" id="sec-new-username" class="admin-input" autocomplete="username" minlength="3" required />
+                <span class="admin-hint">Minimal 3 karakter (tidak sensitif huruf besar/kecil).</span>
+              </div>
+
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="sec-new-password" class="admin-label">Password Baru</label>
+                  <div class="relative">
+                    <input type="password" id="sec-new-password" class="admin-input pr-11" autocomplete="new-password" minlength="6" placeholder="Password baru" />
+                    <button type="button" onclick="togglePasswordVisibility('sec-new-password', this)"
+                      class="absolute inset-y-0 right-0 flex items-center px-3 text-muted hover:text-white transition-colors"
+                      aria-label="Tampilkan atau sembunyikan password" aria-pressed="false">
+                      <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                      </svg>
+                    </button>
+                  </div>
+                  <span class="admin-hint">Minimal 6 karakter. Kosongkan jika hanya ingin mengganti username.</span>
+                </div>
+
+                <div>
+                  <label for="sec-confirm-password" class="admin-label">Konfirmasi Password Baru</label>
+                  <div class="relative">
+                    <input type="password" id="sec-confirm-password" class="admin-input pr-11" autocomplete="new-password" placeholder="Ulangi password baru" />
+                    <button type="button" onclick="togglePasswordVisibility('sec-confirm-password', this)"
+                      class="absolute inset-y-0 right-0 flex items-center px-3 text-muted hover:text-white transition-colors"
+                      aria-label="Tampilkan atau sembunyikan password" aria-pressed="false">
+                      <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <p id="secError" class="hidden text-xs text-[#F05252]" role="alert"></p>
+
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <button type="submit"
+                  class="py-2 px-4 rounded bg-[#F2F2F0] text-[#0B0B0C] text-xs font-semibold hover:bg-white transition-colors">
+                  Simpan Kredensial Baru
+                </button>
+                <button type="button" onclick="handleResetCredentials()"
+                  class="py-2 px-4 rounded border border-[#2E2E30] bg-[#141416] text-xs font-medium text-muted hover:text-[#F05252] hover:border-[#F05252] transition-colors">
+                  Reset ke Login Default
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel-box space-y-2 text-xs text-muted leading-relaxed">
+            <p class="font-medium text-white">Catatan Penyimpanan & Keamanan</p>
+            <p>Perubahan username dan password langsung aktif di browser ini. Agar kredensial baru ikut terbawa saat membuka CMS dari perangkat lain atau Vercel, klik <strong class="text-white">Unduh Data (content.json)</strong> lalu ganti file <code class="font-mono text-white">data/content.json</code> di repositori dan deploy ulang.</p>
+            <p>Catatan: Karena website ini statis, mekanisme kunci berjalan di sisi klien (password disimpan sebagai hash SHA-256 bersalt, bukan teks biasa). Akses halaman publik tetap aman karena perubahan permanen ke situs live tetap memerlukan akses repositori / Vercel.</p>
+          </div>
+        </section>
+
+        <!-- 10. TAB: RAW JSON -->
         <section id="panel-rawjson" class="space-y-6 hidden">
           <div class="panel-box">
             <div class="flex items-center justify-between mb-4">
@@ -662,9 +813,23 @@
   <script>
     const DRAFT_KEY = 'cms_draft_content';
     const DATA_URL = 'data/content.json';
+    const AUTH_STORAGE_KEY = 'cms_auth_credentials';
+    const AUTH_SESSION_KEY = 'cms_auth_session';
+    const AUTH_ATTEMPTS_KEY = 'cms_auth_attempts';
+    const MAX_LOGIN_ATTEMPTS = 5;
+    const LOCKOUT_MS = 30000;
+    const DEFAULT_CMS_AUTH = {
+      username: 'bimaaryadewa',
+      salt: 'bima-cms-v1',
+      hash: '2b34063581e4d20d6e35ceaf924f1f14431e13f151d1f13a13bab985c9910284'
+    };
 
     let CMS_DATA = {};
     let saveTimeout = null;
+    let activeAuth = { ...DEFAULT_CMS_AUTH };
+    let activeAuthSource = 'default';
+    let cmsInitialized = false;
+    let lockoutTimer = null;
 
     // Map judul tab
     const tabTitles = {
@@ -676,8 +841,447 @@
       contact: 'Informasi Kontak',
       music: 'Pemutar Musik',
       site: 'Tampilan & Situs',
+      security: 'Keamanan & Akses',
       rawjson: 'Editor Raw JSON'
     };
+
+    function sha256Fallback(str) {
+      const utf8 = unescape(encodeURIComponent(str));
+      const K = [
+        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+        0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+        0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+        0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+        0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+        0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+        0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+      ];
+      const H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+      const bytes = [];
+      for (let i = 0; i < utf8.length; i++) bytes.push(utf8.charCodeAt(i));
+      const bitLen = bytes.length * 8;
+      bytes.push(0x80);
+      while ((bytes.length % 64) !== 56) bytes.push(0);
+      const hiLen = Math.floor(bitLen / 0x100000000);
+      const loLen = bitLen >>> 0;
+      bytes.push((hiLen >>> 24) & 0xff, (hiLen >>> 16) & 0xff, (hiLen >>> 8) & 0xff, hiLen & 0xff);
+      bytes.push((loLen >>> 24) & 0xff, (loLen >>> 16) & 0xff, (loLen >>> 8) & 0xff, loLen & 0xff);
+
+      const rotr = (x, n) => ((x >>> n) | (x << (32 - n))) >>> 0;
+      const w = new Array(64);
+      for (let offset = 0; offset < bytes.length; offset += 64) {
+        for (let i = 0; i < 16; i++) {
+          const j = offset + i * 4;
+          w[i] = ((bytes[j] << 24) | (bytes[j + 1] << 16) | (bytes[j + 2] << 8) | bytes[j + 3]) >>> 0;
+        }
+        for (let i = 16; i < 64; i++) {
+          const s0 = (rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3)) >>> 0;
+          const s1 = (rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10)) >>> 0;
+          w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+        }
+        let [a, b, c, d, e, f, g, h] = H;
+        for (let i = 0; i < 64; i++) {
+          const S1 = (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) >>> 0;
+          const ch = ((e & f) ^ ((~e) & g)) >>> 0;
+          const temp1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
+          const S0 = (rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) >>> 0;
+          const maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+          const temp2 = (S0 + maj) >>> 0;
+          h = g; g = f; f = e; e = (d + temp1) >>> 0;
+          d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+        }
+        H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0;
+        H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+        H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0;
+        H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+      }
+      return H.map(x => x.toString(16).padStart(8, '0')).join('');
+    }
+
+    async function sha256Hex(message) {
+      if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
+        try {
+          const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(message));
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        } catch (err) {
+          return sha256Fallback(message);
+        }
+      }
+      return sha256Fallback(message);
+    }
+
+    function generateSaltHex() {
+      if (window.crypto && window.crypto.getRandomValues) {
+        const arr = new Uint8Array(16);
+        window.crypto.getRandomValues(arr);
+        return Array.from(arr).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      return Math.random().toString(16).slice(2) + Date.now().toString(16);
+    }
+
+    function isValidAuthObj(obj) {
+      return Boolean(
+        obj &&
+        typeof obj.username === 'string' &&
+        typeof obj.salt === 'string' &&
+        typeof obj.hash === 'string' &&
+        obj.username.trim().length >= 3 &&
+        obj.salt.length >= 4 &&
+        /^[0-9a-f]{64}$/i.test(obj.hash)
+      );
+    }
+
+    async function loadActiveAuth() {
+      try {
+        const rawLocal = localStorage.getItem(AUTH_STORAGE_KEY);
+        if (rawLocal) {
+          const parsedLocal = JSON.parse(rawLocal);
+          if (isValidAuthObj(parsedLocal)) {
+            activeAuth = {
+              username: parsedLocal.username.trim(),
+              salt: parsedLocal.salt,
+              hash: parsedLocal.hash.toLowerCase(),
+              updatedAt: parsedLocal.updatedAt || null
+            };
+            activeAuthSource = 'local';
+            return;
+          }
+        }
+      } catch (e) {}
+
+      try {
+        const res = await fetch(DATA_URL + '?t=' + Date.now());
+        if (res.ok) {
+          const json = await res.json();
+          const fileAuth = json && json.site && json.site.cmsAuth;
+          if (isValidAuthObj(fileAuth)) {
+            activeAuth = {
+              username: fileAuth.username.trim(),
+              salt: fileAuth.salt,
+              hash: fileAuth.hash.toLowerCase(),
+              updatedAt: fileAuth.updatedAt || null
+            };
+            activeAuthSource = 'file';
+            return;
+          }
+        }
+      } catch (e) {}
+
+      activeAuth = { ...DEFAULT_CMS_AUTH };
+      activeAuthSource = 'default';
+    }
+
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      if (btn) btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+    }
+
+    function getAttemptState() {
+      try {
+        const raw = sessionStorage.getItem(AUTH_ATTEMPTS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            count: Number(parsed.count) || 0,
+            lockedUntil: Number(parsed.lockedUntil) || 0
+          };
+        }
+      } catch (e) {}
+      return { count: 0, lockedUntil: 0 };
+    }
+
+    function setAttemptState(count, lockedUntil) {
+      try {
+        sessionStorage.setItem(AUTH_ATTEMPTS_KEY, JSON.stringify({ count, lockedUntil }));
+      } catch (e) {}
+    }
+
+    function clearAttemptState() {
+      try {
+        sessionStorage.removeItem(AUTH_ATTEMPTS_KEY);
+      } catch (e) {}
+      if (lockoutTimer) {
+        clearInterval(lockoutTimer);
+        lockoutTimer = null;
+      }
+    }
+
+    function updateLockoutUI() {
+      const errEl = document.getElementById('loginError');
+      const btn = document.getElementById('loginSubmitBtn');
+      const attempt = getAttemptState();
+      const remainingMs = attempt.lockedUntil - Date.now();
+
+      if (remainingMs > 0) {
+        const sec = Math.ceil(remainingMs / 1000);
+        if (btn) btn.disabled = true;
+        if (errEl) {
+          errEl.textContent = `Terlalu banyak percobaan gagal. Coba lagi dalam ${sec} detik.`;
+          errEl.classList.remove('hidden');
+        }
+        if (!lockoutTimer) {
+          lockoutTimer = setInterval(() => {
+            const cur = getAttemptState();
+            const left = cur.lockedUntil - Date.now();
+            if (left <= 0) {
+              clearInterval(lockoutTimer);
+              lockoutTimer = null;
+              setAttemptState(0, 0);
+              if (btn) btn.disabled = false;
+              if (errEl) errEl.classList.add('hidden');
+            } else {
+              if (errEl) {
+                errEl.textContent = `Terlalu banyak percobaan gagal. Coba lagi dalam ${Math.ceil(left / 1000)} detik.`;
+                errEl.classList.remove('hidden');
+              }
+            }
+          }, 500);
+        }
+        return true;
+      }
+
+      if (btn) btn.disabled = false;
+      return false;
+    }
+
+    function renderSecurityPanel(forceUsernameFill) {
+      const userEl = document.getElementById('sec-current-username');
+      const sourceEl = document.getElementById('sec-auth-source');
+      const newUserInput = document.getElementById('sec-new-username');
+
+      if (userEl) userEl.textContent = activeAuth.username;
+      if (sourceEl) {
+        const labels = {
+          local: 'Tersimpan di browser',
+          file: 'Tersimpan di content.json',
+          default: 'Default'
+        };
+        sourceEl.textContent = labels[activeAuthSource] || 'Default';
+      }
+      if (newUserInput && (forceUsernameFill || !newUserInput.value.trim())) {
+        newUserInput.value = activeAuth.username;
+      }
+    }
+
+    async function verifyCredentials(username, password) {
+      const normalized = (username || '').trim().toLowerCase();
+      const targetUser = activeAuth.username.trim().toLowerCase();
+      if (normalized !== targetUser) return false;
+      const digest = await sha256Hex(`${activeAuth.salt}:${normalized}:${password}`);
+      return digest === activeAuth.hash;
+    }
+
+    async function handleCmsLogin(e) {
+      e.preventDefault();
+      if (updateLockoutUI()) return;
+
+      const userInput = document.getElementById('login-username');
+      const passInput = document.getElementById('login-password');
+      const errEl = document.getElementById('loginError');
+
+      const username = userInput ? userInput.value.trim() : '';
+      const password = passInput ? passInput.value : '';
+
+      const ok = await verifyCredentials(username, password);
+      if (ok) {
+        clearAttemptState();
+        if (errEl) errEl.classList.add('hidden');
+        try {
+          sessionStorage.setItem(AUTH_SESSION_KEY, JSON.stringify({
+            username: activeAuth.username,
+            token: activeAuth.hash.slice(0, 16),
+            unlockedAt: Date.now()
+          }));
+        } catch (err) {}
+        if (passInput) passInput.value = '';
+        await unlockCms();
+        return;
+      }
+
+      const prev = getAttemptState();
+      const nextCount = prev.count + 1;
+      if (nextCount >= MAX_LOGIN_ATTEMPTS) {
+        setAttemptState(nextCount, Date.now() + LOCKOUT_MS);
+        updateLockoutUI();
+      } else {
+        setAttemptState(nextCount, 0);
+        if (errEl) {
+          const left = MAX_LOGIN_ATTEMPTS - nextCount;
+          errEl.textContent = `Username atau password salah. Sisa percobaan: ${left}.`;
+          errEl.classList.remove('hidden');
+        }
+      }
+    }
+
+    async function unlockCms() {
+      const gate = document.getElementById('cmsAuthGate');
+      const shell = document.getElementById('adminAppShell');
+      if (gate) gate.classList.add('hidden');
+      if (shell) shell.classList.remove('hidden');
+
+      if (!cmsInitialized) {
+        cmsInitialized = true;
+        await loadInitialData();
+        const hash = window.location.hash.replace('#', '');
+        if (hash && document.getElementById('panel-' + hash)) {
+          switchTab(hash);
+        }
+      }
+      renderSecurityPanel(true);
+    }
+
+    function lockCms() {
+      try {
+        sessionStorage.removeItem(AUTH_SESSION_KEY);
+      } catch (e) {}
+      const gate = document.getElementById('cmsAuthGate');
+      const shell = document.getElementById('adminAppShell');
+      const passInput = document.getElementById('login-password');
+      const errEl = document.getElementById('loginError');
+      const userInput = document.getElementById('login-username');
+
+      if (passInput) passInput.value = '';
+      if (errEl) errEl.classList.add('hidden');
+      if (shell) shell.classList.add('hidden');
+      if (gate) gate.classList.remove('hidden');
+      updateLockoutUI();
+      if (userInput) userInput.focus();
+    }
+
+    async function handleUpdateCredentials(e) {
+      e.preventDefault();
+      const curPassEl = document.getElementById('sec-current-password');
+      const newUserEl = document.getElementById('sec-new-username');
+      const newPassEl = document.getElementById('sec-new-password');
+      const confirmPassEl = document.getElementById('sec-confirm-password');
+      const errEl = document.getElementById('secError');
+
+      const showSecError = (msg) => {
+        if (!errEl) return;
+        errEl.textContent = msg;
+        errEl.classList.remove('hidden');
+      };
+
+      if (errEl) errEl.classList.add('hidden');
+
+      const curPass = curPassEl ? curPassEl.value : '';
+      const newUser = newUserEl ? newUserEl.value.trim() : '';
+      const newPass = newPassEl ? newPassEl.value : '';
+      const confirmPass = confirmPassEl ? confirmPassEl.value : '';
+
+      const curValid = await verifyCredentials(activeAuth.username, curPass);
+      if (!curValid) {
+        showSecError('Password saat ini tidak sesuai.');
+        return;
+      }
+
+      if (newUser.length < 3) {
+        showSecError('Username baru minimal 3 karakter.');
+        return;
+      }
+
+      let passwordToHash = curPass;
+      if (newPass.length > 0 || confirmPass.length > 0) {
+        if (newPass.length < 6) {
+          showSecError('Password baru minimal 6 karakter.');
+          return;
+        }
+        if (newPass !== confirmPass) {
+          showSecError('Konfirmasi password baru tidak cocok.');
+          return;
+        }
+        passwordToHash = newPass;
+      } else if (newUser.toLowerCase() === activeAuth.username.trim().toLowerCase()) {
+        showSecError('Masukkan username baru atau password baru untuk menyimpan perubahan.');
+        return;
+      }
+
+      const salt = generateSaltHex();
+      const hash = await sha256Hex(`${salt}:${newUser.toLowerCase()}:${passwordToHash}`);
+      const nextAuth = {
+        username: newUser,
+        salt,
+        hash,
+        updatedAt: new Date().toISOString()
+      };
+
+      try {
+        localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(nextAuth));
+      } catch (err) {}
+
+      activeAuth = nextAuth;
+      activeAuthSource = 'local';
+
+      CMS_DATA.site = CMS_DATA.site || {};
+      CMS_DATA.site.cmsAuth = nextAuth;
+      persistDraft();
+
+      try {
+        sessionStorage.setItem(AUTH_SESSION_KEY, JSON.stringify({
+          username: activeAuth.username,
+          token: activeAuth.hash.slice(0, 16),
+          unlockedAt: Date.now()
+        }));
+      } catch (err) {}
+
+      if (curPassEl) curPassEl.value = '';
+      if (newPassEl) newPassEl.value = '';
+      if (confirmPassEl) confirmPassEl.value = '';
+
+      renderSecurityPanel(true);
+      showToast('Username & password berhasil diperbarui');
+    }
+
+    async function handleResetCredentials() {
+      const curPassEl = document.getElementById('sec-current-password');
+      const errEl = document.getElementById('secError');
+      if (errEl) errEl.classList.add('hidden');
+
+      const curPass = curPassEl ? curPassEl.value : '';
+      const curValid = await verifyCredentials(activeAuth.username, curPass);
+      if (!curValid) {
+        if (errEl) {
+          errEl.textContent = 'Masukkan password saat ini terlebih dahulu untuk reset ke login default.';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (!confirm('Reset username dan password CMS ke pengaturan default?')) return;
+
+      try {
+        localStorage.removeItem(AUTH_STORAGE_KEY);
+      } catch (e) {}
+
+      if (CMS_DATA.site && CMS_DATA.site.cmsAuth) {
+        delete CMS_DATA.site.cmsAuth;
+        persistDraft();
+      }
+
+      activeAuth = { ...DEFAULT_CMS_AUTH };
+      activeAuthSource = 'default';
+
+      try {
+        sessionStorage.setItem(AUTH_SESSION_KEY, JSON.stringify({
+          username: activeAuth.username,
+          token: activeAuth.hash.slice(0, 16),
+          unlockedAt: Date.now()
+        }));
+      } catch (e) {}
+
+      if (curPassEl) curPassEl.value = '';
+      const newPassEl = document.getElementById('sec-new-password');
+      const confirmPassEl = document.getElementById('sec-confirm-password');
+      if (newPassEl) newPassEl.value = '';
+      if (confirmPassEl) confirmPassEl.value = '';
+
+      renderSecurityPanel(true);
+      showToast('Kredensial dikembalikan ke default');
+    }
 
     // Load Initial Data
     async function loadInitialData() {
@@ -910,6 +1514,8 @@
 
       if (tabId === 'rawjson') {
         updateRawJsonView();
+      } else if (tabId === 'security') {
+        renderSecurityPanel(false);
       }
     }
 
@@ -1000,6 +1606,7 @@
       document.getElementById('site-musicEnabled').checked = site.musicEnabled !== false;
 
       updateRawJsonView();
+      renderSecurityPanel(false);
     }
 
     // Dynamic List Functions
@@ -1633,10 +2240,24 @@
     }
 
     document.addEventListener('DOMContentLoaded', async () => {
-      await loadInitialData();
-      const hash = window.location.hash.replace('#', '');
-      if (hash && document.getElementById('panel-' + hash)) {
-        switchTab(hash);
+      await loadActiveAuth();
+      let unlockedBySession = false;
+      try {
+        const rawSession = sessionStorage.getItem(AUTH_SESSION_KEY);
+        if (rawSession) {
+          const parsedSession = JSON.parse(rawSession);
+          if (parsedSession && parsedSession.token === activeAuth.hash.slice(0, 16)) {
+            unlockedBySession = true;
+          }
+        }
+      } catch (e) {}
+
+      if (unlockedBySession) {
+        await unlockCms();
+      } else {
+        updateLockoutUI();
+        const userInput = document.getElementById('login-username');
+        if (userInput) userInput.focus();
       }
     });
   </script>
