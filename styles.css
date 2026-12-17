@@ -238,25 +238,20 @@ pre {
   opacity: 0.78;
 }
 
-#siteHeader a[href="bio.html"] > span:first-child {
-  border-radius: 0 !important;
-  border-width: 2px !important;
-  box-shadow: 3px 3px 0 var(--accent-alt-solid);
-  transition: transform 0.16s var(--ease-editorial), box-shadow 0.16s var(--ease-editorial), border-color 0.16s ease, background-color 0.16s ease;
+.brand-emblem-wrap {
+  display: grid;
+  place-items: center;
 }
 
-#siteHeader a[href="bio.html"]:hover > span:first-child {
-  transform: translate3d(-1px, -2px, 0);
-  border-color: #F2F0EB !important;
-  box-shadow: 4px 4px 0 var(--accent-solid);
+.brand-emblem {
+  display: block;
+  filter: drop-shadow(3px 3px 0 var(--accent-alt-solid));
+  transition: transform 0.16s var(--ease-editorial), filter 0.16s var(--ease-editorial);
 }
 
-#siteHeader [data-cms="profile.monogram"] {
-  font-family: 'Press Start 2P', 'JetBrains Mono', monospace !important;
-  font-size: 10px;
-  line-height: 1;
-  letter-spacing: 0.02em;
-  -webkit-font-smoothing: none;
+#siteHeader a[href="bio.html"]:hover .brand-emblem {
+  transform: translate3d(-1px, -2px, 0) scale(1.04);
+  filter: drop-shadow(4px 4px 0 var(--accent-solid));
 }
 
 a.nav-link {

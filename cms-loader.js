@@ -423,12 +423,28 @@
     window.CMS_COMIC_FX = comicFx;
     document.documentElement.classList.toggle('comic-fx-off', !comicFx);
 
-    // 4. Dynamic SVG Favicon from profile.monogram (sharp 2px style matching Side A/B)
-    const monogram = escapeHtml(profile.monogram || 'Dv');
+    // 4. Dynamic 8-Bit Split-LP Pixel Vinyl + Star SVG Favicon (matches Side A / Side B / Theme Preset)
     const faviconEl = document.querySelector('link[rel="icon"]');
     if (faviconEl) {
-      const strokeHex = preset === 'noir' ? '#F2F0EB' : ((preset === 'violet' || (preset === 'split-duotone' && isSideB)) ? '#B794F4' : '#F05252');
-      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='6' fill='%23070709' stroke='${strokeHex}' stroke-width='5'/><text x='50%' y='55%' dominant-baseline='central' text-anchor='middle' fill='%23F2F0EB' font-family='sans-serif' font-size='44' font-weight='bold' letter-spacing='-1.5'>${monogram}</text></svg>`;
+      let c1 = '#F05252';
+      let c1Dark = '#B81D24';
+      let c2 = '#B794F4';
+      let c2Dark = '#6D28D9';
+      if (preset === 'noir') {
+        c1 = '#F2F0EB';
+        c1Dark = '#5E5B66';
+        c2 = '#A8A6AE';
+        c2Dark = '#2B2933';
+      } else if (preset === 'violet' || (preset === 'split-duotone' && isSideB)) {
+        c1 = '#B794F4';
+        c1Dark = '#6D28D9';
+        c2 = '#F05252';
+        c2Dark = '#B81D24';
+      } else if (preset === 'crimson') {
+        c2 = '#F05252';
+        c2Dark = '#B81D24';
+      }
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges"><polygon points="4,0 28,0 28,4 32,4 32,28 28,28 28,32 4,32 4,28 0,28 0,4 4,4" fill="#070709"/><rect x="4" y="0" width="12" height="2" fill="${c1}"/><rect x="0" y="4" width="2" height="24" fill="${c1}"/><rect x="4" y="30" width="12" height="2" fill="${c1}"/><rect x="2" y="2" width="2" height="2" fill="${c1}"/><rect x="2" y="28" width="2" height="2" fill="${c1}"/><rect x="16" y="0" width="12" height="2" fill="${c2}"/><rect x="30" y="4" width="2" height="24" fill="${c2}"/><rect x="16" y="30" width="12" height="2" fill="${c2}"/><rect x="28" y="2" width="2" height="2" fill="${c2}"/><rect x="28" y="28" width="2" height="2" fill="${c2}"/><rect x="6" y="8" width="8" height="16" fill="${c1Dark}"/><rect x="4" y="11" width="2" height="10" fill="${c1}"/><rect x="8" y="6" width="6" height="2" fill="${c1}"/><rect x="8" y="24" width="6" height="2" fill="${c1Dark}"/><rect x="18" y="8" width="8" height="16" fill="${c2Dark}"/><rect x="26" y="11" width="2" height="10" fill="${c2}"/><rect x="18" y="6" width="6" height="2" fill="${c2Dark}"/><rect x="18" y="24" width="6" height="2" fill="${c2}"/><rect x="14" y="6" width="4" height="20" fill="#070709"/><rect x="15" y="5" width="2" height="22" fill="#F2F0EB"/><rect x="5" y="15" width="22" height="2" fill="#F2F0EB"/><rect x="13" y="11" width="6" height="10" fill="#F2F0EB"/><rect x="11" y="13" width="10" height="6" fill="#F2F0EB"/><rect x="15" y="15" width="2" height="2" fill="#070709"/></svg>`;
       faviconEl.setAttribute('href', 'data:image/svg+xml,' + encodeURIComponent(svg));
     }
 
