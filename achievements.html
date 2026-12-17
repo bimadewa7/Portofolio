@@ -189,18 +189,20 @@
           </div>
 
           <!-- Deck Navigation Controls -->
-          <div class="mt-6 pt-5 border-t border-[#1F1C22] flex flex-wrap items-center justify-between gap-3">
+          <div class="mt-6 pt-5 border-t border-[#1F1C22] flex items-center justify-between gap-2 sm:gap-3">
             <button type="button" onclick="stepDossierDeck(-1)"
-              class="btn-arcade-secondary min-h-[44px] border border-[#46404D] bg-[#0A0A0D] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#CFC9C2] hover:border-[#CFC9C2]">
+              class="btn-arcade-secondary min-h-[44px] shrink-0 border border-[#46404D] bg-[#0A0A0D] px-3.5 sm:px-5 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#CFC9C2] hover:border-[#CFC9C2]">
               Prev
             </button>
 
-            <div id="dossierIndexPills" class="flex flex-wrap items-center justify-center gap-1.5" role="group" aria-label="Jump to record">
-              <!-- Populated dynamically -->
-            </div>
+            <button type="button" id="dossierCollectionBtn" onclick="setAchievementsView('list')" data-comic-pop="ARCHIVE!"
+              class="btn-arcade-secondary min-h-[44px] flex-1 sm:flex-none inline-flex items-center justify-center gap-2 border border-[#46404D] bg-[#110B0E] px-3 sm:px-5 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#CFC9C2] hover:border-[var(--accent)]">
+              <span>Collection</span>
+              <span id="dossierCollectionCount" class="border border-[var(--accent)] bg-[#040405] px-1.5 py-0.5 font-arcade-score text-[9px] text-[var(--accent)]">05</span>
+            </button>
 
             <button type="button" onclick="stepDossierDeck(1)"
-              class="btn-arcade-secondary min-h-[44px] border border-[#46404D] bg-[#0A0A0D] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#CFC9C2] hover:border-[#CFC9C2]">
+              class="btn-arcade-secondary min-h-[44px] shrink-0 border border-[#46404D] bg-[#0A0A0D] px-3.5 sm:px-5 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#CFC9C2] hover:border-[#CFC9C2]">
               Next
             </button>
           </div>

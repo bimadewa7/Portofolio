@@ -2300,7 +2300,7 @@
       function renderArchiveViews() {
         const handEl = document.getElementById('rogueCardHand');
         const listEl = document.getElementById('dossierListView');
-        const pillsEl = document.getElementById('dossierIndexPills');
+        const countBadgeEl = document.getElementById('dossierCollectionCount');
         const statusEl = document.getElementById('rogueDeckStatus');
         const deckViewEl = document.getElementById('dossierDeckView');
         const deckBtn = document.getElementById('viewBtn-deck');
@@ -2332,7 +2332,7 @@
           `;
           if (handEl) handEl.innerHTML = emptyHtml;
           if (listEl) listEl.innerHTML = emptyHtml;
-          if (pillsEl) pillsEl.innerHTML = '';
+          if (countBadgeEl) countBadgeEl.textContent = '00';
           if (statusEl) statusEl.textContent = '00 / 00 RECORDS';
           return;
         }
@@ -2404,17 +2404,8 @@
           bindDeckSwipe(handEl);
         }
 
-        if (pillsEl) {
-          pillsEl.innerHTML = deck.map((card, idx) => {
-            const isActive = idx === activeDeckIndex;
-            const code = escRogueHtml(card.codeLabel);
-            return `
-              <button type="button" onclick="jumpDossierDeck(${idx})" aria-label="View record ${code}" aria-current="${isActive ? 'true' : 'false'}"
-                class="min-h-[44px] min-w-[44px] px-2.5 border font-arcade-score text-[9px] transition-colors ${isActive ? 'border-[var(--accent)] bg-[var(--bg-plum)] text-[#CFC9C2]' : 'border-[#46404D] bg-[#0A0A0D] text-[#8E8891] hover:text-[#CFC9C2] hover:border-[#CFC9C2]'}">
-                ${code}
-              </button>
-            `;
-          }).join('');
+        if (countBadgeEl) {
+          countBadgeEl.textContent = String(deck.length).padStart(2, '0');
         }
 
         if (listEl) {
