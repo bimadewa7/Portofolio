@@ -1251,37 +1251,89 @@
    * Seamlessly intercepts internal link clicks to load new pages
    * without destroying the DOM or stopping the audio playback!
    */
+  function isEligibleInternalLink(link) {
+    if (!link) return null;
+    const href = link.getAttribute('href');
+    if (!href) return null;
+    if (
+      href.startsWith('http://') ||
+      href.startsWith('https://') ||
+      href.startsWith('#') ||
+      href.startsWith('mailto:') ||
+      href.startsWith('tel:') ||
+      href.startsWith('javascript:') ||
+      href.includes('admin.html') ||
+      link.getAttribute('target') === '_blank'
+    ) {
+      return null;
+    }
+    const isHtmlLink = href.endsWith('.html') || href === './' || href === 'index.html';
+    return isHtmlLink ? link.href : null;
+  }
+
+  const pageCache = new Map();
+  const inFlightFetches = new Map();
+  let navToken = 0;
+  let wipeResetTimer = null;
+
+  function fetchPageHtml(url) {
+    const key = (url || '').split('#')[0];
+    if (pageCache.has(key)) {
+      return Promise.resolve(pageCache.get(key));
+    }
+    if (inFlightFetches.has(key)) {
+      return inFlightFetches.get(key);
+    }
+    const promise = fetch(key)
+      .then((res) => {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.text();
+      })
+      .then((text) => {
+        pageCache.set(key, text);
+        return text;
+      })
+      .finally(() => {
+        inFlightFetches.delete(key);
+      });
+    inFlightFetches.set(key, promise);
+    return promise;
+  }
+
   function setupSeamlessNavigation() {
+    const prefetchLink = (link) => {
+      const targetUrl = isEligibleInternalLink(link);
+      if (!targetUrl) return;
+      if (getCurrentPageTarget(targetUrl) === getCurrentPageTarget(window.location.href)) return;
+      fetchPageHtml(targetUrl).catch(() => {});
+    };
+
+    document.addEventListener('pointerenter', (e) => {
+      const link = e.target && e.target.closest ? e.target.closest('a') : null;
+      if (link) prefetchLink(link);
+    }, true);
+
+    document.addEventListener('focusin', (e) => {
+      const link = e.target && e.target.closest ? e.target.closest('a') : null;
+      if (link) prefetchLink(link);
+    });
+
     document.addEventListener('click', (e) => {
       const link = e.target.closest('a');
-      if (!link) return;
+      const targetUrl = isEligibleInternalLink(link);
+      if (!targetUrl) return;
 
-      const href = link.getAttribute('href');
-      if (!href) return;
+      e.preventDefault();
 
-      // Ignore external, anchor-only, mailto, tel, javascript, or admin links
-      if (
-        href.startsWith('http://') ||
-        href.startsWith('https://') ||
-        href.startsWith('#') ||
-        href.startsWith('mailto:') ||
-        href.startsWith('tel:') ||
-        href.startsWith('javascript:') ||
-        href.includes('admin.html') ||
-        link.getAttribute('target') === '_blank'
-      ) {
+      // Clicking the active page closes the drawer and scrolls cleanly to top without restarting transition
+      if (getCurrentPageTarget(targetUrl) === getCurrentPageTarget(window.location.href)) {
+        closeMobileDrawer();
+        if (window.scrollY > 10) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
         return;
       }
 
-      // Check if it's an internal HTML link
-      const isHtmlLink = href.endsWith('.html') || href === './' || href === 'index.html';
-      if (!isHtmlLink) return;
-
-      // Extract filename
-      const targetUrl = link.href;
-
-      // Attempt SPA page swap
-      e.preventDefault();
       loadPageSeamlessly(targetUrl, true);
     });
 
@@ -1305,6 +1357,12 @@
   }
 
   async function loadPageSeamlessly(url, pushToHistory = true) {
+    const myToken = ++navToken;
+    if (wipeResetTimer) {
+      clearTimeout(wipeResetTimer);
+      wipeResetTimer = null;
+    }
+
     const musicBoxRoot = document.getElementById('musicBoxRoot');
     if (musicBoxRoot) musicBoxRoot.classList.add('mb-nav-lock');
 
@@ -1314,25 +1372,30 @@
     const useStageWipe = !!(wipe && window.CMS_COMIC_FX !== false && !reducedMotion);
 
     try {
-      const fetchPromise = fetch(url);
+      const htmlPromise = fetchPageHtml(url);
 
       if (useStageWipe) {
         if (wipeLabel) wipeLabel.textContent = getStageLabel(url);
-        wipe.classList.remove('is-exiting');
+        wipe.classList.remove('is-entering', 'is-exiting');
+        void wipe.offsetWidth;
         wipe.classList.add('is-entering');
-        await new Promise(r => setTimeout(r, 260));
+        await new Promise(r => setTimeout(r, 250));
+        if (myToken !== navToken) return;
       }
 
-      const response = await fetchPromise;
-      if (!response.ok) throw new Error('HTTP ' + response.status);
-
-      const htmlText = await response.text();
+      const htmlText = await htmlPromise;
+      if (myToken !== navToken) return;
 
       const parser = new DOMParser();
       const doc = parser.parseFromString(htmlText, 'text/html');
 
       if (doc.title) {
         document.title = doc.title;
+      }
+
+      const newSide = doc.documentElement ? doc.documentElement.getAttribute('data-side') : null;
+      if (newSide) {
+        document.documentElement.setAttribute('data-side', newSide);
       }
 
       const newMain = doc.querySelector('main');
@@ -1343,48 +1406,44 @@
           currentMain.style.transition = 'opacity 0.16s ease';
           currentMain.style.opacity = '0';
           await new Promise(r => setTimeout(r, 160));
+          if (myToken !== navToken) return;
         }
 
-        const newCustomStyles = doc.querySelectorAll('head style:not(#musicBoxStyles)');
-        const injectedStyles = [];
-        newCustomStyles.forEach(s => {
-          const imported = document.importNode(s, true);
-          document.head.appendChild(imported);
-          injectedStyles.push(imported);
-        });
-
-        const currentCustomStyles = document.querySelectorAll('head style:not(#musicBoxStyles)');
-        currentCustomStyles.forEach(s => {
-          if (!injectedStyles.includes(s)) s.remove();
-        });
+        if (pushToHistory) {
+          window.history.pushState({ url }, '', url);
+        }
 
         currentMain.style.transition = 'none';
-        currentMain.style.opacity = '0';
+        currentMain.style.opacity = useStageWipe ? '1' : '0';
         currentMain.innerHTML = newMain.innerHTML;
         currentMain.className = newMain.className;
         currentMain.id = newMain.id || 'pageMain';
-        requestAnimationFrame(() => {
-          currentMain.style.transition = 'opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1)';
-          currentMain.style.opacity = '1';
-        });
-      }
-
-      updateActiveNavLinks(url);
-
-      if (pushToHistory) {
+      } else if (pushToHistory) {
         window.history.pushState({ url }, '', url);
       }
 
+      updateActiveNavLinks(url);
       window.scrollTo({ top: 0, behavior: 'auto' });
       closeMobileDrawer();
       initCurrentPageFeatures();
 
+      // Wait two frames behind the wipe curtain so Tailwind CDN compiles classes and layout settles cleanly
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      if (myToken !== navToken) return;
+
+      if (currentMain && !useStageWipe) {
+        currentMain.style.transition = 'opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1)';
+        currentMain.style.opacity = '1';
+      }
+
       if (useStageWipe) {
-        await new Promise(r => setTimeout(r, 50));
         wipe.classList.remove('is-entering');
         wipe.classList.add('is-exiting');
-        setTimeout(() => {
-          wipe.classList.remove('is-exiting');
+        wipeResetTimer = setTimeout(() => {
+          if (myToken === navToken) {
+            wipe.classList.remove('is-exiting');
+          }
+          wipeResetTimer = null;
         }, 300);
       }
 
@@ -1394,7 +1453,7 @@
       saveState();
       window.location.href = url;
     } finally {
-      if (musicBoxRoot) {
+      if (musicBoxRoot && myToken === navToken) {
         requestAnimationFrame(() => {
           requestAnimationFrame(() => musicBoxRoot.classList.remove('mb-nav-lock'));
         });
@@ -1470,10 +1529,6 @@
   // 8. PAGE-SPECIFIC INITIALIZERS (AFTER SWAP)
   // ==========================================
   function initCurrentPageFeatures() {
-    if (window.CMS && typeof window.CMS.apply === 'function') {
-      window.CMS.apply();
-    }
-
     // 1. Mobile Menu re-binding
     const menuBtn = document.getElementById('menuBtn');
     const mobileDrawer = document.getElementById('mobileDrawer');
@@ -1496,18 +1551,35 @@
       });
     }
 
-    // 2. Scroll Reveals
+    // 2. Scroll Reveals (show above-the-fold items immediately, observe below-the-fold items)
+    if (window._activeRevealObserver) {
+      window._activeRevealObserver.disconnect();
+      window._activeRevealObserver = null;
+    }
     const reveals = document.querySelectorAll('.reveal');
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry, index) => {
-        if (entry.isIntersecting) {
-          entry.target.style.transitionDelay = `${Math.min(index * 40, 200)}ms`;
-          entry.target.classList.add('is-visible');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.05, rootMargin: '0px 0px -24px 0px' });
-    reveals.forEach(el => revealObserver.observe(el));
+    const belowFold = [];
+    const foldLimit = window.innerHeight * 0.92;
+    reveals.forEach((el) => {
+      if (el.classList.contains('is-visible')) return;
+      if (el.getBoundingClientRect().top < foldLimit) {
+        el.classList.add('is-visible');
+      } else {
+        belowFold.push(el);
+      }
+    });
+    if (belowFold.length > 0) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+          if (entry.isIntersecting) {
+            entry.target.style.transitionDelay = `${Math.min(index * 40, 200)}ms`;
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.05, rootMargin: '0px 0px -24px 0px' });
+      belowFold.forEach(el => revealObserver.observe(el));
+      window._activeRevealObserver = revealObserver;
+    }
 
     // 3. Stat counters (Overview page: bio.html / index.html)
     const counters = document.querySelectorAll('.counter');
@@ -1628,12 +1700,17 @@
         }
         if (modal) {
           modal.classList.remove('hidden');
+          modal.classList.add('is-open');
+          modal.setAttribute('aria-hidden', 'false');
           document.body.style.overflow = 'hidden';
         }
       };
 
       window.closeLightbox = function () {
-        if (modal) modal.classList.add('hidden');
+        if (modal) {
+          modal.classList.remove('is-open');
+          modal.setAttribute('aria-hidden', 'true');
+        }
         document.body.style.overflow = '';
       };
 
@@ -1771,10 +1848,16 @@
               stepAlbumStack(dir, true);
             }, 220);
           } else {
+            const settleRef = cardRef;
             cardRef.style.transition = 'transform 0.36s cubic-bezier(0.22, 1, 0.36, 1)';
             requestAnimationFrame(() => {
               cardRef.style.transform = '';
             });
+            setTimeout(() => {
+              if (activeCard !== settleRef && !isDragging) {
+                settleRef.style.transition = '';
+              }
+            }, 370);
             if (!cancelled && Math.abs(moved) < 8) {
               window.openLightbox(activeStackIdx);
             }
@@ -1883,8 +1966,8 @@
       const rollViewport = document.getElementById('filmRollViewport');
       const rollToggleBtn = document.getElementById('filmRollToggleBtn');
 
-      if (prevBtn) prevBtn.onclick = () => stepAlbumStack(-1, true);
-      if (nextBtn) nextBtn.onclick = () => stepAlbumStack(1, true);
+      if (prevBtn) prevBtn.onclick = () => stepAlbumStack(-1, false);
+      if (nextBtn) nextBtn.onclick = () => stepAlbumStack(1, false);
       if (inspectBtn) inspectBtn.onclick = () => window.openLightbox(activeStackIdx);
 
       if (rollToggleBtn) {
@@ -1908,13 +1991,15 @@
         rollViewport.addEventListener('focusout', holdRelease);
       }
 
-      window.renderGalleryExperience(getPhotos());
+      if (!(window.CMS && window.CMS_DATA && Array.isArray(window.CMS_DATA.gallery))) {
+        window.renderGalleryExperience(getPhotos());
+      }
 
       if (!window._galleryKeyHandlerAttached) {
         window._galleryKeyHandlerAttached = true;
         window.addEventListener('keydown', (e) => {
           const m = document.getElementById('lightboxModal');
-          if (m && !m.classList.contains('hidden')) {
+          if (m && m.classList.contains('is-open')) {
             if (e.key === 'Escape') window.closeLightbox();
             if (e.key === 'ArrowLeft') window.changePhoto(-1);
             if (e.key === 'ArrowRight') window.changePhoto(1);
@@ -2128,6 +2213,10 @@
         success.classList.add('hidden');
       }
     };
+
+    if (window.CMS && typeof window.CMS.apply === 'function') {
+      window.CMS.apply();
+    }
   }
 
   // ==========================================
@@ -2145,7 +2234,10 @@
     pop.style.left = safeX + 'px';
     pop.style.top = safeY + 'px';
     document.body.appendChild(pop);
-    setTimeout(() => pop.remove(), 480);
+    pop.addEventListener('animationend', () => pop.remove(), { once: true });
+    setTimeout(() => {
+      if (pop.isConnected) pop.remove();
+    }, 700);
   };
 
   function setupComicClickFX() {
@@ -2154,7 +2246,7 @@
 
     document.addEventListener('click', (e) => {
       if (window.CMS_COMIC_FX === false) return;
-      const target = e.target.closest('button, a.btn-arcade, a.btn-arcade-secondary, [data-comic-pop]');
+      const target = e.target.closest('a.btn-arcade, a.btn-arcade-secondary, button.btn-arcade, button.btn-arcade-secondary, [data-comic-pop], #mbMiniPlayBtn, #mbPlayBtn, #mbNextBtn, #mbMiniNextBtn, #mbPrevBtn, .filter-btn');
       if (!target) return;
       if (target.id === 'cmsClearDraftBtn' || target.closest('#albumStack')) return;
 
@@ -2163,7 +2255,10 @@
       if (!label) {
         const id = target.id || '';
         if (id.startsWith('btn-copy-')) { label = 'COPIED!'; isAlt = true; }
-        else if (id === 'mbMiniPlayBtn' || id === 'mbPlayBtn') { label = state.isPlaying ? 'SPIN!' : 'PAUSE!'; }
+        else if (id === 'mbMiniPlayBtn' || id === 'mbPlayBtn') {
+          const nowPlaying = currentSourceType === 'mp3' ? (audio && !audio.paused) : state.isPlaying;
+          label = nowPlaying ? 'SPIN!' : 'PAUSE!';
+        }
         else if (id === 'mbNextBtn' || id === 'mbMiniNextBtn') { label = 'NEXT!'; isAlt = true; }
         else if (id === 'mbPrevBtn') { label = 'PREV!'; isAlt = true; }
         else if (id === 'submitBtn') { label = 'SENT!'; }
@@ -2227,9 +2322,6 @@
     setupSeamlessNavigation();
     setupComicClickFX();
     initCurrentPageFeatures();
-    if (window.CMS && typeof window.CMS.apply === 'function') {
-      window.CMS.apply();
-    }
 
     if (state.isPlaying) {
       const track = PLAYLIST[state.currentIndex] || { file: '' };

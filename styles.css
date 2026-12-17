@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Ma+Shan+Zheng&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap');
-
 /* Scott Pilgrim Split-LP & Alt-Rock Editorial Design System */
 :root {
   --bg-void: #070709;
@@ -67,7 +65,7 @@ body {
   background-color: var(--bg-void);
   color: var(--text-primary);
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
   min-height: 100dvh;
 }
@@ -329,23 +327,28 @@ a.nav-link.is-active::after {
   inset: 0;
   z-index: 9998;
   pointer-events: none;
+  visibility: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
   background: var(--bg-void);
   border-top: 3px solid var(--accent);
   border-bottom: 3px solid var(--accent-alt);
-  transform: translate3d(-105%, 0, 0);
+  transform: translate3d(-102%, 0, 0);
   will-change: transform;
-  transition: transform 0.26s var(--ease-editorial);
+  transition: none;
 }
 
 #stageWipeOverlay.is-entering {
+  visibility: visible;
   transform: translate3d(0, 0, 0);
+  transition: transform 0.24s var(--ease-editorial);
 }
 
 #stageWipeOverlay.is-exiting {
-  transform: translate3d(105%, 0, 0);
+  visibility: visible;
+  transform: translate3d(102%, 0, 0);
+  transition: transform 0.28s var(--ease-editorial);
 }
 
 /* Kinetic Zine Marquee (used once on Overview page) */
@@ -449,7 +452,7 @@ a.nav-link.is-active::after {
   border: 1.5px solid var(--border-interactive);
   background: var(--bg-surface);
   overflow: hidden;
-  transition: transform 0.48s var(--ease-editorial), opacity 0.38s ease, box-shadow 0.3s ease;
+  transition: transform 0.44s var(--ease-editorial), opacity 0.34s ease;
   user-select: none;
   -webkit-user-select: none;
   backface-visibility: hidden;
@@ -597,30 +600,18 @@ a.nav-link.is-active::after {
   background-color: var(--bg-surface);
 }
 
-/* Tactile Press */
-button,
-a.inline-flex,
-a.group {
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.12s ease;
-}
-
-button:active,
-a.inline-flex:active {
-  transform: translateY(1px);
-}
-
 /* Lightbox Modal */
 #lightboxModal {
-  transition: opacity 0.25s var(--ease-editorial);
-}
-
-#lightboxModal.hidden {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
+  transition: opacity 0.24s var(--ease-editorial), visibility 0.24s var(--ease-editorial);
 }
 
-#lightboxModal:not(.hidden) {
+#lightboxModal.is-open {
   opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 /* Page Transition */
