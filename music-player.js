@@ -1320,7 +1320,7 @@
         if (wipeLabel) wipeLabel.textContent = getStageLabel(url);
         wipe.classList.remove('is-exiting');
         wipe.classList.add('is-entering');
-        await new Promise(r => setTimeout(r, 180));
+        await new Promise(r => setTimeout(r, 260));
       }
 
       const response = await fetchPromise;
@@ -1358,10 +1358,15 @@
           if (!injectedStyles.includes(s)) s.remove();
         });
 
+        currentMain.style.transition = 'none';
+        currentMain.style.opacity = '0';
         currentMain.innerHTML = newMain.innerHTML;
         currentMain.className = newMain.className;
         currentMain.id = newMain.id || 'pageMain';
-        currentMain.style.opacity = '1';
+        requestAnimationFrame(() => {
+          currentMain.style.transition = 'opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1)';
+          currentMain.style.opacity = '1';
+        });
       }
 
       updateActiveNavLinks(url);
@@ -1375,12 +1380,12 @@
       initCurrentPageFeatures();
 
       if (useStageWipe) {
-        await new Promise(r => setTimeout(r, 60));
+        await new Promise(r => setTimeout(r, 50));
         wipe.classList.remove('is-entering');
         wipe.classList.add('is-exiting');
         setTimeout(() => {
           wipe.classList.remove('is-exiting');
-        }, 230);
+        }, 300);
       }
 
     } catch (err) {
@@ -1496,12 +1501,12 @@
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry, index) => {
         if (entry.isIntersecting) {
-          entry.target.style.transitionDelay = `${index * 50}ms`;
+          entry.target.style.transitionDelay = `${Math.min(index * 40, 200)}ms`;
           entry.target.classList.add('is-visible');
           revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.05, rootMargin: '0px 0px -24px 0px' });
     reveals.forEach(el => revealObserver.observe(el));
 
     // 3. Stat counters (Overview page: bio.html / index.html)
@@ -1675,6 +1680,7 @@
           const idx = parseInt(card.getAttribute('data-photo-index'), 10);
           const rel = (idx - activeStackIdx + n) % n;
           card.classList.remove('is-top', 'is-behind-1', 'is-behind-2', 'is-hidden-back', 'is-dragging');
+          card.style.transition = '';
           card.style.transform = '';
           card.style.opacity = '';
           if (rel === 0) card.classList.add('is-top');
@@ -1713,6 +1719,8 @@
         let dragStartX = 0;
         let dragStartY = 0;
         let dragDx = 0;
+        let dragDy = 0;
+        let rafPending = false;
         let activeCard = null;
         let isDragging = false;
 
@@ -1724,7 +1732,9 @@
           dragStartX = e.clientX;
           dragStartY = e.clientY;
           dragDx = 0;
+          dragDy = 0;
           isDragging = true;
+          activeCard.style.transition = '';
           activeCard.classList.add('is-dragging');
           try { stack.setPointerCapture(e.pointerId); } catch (err) {}
         };
@@ -1732,14 +1742,21 @@
         stack.onpointermove = (e) => {
           if (!isDragging || !activeCard) return;
           dragDx = e.clientX - dragStartX;
-          const dragDy = e.clientY - dragStartY;
-          const rot = dragDx * 0.045;
-          activeCard.style.transform = `translate(${dragDx}px, ${dragDy * 0.22}px) rotate(${rot}deg)`;
+          dragDy = e.clientY - dragStartY;
+          if (rafPending) return;
+          rafPending = true;
+          requestAnimationFrame(() => {
+            rafPending = false;
+            if (!isDragging || !activeCard) return;
+            const rot = dragDx * 0.04;
+            activeCard.style.transform = `translate3d(${dragDx}px, ${dragDy * 0.22}px, 0) rotate(${rot}deg)`;
+          });
         };
 
         const endDrag = (e, cancelled) => {
           if (!isDragging || !activeCard) return;
           isDragging = false;
+          rafPending = false;
           activeCard.classList.remove('is-dragging');
           const moved = dragDx;
           const cardRef = activeCard;
@@ -1747,14 +1764,17 @@
 
           if (!cancelled && Math.abs(moved) > 65) {
             const dir = moved < 0 ? 1 : -1;
-            cardRef.style.transition = 'transform 0.22s ease, opacity 0.22s ease';
-            cardRef.style.transform = `translate(${moved < 0 ? -240 : 240}px, 18px) rotate(${moved < 0 ? -12 : 12}deg)`;
+            cardRef.style.transition = 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease';
+            cardRef.style.transform = `translate3d(${moved < 0 ? -250 : 250}px, 16px, 0) rotate(${moved < 0 ? -11 : 11}deg)`;
             cardRef.style.opacity = '0';
             setTimeout(() => {
               stepAlbumStack(dir, true);
-            }, 170);
+            }, 220);
           } else {
-            cardRef.style.transform = '';
+            cardRef.style.transition = 'transform 0.36s cubic-bezier(0.22, 1, 0.36, 1)';
+            requestAnimationFrame(() => {
+              cardRef.style.transform = '';
+            });
             if (!cancelled && Math.abs(moved) < 8) {
               window.openLightbox(activeStackIdx);
             }
