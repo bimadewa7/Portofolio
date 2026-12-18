@@ -304,26 +304,58 @@ pre {
   position: relative;
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.65rem;
+  height: 2.65rem;
   flex-shrink: 0;
+  overflow: visible;
   border-radius: 0;
-  border: 2px solid var(--accent);
-  background-color: #040405;
-  background-image: linear-gradient(135deg, rgba(92, 10, 18, 0.34) 0%, rgba(35, 32, 40, 0.3) 100%);
+  border: 1.5px solid var(--accent);
+  background-color: #050408;
+  background-image: linear-gradient(135deg, rgba(92, 10, 18, 0.36) 0%, rgba(16, 13, 20, 0.85) 100%);
   box-shadow:
     inset 0 0 0 2px #040405,
     inset 0 0 0 3px rgba(217, 70, 84, 0.28),
-    3px 3px 0 var(--accent-alt-solid);
+    3px 3px 0 #1A151D;
   transition: transform 0.16s var(--ease-editorial), box-shadow 0.16s var(--ease-editorial), border-color 0.16s ease;
 }
 
+.brand-seal-logo::before {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: -6px;
+  width: 26px;
+  height: 26px;
+  background: url('images/gothic-rose-border.svg') no-repeat center / contain;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(4, 4, 5, 0.96));
+}
+
+.brand-seal-logo::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 22px;
+  height: 22px;
+  background: url('images/gothic-rose-border.svg') no-repeat center / contain;
+  transform: rotate(180deg);
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(4, 4, 5, 0.96));
+}
+
 .brand-seal-char {
-  font-family: 'Ma Shan Zheng', 'KaiTi', 'STKaiti', serif;
-  font-size: 1.55rem;
+  position: relative;
+  z-index: 2;
+  padding-top: 1px;
+  font-family: 'UnifrakturMaguntia', 'Cinzel', serif;
+  font-size: 1.38rem;
   line-height: 1;
-  color: #CFC9C2;
-  text-shadow: 1px 1px 0 var(--accent-solid);
+  letter-spacing: -0.02em;
+  color: #E4DFD9;
+  text-shadow: 1px 1px 0 var(--accent-solid), 0 0 8px rgba(217, 70, 84, 0.25);
   user-select: none;
   -webkit-user-select: none;
 }
@@ -492,8 +524,8 @@ body.drawer-open #musicBoxRoot {
   position: absolute;
   right: 0.75rem;
   bottom: 5.5rem;
-  font-family: 'Ma Shan Zheng', 'KaiTi', 'STKaiti', serif;
-  font-size: 7.5rem;
+  font-family: 'UnifrakturMaguntia', 'Cinzel', serif;
+  font-size: 6.5rem;
   line-height: 1;
   color: #CFC9C2;
   opacity: 0.035;

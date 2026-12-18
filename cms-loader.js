@@ -439,10 +439,10 @@
     window.CMS_COMIC_FX = comicFx;
     document.documentElement.classList.toggle('comic-fx-off', !comicFx);
 
-    // 4. Dynamic 玄 Hanko Seal Crest SVG Favicon (unified across all pages)
+    // 4. Dynamic Gothic Dv & Rose Crest SVG Favicon (unified across all pages)
     const faviconEl = document.querySelector('link[rel="icon"]');
     if (faviconEl) {
-      let c1 = '#B91C2C';
+      let c1 = '#D94654';
       let c1Dark = '#5C0A12';
       let c2 = '#7A7382';
       if (preset === 'noir') {
@@ -452,11 +452,12 @@
       } else if (preset === 'violet') {
         c1 = '#9E8FB2';
         c1Dark = '#2E1D42';
-        c2 = '#B91C2C';
+        c2 = '#D94654';
       } else if (preset === 'crimson') {
         c2 = '#B91C2C';
       }
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="sealBorder" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" fill="#040405" stroke="url(#sealBorder)" stroke-width="2"/><rect x="4" y="4" width="24" height="24" fill="#12070A" stroke="${c1Dark}" stroke-opacity="0.45" stroke-width="1"/><g fill="none" stroke="#CFC9C2" stroke-width="2.3" stroke-linecap="square" stroke-linejoin="miter"><path d="M16 6 L16 8.8"/><path d="M7.5 10.8 L24.5 10.8"/><path d="M15.4 11.4 L10.4 16.8 L17.6 16"/><path d="M20.6 13.4 L10 24.4 L22.2 22.6"/><path d="M20.6 19.6 L24 25.4"/></g></svg>`;
+      const monoText = escapeHtml(String(profile.monogram || 'Dv').slice(0, 3));
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="sealBorder" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" fill="#050408" stroke="url(#sealBorder)" stroke-width="2"/><rect x="4" y="4" width="24" height="24" fill="#12070A" stroke="${c1Dark}" stroke-opacity="0.55" stroke-width="1"/><circle cx="5.2" cy="26.8" r="2.7" fill="${c1Dark}" stroke="${c1}" stroke-width="0.9"/><circle cx="26.8" cy="5.2" r="2.3" fill="${c1Dark}" stroke="${c2}" stroke-width="0.9"/><circle cx="5.2" cy="26.8" r="0.9" fill="#E4DFD9"/><circle cx="26.8" cy="5.2" r="0.8" fill="#E4DFD9"/><text x="16" y="17" text-anchor="middle" dominant-baseline="central" fill="#E4DFD9" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" font-weight="700" font-style="italic" letter-spacing="-0.6">${monoText}</text></svg>`;
       faviconEl.setAttribute('href', 'data:image/svg+xml,' + encodeURIComponent(svg));
     }
 

@@ -1755,6 +1755,7 @@
       const cmsProfile = (window.CMS_DATA && window.CMS_DATA.profile) || {};
       const cmsContact = (window.CMS_DATA && window.CMS_DATA.contact) || {};
       const drawerName = escDrawer(cmsProfile.name || 'Bima Arya Dewa');
+      const drawerMonogram = escDrawer(cmsProfile.monogram || 'Dv');
       const drawerGithub = escDrawer(cmsContact.github || 'https://github.com/bimadewa7');
       const drawerMailto = escDrawer(cmsContact.emailMailto || 'mailto:email.bimaaryadewa@gmail.com');
       const drawerSem = escDrawer(cmsProfile.semester || '5th');
@@ -1770,7 +1771,7 @@
       mobileDrawer.innerHTML = `
         <div class="nocturne-drawer-backdrop" aria-hidden="true"></div>
         <aside class="nocturne-drawer-panel" role="dialog" aria-modal="true" aria-label="Site navigation">
-          <span class="nocturne-drawer-watermark" aria-hidden="true">玄</span>
+          <span class="nocturne-drawer-watermark" data-cms="profile.monogram" aria-hidden="true">${drawerMonogram}</span>
           <div>
             <div class="nocturne-drawer-head">
               <div>
