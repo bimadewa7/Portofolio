@@ -1161,15 +1161,15 @@ button:not(.poker-card):not(.dossier-card):not(.dossier-list-row):not(.veil-caro
   user-select: none;
   -webkit-user-select: none;
   z-index: 26;
-  filter: drop-shadow(3px 5px 0 rgba(2, 2, 3, 0.94)) drop-shadow(0 0 14px rgba(0, 0, 0, 0.65));
+  filter: drop-shadow(0 6px 12px rgba(4, 4, 5, 0.96)) drop-shadow(2px 4px 0 rgba(4, 4, 5, 0.95));
   transition: transform 0.36s var(--ease-editorial);
 }
 
 .emo-rose-bl {
-  bottom: -36px;
-  left: -40px;
-  width: 242px;
-  height: 242px;
+  bottom: -6px;
+  left: -24px;
+  width: 196px;
+  height: 196px;
 }
 
 .emo-rose-tr {
@@ -1204,35 +1204,17 @@ button:not(.poker-card):not(.dossier-card):not(.dossier-list-row):not(.veil-caro
     transform: rotate(-0.6deg);
     box-shadow: 4px 4px 0 var(--accent-solid), -2px 3px 0 #17141C;
   }
-  .zine-stamp {
-    top: 4.35rem !important;
-    left: 0.25rem !important;
-    padding: 0.35rem 0.65rem !important;
-    transform: rotate(-4deg);
-  }
   .dossier-ticket {
     right: 4px;
     top: 15.25rem;
     transform: rotate(4deg) scale(0.9);
     transform-origin: right center;
   }
-  .scrap-field {
-    transform: rotate(-1deg);
-  }
-  .scrap-gpa {
-    transform: rotate(1.1deg);
-  }
-  .scrap-status {
-    transform: rotate(-1.2deg);
-  }
-  .scrap-base {
-    transform: rotate(0.9deg);
-  }
   .emo-rose-bl {
-    bottom: -18px;
-    left: -14px;
-    width: 148px;
-    height: 148px;
+    bottom: -2px;
+    left: -10px;
+    width: 124px;
+    height: 124px;
   }
   .emo-rose-tr {
     top: -6px;
@@ -1245,41 +1227,44 @@ button:not(.poker-card):not(.dossier-card):not(.dossier-list-row):not(.veil-caro
 
 .scrap-card {
   position: relative;
-  box-shadow: 5px 5px 0 #040405;
-  transition: transform 0.24s var(--ease-editorial), border-color 0.2s ease;
-}
-
-.scrap-field {
-  background: #08070B;
-  border: 1.5px solid #46404D;
-  border-left: 4px solid var(--accent);
-  padding: 0.55rem 0.85rem;
-  transform: rotate(-2.1deg);
-  clip-path: polygon(0 0, 99% 2%, 97.5% 26%, 100% 52%, 98% 79%, 99.5% 100%, 0 98%);
+  background: #09080D;
+  border: 1px solid #2A2530;
+  border-radius: 2px;
+  padding: 0.6rem 0.85rem;
+  box-shadow: 3px 3px 0 #040405;
+  transition: border-color 0.2s ease;
 }
 
 .scrap-gpa {
-  background: #18070B;
-  border: 1.5px solid #D94654;
-  box-shadow: 4px 4px 0 var(--accent-solid);
-  padding: 0.55rem 0.78rem;
-  transform: rotate(2.4deg);
+  background: #16070B;
+  border: 1px solid #D94654;
+  border-left: 3px solid #D94654;
+  box-shadow: 3px 3px 0 var(--accent-solid);
 }
 
-.scrap-status {
-  background: #0D0B11;
-  border: 1.5px dashed #8E8891;
-  padding: 0.55rem 0.78rem;
-  transform: rotate(-2.9deg);
+.dossier-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid rgba(217, 70, 84, 0.5);
+  border-radius: 999px;
+  background: rgba(138, 22, 34, 0.22);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #E4DFD9;
+  line-height: 1.2;
 }
 
-.scrap-base {
-  background: #0F0A0E;
-  border: 1.5px solid #3A3442;
-  border-right: 4px solid var(--accent-alt);
-  padding: 0.52rem 0.85rem;
-  transform: rotate(1.6deg);
-  clip-path: polygon(1.5% 0, 100% 0, 100% 100%, 0.5% 98%, 2% 68%, 0 36%);
+.dossier-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  flex-shrink: 0;
 }
 
 .dossier-ticket {

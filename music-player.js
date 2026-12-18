@@ -800,13 +800,28 @@
         }
         #musicBoxRoot:not(.is-expanded) #mbMiniDock {
           width: auto;
-          padding: 0.3rem 0.4rem;
-          gap: 0.35rem;
+          padding: 0.25rem;
+          gap: 0.25rem;
           border-radius: 999px;
         }
         #musicBoxRoot:not(.is-expanded) #mbInfoClickArea,
-        #musicBoxRoot:not(.is-expanded) #mbMiniNextBtn {
+        #musicBoxRoot:not(.is-expanded) #mbMiniNextBtn,
+        #musicBoxRoot:not(.is-expanded) #mbMiniOpenChevron {
           display: none;
+        }
+        #musicBoxRoot:not(.is-expanded) #mbMiniDock > div:last-child {
+          border-left: 0;
+          padding-left: 0;
+          gap: 0;
+        }
+        #musicBoxRoot:not(.is-expanded) #mbExpandBtn,
+        #musicBoxRoot:not(.is-expanded) #mbMiniVinyl,
+        #musicBoxRoot:not(.is-expanded) #mbMiniPlayBtn {
+          width: 40px;
+          height: 40px;
+        }
+        #musicBoxRoot:not(.is-expanded) #mbMiniPlayBtn {
+          border-radius: 999px;
         }
         #musicBoxRoot.is-expanded {
           left: 12px !important;
