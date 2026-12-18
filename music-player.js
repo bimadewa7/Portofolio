@@ -2036,10 +2036,11 @@
         }
 
         const duration = 820;
-        const t0 = performance.now();
+        let t0 = null;
         const step = (now) => {
+          if (t0 === null) t0 = now;
           const t = Math.min(1, (now - t0) / duration);
-          const eased = 1 - Math.pow(1 - t, 3);
+          const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
           bleedProgress = startP + (targetP - startP) * eased;
           applyBleedFrame(bleedProgress, pctX, pctY);
           if (t < 1) {

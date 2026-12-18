@@ -1125,7 +1125,8 @@ button:not(.poker-card):not(.dossier-card):not(.dossier-list-row):not(.veil-caro
   inset: 0;
   pointer-events: none;
   filter: grayscale(100%) contrast(1.14) brightness(0.92);
-  will-change: opacity;
+  will-change: opacity, mask-image, -webkit-mask-image;
+  transform: translateZ(0);
 }
 
 .bio-portrait-frame::after {
