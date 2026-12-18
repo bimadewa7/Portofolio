@@ -168,7 +168,7 @@
           const glyphColor = (i + 1) % 2 === 1 ? 'text-[var(--accent)]' : 'text-[#CFC9C2]';
 
           return `
-            <div class="veil-card" tabindex="0" role="button" aria-pressed="false">
+            <div class="veil-card has-scratch-canvas" tabindex="0" role="button" aria-pressed="false">
               <div class="veil-card-body">
                 <div>
                   <div class="flex items-center justify-between border-b border-[#1F1C22] pb-2.5">
@@ -198,6 +198,7 @@
                   <span>SEALED</span>
                 </div>
               </div>
+              <canvas class="veil-scratch-canvas" aria-hidden="true"></canvas>
             </div>
           `;
         }).join('');
@@ -371,9 +372,16 @@
       badge.className = 'fixed bottom-5 left-5 z-[9999] flex items-center gap-3 rounded-[2px] border border-[var(--accent)] bg-[#0A0A0D] px-4 py-2.5 text-xs text-[#CFC9C2]';
       document.body.appendChild(badge);
     }
+    const p = window.location.pathname.toLowerCase();
+    let adminHash = '#profile';
+    if (p.includes('expertise')) adminHash = '#expertise';
+    else if (p.includes('achievements')) adminHash = '#achievements';
+    else if (p.includes('gallery')) adminHash = '#gallery';
+    else if (p.includes('contact')) adminHash = '#contact';
+
     badge.innerHTML = `
       <span class="font-mono text-[10px] uppercase tracking-wider text-[var(--accent)] font-semibold">DRAFT</span>
-      <a href="admin.html#achievements" class="rounded-[2px] border border-[#46404D] bg-[#110B0E] px-2.5 py-1.5 text-[#CFC9C2] hover:border-[#CFC9C2] transition-colors font-medium">Edit in Admin</a>
+      <a href="admin.html${adminHash}" class="rounded-[2px] border border-[#46404D] bg-[#110B0E] px-2.5 py-1.5 text-[#CFC9C2] hover:border-[#CFC9C2] transition-colors font-medium">Edit in Admin</a>
       <button id="cmsClearDraftBtn" type="button" aria-label="Reset draft preview" class="min-w-[32px] min-h-[32px] text-[#8E8891] hover:text-[#CFC9C2] transition-colors">X</button>
     `;
 

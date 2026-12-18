@@ -1745,6 +1745,19 @@
 
     if (!mobileDrawer._nocturneBuilt) {
       mobileDrawer._nocturneBuilt = true;
+      const escDrawer = (val) => String(val === undefined || val === null ? '' : val)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+      const cmsProfile = (window.CMS_DATA && window.CMS_DATA.profile) || {};
+      const cmsContact = (window.CMS_DATA && window.CMS_DATA.contact) || {};
+      const drawerName = escDrawer(cmsProfile.name || 'Bima Arya Dewa');
+      const drawerGithub = escDrawer(cmsContact.github || 'https://github.com/bimadewa7');
+      const drawerMailto = escDrawer(cmsContact.emailMailto || 'mailto:email.bimaaryadewa@gmail.com');
+      const drawerSem = escDrawer(cmsProfile.semester || '5th');
+      const drawerGpa = escDrawer(cmsProfile.gpa || '3.7');
       const items = [
         { href: 'bio.html', num: '01', title: 'Bio', sub: 'Nocturne I · Profile' },
         { href: 'expertise.html', num: '02', title: 'Expertise', sub: 'Nocturne II · Ledger' },
@@ -1761,7 +1774,7 @@
             <div class="nocturne-drawer-head">
               <div>
                 <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">❖ SIDE A // ARCHIVE INDEX</p>
-                <p data-cms="profile.name" class="mt-0.5 font-display text-sm font-bold text-[#E4DFD9]">Bima Arya Dewa</p>
+                <p data-cms="profile.name" class="mt-0.5 font-display text-sm font-bold text-[#E4DFD9]">${drawerName}</p>
               </div>
               <button id="mobileDrawerCloseBtn" type="button" class="nocturne-drawer-close" aria-label="Close navigation menu">
                 <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -1789,11 +1802,11 @@
               Send a Message
             </a>
             <div class="nocturne-drawer-quick">
-              <a data-cms-href="contact.github" href="https://github.com/bimadewa7" target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a data-cms-href="contact.emailMailto" href="mailto:email.bimaaryadewa@gmail.com">Email</a>
+              <a data-cms-href="contact.github" href="${drawerGithub}" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a data-cms-href="contact.emailMailto" href="${drawerMailto}">Email</a>
             </div>
             <p class="font-mono text-[10px] uppercase tracking-widest text-[#8E8891] text-center">
-              SEMARANG, ID · SEM 5 · GPA 3.7
+              SEMARANG, ID · <span data-cms="profile.semester">${drawerSem}</span> SEM · GPA <span data-cms="profile.gpa">${drawerGpa}</span>
             </p>
           </div>
         </aside>

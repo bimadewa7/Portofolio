@@ -7,11 +7,11 @@
   <title>CMS Pengelola Portfolio - Bima Arya Dewa</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
-  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <!-- Google Fonts: Cinzel, Inter, JetBrains Mono, Ma Shan Zheng -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Ma+Shan+Zheng&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 
@@ -23,17 +23,17 @@
         extend: {
           fontFamily: {
             sans: ['"Inter"', 'sans-serif'],
-            display: ['"Space Grotesk"', 'sans-serif'],
+            display: ['"Cinzel"', '"Inter"', 'serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
-            background: '#0B0B0C',
-            surface: '#141416',
-            card: '#1C1C1E',
-            border: '#2E2E30',
-            foreground: '#F2F2F0',
-            muted: '#9A9A9E',
-            accent: '#A0938A',
+            background: '#040405',
+            surface: '#0A0A0D',
+            card: '#110B0E',
+            border: '#2A2530',
+            foreground: '#CFC9C2',
+            muted: '#8E8891',
+            accent: '#D94654',
           }
         }
       }
@@ -42,53 +42,54 @@
 
   <style>
     body {
-      background-color: #0B0B0C;
-      color: #F2F2F0;
+      background-color: #040405;
+      color: #CFC9C2;
       font-family: 'Inter', sans-serif;
     }
 
     /* Form Input Flat & Solid */
     .admin-input {
       width: 100%;
-      background: #141416;
-      border: 1px solid #2E2E30;
-      border-radius: 0.375rem;
+      background: #040405;
+      border: 1px solid #2A2530;
+      border-radius: 0.25rem;
       padding: 0.625rem 0.875rem;
-      color: #F2F2F0;
+      color: #E4DFD9;
       font-size: 0.875rem;
       outline: none;
       transition: border-color 0.15s ease;
     }
 
     .admin-input:focus {
-      border-color: #F2F2F0;
+      border-color: #D94654;
     }
 
     .admin-label {
       display: block;
       font-size: 0.8125rem;
       font-weight: 500;
-      color: #F2F2F0;
+      color: #CFC9C2;
       margin-bottom: 0.375rem;
     }
 
     .admin-hint {
       display: block;
       font-size: 0.75rem;
-      color: #9A9A9E;
+      color: #8E8891;
       margin-top: 0.25rem;
     }
 
-    /* Nav Button Solid */
+    /* Nav Button Noir-Goth */
     .sidebar-btn {
       display: flex;
       align-items: center;
       gap: 0.75rem;
+      min-height: 44px;
       padding: 0.625rem 0.875rem;
-      border-radius: 0.375rem;
+      border-radius: 0.25rem;
       font-size: 0.875rem;
       font-weight: 500;
-      color: #9A9A9E;
+      color: #8E8891;
       border: 1px solid transparent;
       transition: all 0.15s ease;
       width: 100%;
@@ -96,23 +97,30 @@
     }
 
     .sidebar-btn:hover {
-      color: #F2F2F0;
-      background: #18181C;
-      border-color: #2E2E30;
+      color: #E4DFD9;
+      background: #0A0A0D;
+      border-color: #2A2530;
     }
 
     .sidebar-btn.active {
-      color: #0B0B0C;
-      background: #F2F2F0;
-      border-color: #F2F2F0;
+      color: #E4DFD9;
+      background: #110B0E;
+      border-color: rgba(217, 70, 84, 0.45);
+      box-shadow: inset 3px 0 0 #D94654;
       font-weight: 600;
     }
 
     .panel-box {
-      background: #141416;
-      border: 1px solid #2E2E30;
-      border-radius: 0.5rem;
-      padding: 1.5rem;
+      background: #0A0A0D;
+      border: 1px solid #1F1C22;
+      border-radius: 0.375rem;
+      padding: 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .panel-box {
+        padding: 1.5rem;
+      }
     }
 
     /* Toast Notification */
@@ -129,20 +137,20 @@
   </style>
 </head>
 
-<body class="min-h-[100dvh] bg-[#0B0B0C] font-sans text-[#F2F2F0] antialiased">
+<body class="min-h-[100dvh] bg-[#040405] font-sans text-[#CFC9C2] antialiased">
 
   <!-- ================= AUTHENTICATION GATE ================= -->
-  <div id="cmsAuthGate" class="fixed inset-0 z-[100] flex items-center justify-center bg-[#0B0B0C] px-4 py-8">
-    <div class="w-full max-w-sm rounded-lg border border-[#2E2E30] bg-[#141416] p-7 shadow-2xl">
-      <div class="flex items-center gap-3 pb-5 border-b border-[#2E2E30]">
-        <div class="grid size-10 shrink-0 place-items-center rounded-lg border border-[#D94654]/40 bg-[#110B0E] text-[#D94654]">
+  <div id="cmsAuthGate" class="fixed inset-0 z-[100] flex items-center justify-center bg-[#040405] px-4 py-8">
+    <div class="w-full max-w-sm rounded border border-[#2A2530] bg-[#0A0A0D] p-7 shadow-2xl">
+      <div class="flex items-center gap-3 pb-5 border-b border-[#1F1C22]">
+        <div class="grid size-10 shrink-0 place-items-center rounded border border-[#D94654]/50 bg-[#110B0E] text-[#D94654]">
           <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
             <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
           </svg>
         </div>
         <div>
-          <h1 class="font-display font-bold text-base text-white leading-tight">Akses CMS Terkunci</h1>
+          <h1 class="font-display font-bold text-base text-[#E4DFD9] leading-tight">Akses CMS Terkunci</h1>
           <p class="text-xs text-muted">Masuk untuk mengelola konten portofolio.</p>
         </div>
       </div>
@@ -168,10 +176,10 @@
           </div>
         </div>
 
-        <p id="loginError" class="hidden text-xs text-[#F05252]" role="alert"></p>
+        <p id="loginError" class="hidden text-xs text-[#D94654]" role="alert"></p>
 
         <button type="submit" id="loginSubmitBtn"
-          class="w-full py-2.5 px-4 rounded bg-[#F2F2F0] text-[#0B0B0C] text-xs font-semibold hover:bg-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+          class="w-full min-h-[44px] py-2.5 px-4 rounded border border-[#D94654]/60 bg-[#5C0A12] text-white text-xs font-semibold hover:bg-[#730D17] transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
           Buka CMS
         </button>
       </form>
@@ -185,21 +193,31 @@
   <!-- ================= LAYOUT SPLIT-PANE ================= -->
   <div id="adminAppShell" class="flex min-h-[100dvh] hidden">
 
-    <!-- SIDEBAR KIRI (Tetap) -->
-    <aside class="w-64 border-r border-[#2E2E30] bg-[#0B0B0C] flex flex-col justify-between p-5 shrink-0 fixed inset-y-0 left-0 z-40 overflow-y-auto">
+    <!-- Backdrop Sidebar Mobile -->
+    <div id="adminSidebarBackdrop" onclick="toggleAdminSidebar(false)"
+      class="fixed inset-0 z-30 bg-[#040405]/80 backdrop-blur-sm hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- SIDEBAR KIRI (Responsif: Drawer di mobile, Tetap di desktop) -->
+    <aside id="adminSidebar" class="w-64 border-r border-[#1F1C22] bg-[#040405] flex flex-col justify-between p-5 shrink-0 fixed inset-y-0 left-0 z-40 overflow-y-auto -translate-x-full transition-transform duration-200 lg:translate-x-0">
       <div class="space-y-6">
         
-        <!-- Favicon Logo & Identitas -->
-        <div class="flex items-center gap-3 pb-5 border-b border-[#2E2E30]">
-          <!-- SVG Favicon Besar -->
-          <svg class="w-10 h-10 shrink-0" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-            <rect width="100" height="100" rx="22" fill="#141416" stroke="#2E2E30" stroke-width="4"/>
-            <text id="sidebarMonogramText" x="50%" y="55%" dominant-baseline="central" text-anchor="middle" fill="#F2F2F0" font-family="sans-serif" font-size="46" font-weight="bold" letter-spacing="-1.5">Dv</text>
-          </svg>
-          <div>
-            <h1 class="font-display font-bold text-base text-white leading-tight">Pengelola Portofolio</h1>
-            <p class="text-xs text-muted">Panel Editor Web</p>
+        <!-- Logo Hanko玄 & Identitas -->
+        <div class="flex items-center justify-between gap-2 pb-5 border-b border-[#1F1C22]">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="grid size-10 shrink-0 place-items-center border-2 border-[#D94654] bg-[#0A0A0D] shadow-[2px_2px_0_#2A2530]" aria-hidden="true">
+              <span class="text-xl leading-none text-[#E4DFD9]" style="font-family: 'Ma Shan Zheng', serif;">玄</span>
+            </div>
+            <div class="min-w-0">
+              <h1 class="font-display font-bold text-sm sm:text-base text-[#E4DFD9] leading-tight truncate">Pengelola Portofolio</h1>
+              <p class="font-mono text-[10px] uppercase tracking-wider text-muted">Nocturne CMS</p>
+            </div>
           </div>
+          <button type="button" id="adminSidebarClose" onclick="toggleAdminSidebar(false)" aria-label="Tutup menu navigasi"
+            class="lg:hidden min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded border border-[#2A2530] bg-[#0A0A0D] text-[#CFC9C2] hover:border-[#D94654]">
+            <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
         </div>
 
         <!-- Indikator Status -->
@@ -269,30 +287,38 @@
     </aside>
 
     <!-- AREA KONTEN KANAN -->
-    <div class="flex-1 ml-64 flex flex-col min-h-[100dvh] bg-[#141416]">
+    <div class="flex-1 lg:ml-64 flex flex-col min-h-[100dvh] bg-[#0A0A0D] min-w-0">
       
       <!-- Top Action Bar (Sticky) -->
-      <header class="sticky top-0 z-30 bg-[#0B0B0C] border-b border-[#2E2E30] px-8 py-4 flex items-center justify-between">
-        <h2 id="activeTabTitle" class="font-display font-semibold text-lg text-white">Profil Utama</h2>
+      <header class="sticky top-0 z-30 bg-[#040405] border-b border-[#1F1C22] px-4 sm:px-8 py-3.5 sm:py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="adminSidebarToggle" type="button" onclick="toggleAdminSidebar()" aria-label="Buka menu navigasi" aria-expanded="false"
+            class="lg:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded border border-[#2A2530] bg-[#0A0A0D] text-[#CFC9C2] hover:border-[#D94654] shrink-0">
+            <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+          <h2 id="activeTabTitle" class="font-display font-semibold text-base sm:text-lg text-[#E4DFD9] truncate">Profil Utama</h2>
+        </div>
 
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
           <!-- Import JSON -->
           <label for="importFileInput"
-            class="cursor-pointer py-2 px-4 rounded border border-[#2E2E30] bg-[#141416] text-xs font-medium text-white hover:border-[#F2F2F0] transition-colors">
+            class="cursor-pointer min-h-[40px] inline-flex items-center py-2 px-3 sm:px-4 rounded border border-[#2A2530] bg-[#0A0A0D] text-xs font-medium text-[#CFC9C2] hover:border-[#D94654] transition-colors">
             <span>Impor JSON</span>
             <input type="file" id="importFileInput" accept=".json" class="hidden" onchange="importJSONFile(event)" />
           </label>
 
           <!-- Download JSON -->
           <button type="button" onclick="downloadJSON()"
-            class="py-2 px-4 rounded bg-[#F2F2F0] text-[#0B0B0C] text-xs font-semibold hover:bg-white transition-colors">
+            class="min-h-[40px] py-2 px-3 sm:px-4 rounded border border-[#D94654]/60 bg-[#5C0A12] text-white text-xs font-semibold hover:bg-[#730D17] transition-colors">
             Unduh Data (content.json)
           </button>
         </div>
       </header>
 
       <!-- Main Form Area -->
-      <main class="p-8 flex-1 max-w-5xl">
+      <main class="p-4 sm:p-8 flex-1 max-w-5xl w-full">
 
         <!-- 1. TAB: PROFIL UTAMA -->
         <section id="panel-profile" class="space-y-6">
@@ -313,8 +339,12 @@
                 <input type="text" id="prof-role" class="admin-input" oninput="updateField('profile.role', this.value)" />
               </div>
               <div>
-                <label class="admin-label">Status Ketersediaan</label>
+                <label class="admin-label">Status Ketersediaan (Hero Badge)</label>
                 <input type="text" id="prof-statusBadge" class="admin-input" oninput="updateField('profile.statusBadge', this.value)" />
+              </div>
+              <div>
+                <label class="admin-label">Status Dossier (Lencana Foto)</label>
+                <input type="text" id="prof-status" class="admin-input" placeholder="Studying" oninput="updateField('profile.status', this.value)" />
               </div>
               <div>
                 <label class="admin-label">Program Studi / Jurusan</label>
@@ -400,6 +430,10 @@
                 <input type="text" id="edu-semesterBadge" class="admin-input" oninput="updateField('education.semesterBadge', this.value)" />
               </div>
               <div>
+                <label class="admin-label">Label IPK (Badge)</label>
+                <input type="text" id="edu-gpaBadge" class="admin-input font-mono" placeholder="GPA 3.7" oninput="updateField('education.gpaBadge', this.value)" />
+              </div>
+              <div class="sm:col-span-2">
                 <label class="admin-label">Label Periode</label>
                 <input type="text" id="edu-periodBadge" class="admin-input font-mono" oninput="updateField('education.periodBadge', this.value)" />
               </div>
@@ -420,7 +454,12 @@
         <!-- 3. TAB: KEAHLIAN & SKILLS -->
         <section id="panel-expertise" class="space-y-6 hidden">
           <div class="panel-box">
-            <h3 class="font-display font-semibold text-base text-white mb-4">Domain Utama</h3>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <h3 class="font-display font-semibold text-base text-white">Domain Utama</h3>
+              <button type="button" onclick="addDomainItem()" class="py-1 px-3 rounded border border-[#2A2530] bg-[#040405] text-xs font-medium text-[#CFC9C2] hover:border-[#D94654]">
+                + Tambah Domain
+              </button>
+            </div>
             <div id="domainsContainer" class="space-y-6"></div>
           </div>
 
@@ -537,8 +576,12 @@
                 <input type="text" id="cont-emailMailto" class="admin-input font-mono text-xs" oninput="updateField('contact.emailMailto', this.value)" />
               </div>
               <div>
-                <label class="admin-label">Lokasi</label>
+                <label class="admin-label">Lokasi (Tampilan)</label>
                 <input type="text" id="cont-location" class="admin-input" oninput="updateField('contact.location', this.value)" />
+              </div>
+              <div>
+                <label class="admin-label">Lokasi Lengkap (Teks Salin)</label>
+                <input type="text" id="cont-locationCopy" class="admin-input" placeholder="Semarang, Central Java, Indonesia" oninput="updateField('contact.locationCopy', this.value)" />
               </div>
               <div>
                 <label class="admin-label">Status Ketersediaan</label>
@@ -602,11 +645,11 @@
               <div>
                 <label class="admin-label">Warna Aksen (--accent)</label>
                 <div class="flex items-center gap-2.5">
-                  <input type="color" id="site-accentColorPicker" value="#F05252"
+                  <input type="color" id="site-accentColorPicker" value="#D94654"
                     oninput="updateSiteAccent(this.value)"
-                    class="h-10 w-12 shrink-0 cursor-pointer rounded border border-[#2E2E30] bg-[#0B0B0C] p-1" />
+                    class="h-10 w-12 shrink-0 cursor-pointer rounded border border-[#2A2530] bg-[#040405] p-1" />
                   <input type="text" id="site-accentColor" class="admin-input font-mono text-xs"
-                    placeholder="#F05252" oninput="updateSiteAccent(this.value)" />
+                    placeholder="#D94654" oninput="updateSiteAccent(this.value)" />
                 </div>
               </div>
               <div>
@@ -661,13 +704,13 @@
           <div class="panel-box space-y-4">
             <div class="flex items-center justify-between gap-4">
               <div>
-                <h3 class="font-display font-semibold text-base text-white">Efek Komik Scott Pilgrim (Visual)</h3>
-                <p class="text-xs text-muted mt-1">Button Pop (POW!, COPIED!, SPIN!), transisi Stage Wipe SPA, dan halftone sudut background.</p>
+                <h3 class="font-display font-semibold text-base text-white">Efek Interaktif &amp; Transisi Nocturne</h3>
+                <p class="text-xs text-muted mt-1">Button Pop (UNVEILED!, DEVELOPED!, REVERB!), transisi Stage Wipe SPA, dan aksen visual background.</p>
               </div>
               <label class="flex items-center gap-2 text-xs font-medium text-white cursor-pointer select-none">
-                <input type="checkbox" id="site-comicFxEnabled" class="size-4 accent-[#F05252]"
+                <input type="checkbox" id="site-comicFxEnabled" class="size-4 accent-[#D94654]"
                   onchange="updateField('site.comicFxEnabled', this.checked)" />
-                <span>Aktifkan Efek Komik</span>
+                <span>Aktifkan Efek Visual</span>
               </label>
             </div>
           </div>
@@ -1326,6 +1369,16 @@
       }
     }
 
+    function escAttr(val) {
+      if (val === undefined || val === null) return '';
+      return String(val)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     // Media helpers: Google Drive converter, local image compressor, YouTube detector
     function normalizeImageUrl(url) {
       if (!url || typeof url !== 'string') return url;
@@ -1482,10 +1535,10 @@
 
     function updateSiteThemePreset(preset) {
       const presetMap = {
-        'split-duotone': '#F05252',
-        crimson: '#F05252',
-        violet: '#B794F4',
-        noir: '#F2F0EB'
+        'split-duotone': '#D94654',
+        crimson: '#D94654',
+        violet: '#9E8FB2',
+        noir: '#CFC9C2'
       };
       const safePreset = presetMap[preset] ? preset : 'split-duotone';
       updateField('site.themePreset', safePreset);
@@ -1500,6 +1553,18 @@
       if (labelEl) labelEl.textContent = safe.toFixed(3).replace(/0+$/, '').replace(/\.$/, '');
     }
 
+    function toggleAdminSidebar(forceOpen) {
+      const sidebar = document.getElementById('adminSidebar');
+      const backdrop = document.getElementById('adminSidebarBackdrop');
+      const toggleBtn = document.getElementById('adminSidebarToggle');
+      if (!sidebar) return;
+      const isCurrentlyOpen = !sidebar.classList.contains('-translate-x-full');
+      const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !isCurrentlyOpen;
+      sidebar.classList.toggle('-translate-x-full', !shouldOpen);
+      if (backdrop) backdrop.classList.toggle('hidden', !shouldOpen);
+      if (toggleBtn) toggleBtn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+    }
+
     function switchTab(tabId) {
       document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
       document.querySelectorAll('.sidebar-btn').forEach(btn => btn.classList.remove('active'));
@@ -1511,6 +1576,10 @@
       if (activeSection) activeSection.classList.remove('hidden');
       if (activeBtn) activeBtn.classList.add('active');
       if (titleEl && tabTitles[tabId]) titleEl.textContent = tabTitles[tabId];
+
+      if (window.innerWidth < 1024) {
+        toggleAdminSidebar(false);
+      }
 
       if (tabId === 'rawjson') {
         updateRawJsonView();
@@ -1529,6 +1598,8 @@
       document.title = `CMS Pengelola Portfolio - ${p.name || 'Portfolio'}`;
       document.getElementById('prof-role').value = p.role || '';
       document.getElementById('prof-statusBadge').value = p.statusBadge || '';
+      const profStatusEl = document.getElementById('prof-status');
+      if (profStatusEl) profStatusEl.value = p.status || '';
       document.getElementById('prof-field').value = p.field || '';
       document.getElementById('prof-semester').value = p.semester || '';
       document.getElementById('prof-gpa').value = p.gpa || '';
@@ -1550,6 +1621,8 @@
       document.getElementById('edu-institution').value = e.institution || '';
       document.getElementById('edu-program').value = e.program || '';
       document.getElementById('edu-semesterBadge').value = e.semesterBadge || '';
+      const eduGpaEl = document.getElementById('edu-gpaBadge');
+      if (eduGpaEl) eduGpaEl.value = e.gpaBadge || '';
       document.getElementById('edu-periodBadge').value = e.periodBadge || '';
       renderCourseworkList();
 
@@ -1577,6 +1650,8 @@
       document.getElementById('cont-email').value = c.email || '';
       document.getElementById('cont-emailMailto').value = c.emailMailto || '';
       document.getElementById('cont-location').value = c.location || '';
+      const contLocCopyEl = document.getElementById('cont-locationCopy');
+      if (contLocCopyEl) contLocCopyEl.value = c.locationCopy || '';
       document.getElementById('cont-status').value = c.status || '';
       document.getElementById('cont-responseTime').value = c.responseTime || '';
       document.getElementById('cont-github').value = c.github || '';
@@ -1589,7 +1664,7 @@
       const validPresets = ['split-duotone', 'crimson', 'violet', 'noir'];
       const preset = validPresets.includes(site.themePreset) ? site.themePreset : 'split-duotone';
       document.getElementById('site-themePreset').value = preset;
-      const accent = site.accentColor || '#F05252';
+      const accent = site.accentColor || '#D94654';
       document.getElementById('site-accentColor').value = accent;
       if (/^#[0-9a-fA-F]{6}$/.test(accent)) {
         document.getElementById('site-accentColorPicker').value = accent;
@@ -1615,8 +1690,8 @@
       const list = (CMS_DATA.education && CMS_DATA.education.coursework) || [];
       container.innerHTML = list.map((item, idx) => `
         <div class="flex items-center gap-2">
-          <input type="text" class="w-16 admin-input font-mono text-xs" value="${item.id || ''}" oninput="updateCourseworkItem(${idx}, 'id', this.value)" placeholder="01" />
-          <input type="text" class="flex-1 admin-input text-xs" value="${item.name || ''}" oninput="updateCourseworkItem(${idx}, 'name', this.value)" placeholder="Nama Mata Kuliah" />
+          <input type="text" class="w-16 admin-input font-mono text-xs" value="${escAttr(item.id || '')}" oninput="updateCourseworkItem(${idx}, 'id', this.value)" placeholder="01" />
+          <input type="text" class="flex-1 admin-input text-xs" value="${escAttr(item.name || '')}" oninput="updateCourseworkItem(${idx}, 'name', this.value)" placeholder="Nama Mata Kuliah" />
           <button type="button" onclick="deleteCourseworkItem(${idx})" class="text-xs text-muted hover:text-red-400 p-1">Hapus</button>
         </div>
       `).join('');
@@ -1646,15 +1721,19 @@
       const container = document.getElementById('domainsContainer');
       const domains = (CMS_DATA.expertise && CMS_DATA.expertise.domains) || [];
       container.innerHTML = domains.map((dom, dIdx) => `
-        <div class="border border-[#2E2E30] bg-[#141416] p-4 rounded space-y-3">
+        <div class="border border-[#2A2530] bg-[#040405] p-4 rounded space-y-3">
+          <div class="flex items-center justify-between border-b border-[#1F1C22] pb-2">
+            <span class="font-mono text-xs text-[#D94654]">Domain #${dIdx + 1}: ${escAttr(dom.title || 'Domain')}</span>
+            <button type="button" onclick="deleteDomainItem(${dIdx})" class="text-xs text-red-400 hover:underline">Hapus Domain</button>
+          </div>
           <div class="grid gap-3 sm:grid-cols-2">
             <div>
               <label class="admin-label">Judul Domain</label>
-              <input type="text" class="admin-input text-xs" value="${dom.title || ''}" oninput="updateDomain(${dIdx}, 'title', this.value)" />
+              <input type="text" class="admin-input text-xs" value="${escAttr(dom.title || '')}" oninput="updateDomain(${dIdx}, 'title', this.value)" />
             </div>
             <div>
               <label class="admin-label">Deskripsi Ringkas</label>
-              <input type="text" class="admin-input text-xs" value="${dom.description || ''}" oninput="updateDomain(${dIdx}, 'description', this.value)" />
+              <input type="text" class="admin-input text-xs" value="${escAttr(dom.description || '')}" oninput="updateDomain(${dIdx}, 'description', this.value)" />
             </div>
           </div>
           <div>
@@ -1665,7 +1744,7 @@
             <div class="space-y-2">
               ${(dom.skills || []).map((sk, sIdx) => `
                 <div class="flex items-center gap-2">
-                  <input type="text" class="admin-input py-1 text-xs" value="${sk}" oninput="updateDomainSkill(${dIdx}, ${sIdx}, this.value)" />
+                  <input type="text" class="admin-input py-1 text-xs" value="${escAttr(sk)}" oninput="updateDomainSkill(${dIdx}, ${sIdx}, this.value)" />
                   <button type="button" onclick="deleteDomainSkill(${dIdx}, ${sIdx})" class="text-xs text-muted hover:text-red-400 p-1">✕</button>
                 </div>
               `).join('')}
@@ -1673,6 +1752,28 @@
           </div>
         </div>
       `).join('');
+    }
+
+    function addDomainItem() {
+      if (!CMS_DATA.expertise) CMS_DATA.expertise = {};
+      if (!Array.isArray(CMS_DATA.expertise.domains)) CMS_DATA.expertise.domains = [];
+      const nextNum = CMS_DATA.expertise.domains.length + 1;
+      CMS_DATA.expertise.domains.push({
+        id: 'domain-' + nextNum,
+        title: 'Domain Baru ' + nextNum,
+        description: 'Deskripsi ringkas domain keahlian.',
+        skills: ['Poin Keahlian 1', 'Poin Keahlian 2']
+      });
+      renderDomainsList();
+      triggerAutoSave();
+    }
+
+    function deleteDomainItem(dIdx) {
+      if (confirm('Hapus domain keahlian ini?')) {
+        CMS_DATA.expertise.domains.splice(dIdx, 1);
+        renderDomainsList();
+        triggerAutoSave();
+      }
     }
 
     function updateDomain(dIdx, field, val) {
@@ -1704,11 +1805,11 @@
       const container = document.getElementById('techProfContainer');
       const list = (CMS_DATA.expertise && CMS_DATA.expertise.technicalProficiency) || [];
       container.innerHTML = list.map((item, idx) => `
-        <div class="flex items-center gap-3">
-          <input type="text" class="flex-1 admin-input py-1 text-xs" value="${item.name || ''}" oninput="updateTechProfItem(${idx}, 'name', this.value)" placeholder="Nama Skill" />
-          <div class="flex items-center gap-2 w-36">
-            <input type="range" min="0" max="100" class="w-24 accent-white" value="${item.percent || 80}" oninput="updateTechProfItem(${idx}, 'percent', +this.value); this.nextElementSibling.value = this.value + '%'" />
-            <output class="w-8 font-mono text-xs text-white">${item.percent || 80}%</output>
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-3">
+          <input type="text" class="flex-1 min-w-[140px] admin-input py-1 text-xs" value="${escAttr(item.name || '')}" oninput="updateTechProfItem(${idx}, 'name', this.value)" placeholder="Nama Skill" />
+          <div class="flex items-center gap-2 w-36 shrink-0">
+            <input type="range" min="0" max="100" class="w-24 accent-[#D94654]" value="${escAttr(item.percent || 80)}" oninput="updateTechProfItem(${idx}, 'percent', +this.value); this.nextElementSibling.value = this.value + '%'" />
+            <output class="w-8 font-mono text-xs text-white">${escAttr(item.percent || 80)}%</output>
           </div>
           <button type="button" onclick="deleteTechProfItem(${idx})" class="text-xs text-muted hover:text-red-400 p-1">Hapus</button>
         </div>
@@ -1738,12 +1839,12 @@
       const container = document.getElementById('certsContainer');
       const list = (CMS_DATA.expertise && CMS_DATA.expertise.certifications) || [];
       container.innerHTML = list.map((item, idx) => `
-        <div class="border border-[#2E2E30] bg-[#141416] p-3 rounded space-y-2 relative">
+        <div class="border border-[#2A2530] bg-[#040405] p-3 rounded space-y-2 relative">
           <button type="button" onclick="deleteCertItem(${idx})" class="absolute top-2 right-2 text-xs text-muted hover:text-red-400">Hapus</button>
-          <input type="text" class="admin-input py-1 text-xs" value="${item.title || ''}" oninput="updateCertItem(${idx}, 'title', this.value)" placeholder="Nama Sertifikasi" />
+          <input type="text" class="admin-input py-1 text-xs" value="${escAttr(item.title || '')}" oninput="updateCertItem(${idx}, 'title', this.value)" placeholder="Nama Sertifikasi" />
           <div class="grid grid-cols-2 gap-2">
-            <input type="text" class="admin-input py-1 text-xs" value="${item.issuer || ''}" oninput="updateCertItem(${idx}, 'issuer', this.value)" placeholder="Penerbit" />
-            <input type="text" class="admin-input py-1 text-xs font-mono" value="${item.score || ''}" oninput="updateCertItem(${idx}, 'score', this.value)" placeholder="Skor / Tahun" />
+            <input type="text" class="admin-input py-1 text-xs" value="${escAttr(item.issuer || '')}" oninput="updateCertItem(${idx}, 'issuer', this.value)" placeholder="Penerbit" />
+            <input type="text" class="admin-input py-1 text-xs font-mono" value="${escAttr(item.score || '')}" oninput="updateCertItem(${idx}, 'score', this.value)" placeholder="Skor / Tahun" />
           </div>
         </div>
       `).join('');
@@ -1773,9 +1874,9 @@
       const list = (CMS_DATA.expertise && CMS_DATA.expertise.languages) || [];
       container.innerHTML = list.map((item, idx) => `
         <div class="flex items-center gap-2">
-          <input type="text" class="w-1/3 admin-input py-1 text-xs" value="${item.name || ''}" oninput="updateLangItem(${idx}, 'name', this.value)" placeholder="Bahasa" />
-          <input type="text" class="w-1/3 admin-input py-1 text-xs" value="${item.level || ''}" oninput="updateLangItem(${idx}, 'level', this.value)" placeholder="Tingkat Kemampuan" />
-          <input type="range" min="0" max="100" class="w-1/3 accent-white" value="${item.percent || 70}" oninput="updateLangItem(${idx}, 'percent', +this.value)" />
+          <input type="text" class="w-1/3 admin-input py-1 text-xs" value="${escAttr(item.name || '')}" oninput="updateLangItem(${idx}, 'name', this.value)" placeholder="Bahasa" />
+          <input type="text" class="w-1/3 admin-input py-1 text-xs" value="${escAttr(item.level || '')}" oninput="updateLangItem(${idx}, 'level', this.value)" placeholder="Tingkat Kemampuan" />
+          <input type="range" min="0" max="100" class="w-1/3 accent-[#D94654]" value="${escAttr(item.percent || 70)}" oninput="updateLangItem(${idx}, 'percent', +this.value)" />
           <button type="button" onclick="deleteLangItem(${idx})" class="text-xs text-muted hover:text-red-400 p-1">✕</button>
         </div>
       `).join('');
@@ -1810,9 +1911,9 @@
       }
 
       container.innerHTML = list.map((item, idx) => `
-        <div class="border border-[#2E2E30] bg-[#141416] p-4 rounded space-y-3">
-          <div class="flex items-center justify-between border-b border-[#2E2E30] pb-2">
-            <span class="text-xs font-mono font-semibold text-white">#${idx + 1}: ${item.title || 'Tanpa Judul'}</span>
+        <div class="border border-[#2A2530] bg-[#040405] p-4 rounded space-y-3">
+          <div class="flex items-center justify-between border-b border-[#1F1C22] pb-2">
+            <span class="text-xs font-mono font-semibold text-white">#${idx + 1}: ${escAttr(item.title || 'Tanpa Judul')}</span>
             <button type="button" onclick="deleteAchievementItem(${idx})" class="text-xs text-red-400 hover:underline">Hapus</button>
           </div>
           <div class="grid gap-3 sm:grid-cols-3">
@@ -1825,24 +1926,24 @@
             </div>
             <div>
               <label class="admin-label">Label Penghargaan</label>
-              <input type="text" class="admin-input py-1 text-xs" value="${item.badge || ''}" oninput="updateAchievementItem(${idx}, 'badge', this.value)" placeholder="Juara 3 / Finalis" />
+              <input type="text" class="admin-input py-1 text-xs" value="${escAttr(item.badge || '')}" oninput="updateAchievementItem(${idx}, 'badge', this.value)" placeholder="Juara 3 / Finalis" />
             </div>
             <div>
               <label class="admin-label">Waktu / Periode</label>
-              <input type="text" class="admin-input py-1 text-xs font-mono" value="${item.period || ''}" oninput="updateAchievementItem(${idx}, 'period', this.value)" placeholder="2025" />
+              <input type="text" class="admin-input py-1 text-xs font-mono" value="${escAttr(item.period || '')}" oninput="updateAchievementItem(${idx}, 'period', this.value)" placeholder="2025" />
             </div>
           </div>
           <div>
             <label class="admin-label">Nama Kegiatan / Kompetisi</label>
-            <input type="text" class="admin-input py-1 text-xs" value="${item.title || ''}" oninput="updateAchievementItem(${idx}, 'title', this.value)" />
+            <input type="text" class="admin-input py-1 text-xs" value="${escAttr(item.title || '')}" oninput="updateAchievementItem(${idx}, 'title', this.value)" />
           </div>
           <div>
             <label class="admin-label">Penyelenggara</label>
-            <input type="text" class="admin-input py-1 text-xs" value="${item.organizer || ''}" oninput="updateAchievementItem(${idx}, 'organizer', this.value)" />
+            <input type="text" class="admin-input py-1 text-xs" value="${escAttr(item.organizer || '')}" oninput="updateAchievementItem(${idx}, 'organizer', this.value)" />
           </div>
           <div>
             <label class="admin-label">Deskripsi Ringkas</label>
-            <textarea rows="2" class="admin-input py-1 text-xs" oninput="updateAchievementItem(${idx}, 'description', this.value)">${item.description || ''}</textarea>
+            <textarea rows="2" class="admin-input py-1 text-xs" oninput="updateAchievementItem(${idx}, 'description', this.value)">${escAttr(item.description || '')}</textarea>
           </div>
         </div>
       `).join('');
@@ -1885,32 +1986,32 @@
         const previewSrc = normalizeImageUrl(photo.src || '');
         const isDataUrl = (photo.src || '').startsWith('data:');
         return `
-        <div class="border border-[#2E2E30] bg-[#141416] p-3 rounded space-y-2.5">
+        <div class="border border-[#2A2530] bg-[#040405] p-3 rounded space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs text-muted font-mono">Foto #${idx + 1} ${isDataUrl ? '(Upload Lokal)' : ''}</span>
             <div class="flex items-center gap-2">
-              <label class="cursor-pointer py-1 px-2.5 rounded border border-[#2E2E30] bg-[#0B0B0C] text-[11px] font-medium text-white hover:border-[#F2F2F0]">
+              <label class="cursor-pointer py-1 px-2.5 rounded border border-[#2A2530] bg-[#0A0A0D] text-[11px] font-medium text-white hover:border-[#D94654]">
                 <span>Upload Lokal</span>
                 <input type="file" accept="image/*" class="hidden" onchange="handleGalleryUpload(${idx}, event)" />
               </label>
               <button type="button" onclick="deleteGalleryItem(${idx})" class="text-xs text-red-400 hover:underline">Hapus</button>
             </div>
           </div>
-          <div class="h-32 w-full rounded overflow-hidden bg-[#0B0B0C] border border-[#2E2E30]">
-            <img id="gallery-preview-${idx}" src="${previewSrc}" alt="${photo.alt || ''}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x400/141416/9A9A9E?text=Foto'" />
+          <div class="h-32 w-full rounded overflow-hidden bg-[#0A0A0D] border border-[#1F1C22]">
+            <img id="gallery-preview-${idx}" src="${escAttr(previewSrc)}" alt="${escAttr(photo.alt || '')}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x400/141416/9A9A9E?text=Foto'" />
           </div>
           <div>
             <label class="admin-label">Path Gambar / Link Google Drive</label>
-            <input type="text" class="admin-input py-1 text-xs font-mono" value="${isDataUrl ? '[Uploaded Local Image]' : (photo.src || '')}"
+            <input type="text" class="admin-input py-1 text-xs font-mono" value="${isDataUrl ? '[Uploaded Local Image]' : escAttr(photo.src || '')}"
               oninput="updateGallerySrc(${idx}, this)" placeholder="images/foto.jpg atau link share Google Drive" />
           </div>
           <div>
             <label class="admin-label">Judul Foto (Caption)</label>
-            <input type="text" class="admin-input py-1 text-xs" value="${photo.caption || ''}" oninput="updateGalleryItem(${idx}, 'caption', this.value)" />
+            <input type="text" class="admin-input py-1 text-xs" value="${escAttr(photo.caption || '')}" oninput="updateGalleryItem(${idx}, 'caption', this.value)" />
           </div>
           <div>
             <label class="admin-label">Deskripsi Alt</label>
-            <input type="text" class="admin-input py-1 text-xs" value="${photo.alt || ''}" oninput="updateGalleryItem(${idx}, 'alt', this.value)" />
+            <input type="text" class="admin-input py-1 text-xs" value="${escAttr(photo.alt || '')}" oninput="updateGalleryItem(${idx}, 'alt', this.value)" />
           </div>
         </div>
       `;
@@ -1956,37 +2057,37 @@
       container.innerHTML = list.map((track, idx) => {
         const isYt = !!extractYouTubeId(track.file || '');
         return `
-        <div class="border border-[#2E2E30] bg-[#141416] p-4 rounded space-y-3">
-          <div class="flex items-center justify-between border-b border-[#2E2E30] pb-2">
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-mono text-white">#${idx + 1}: ${track.title || 'Lagu'}</span>
-              <span id="track-source-badge-${idx}" class="rounded px-2 py-0.5 font-mono text-[10px] font-semibold ${isYt ? 'bg-red-900/50 text-red-300 border border-red-500/40' : 'bg-[#1C1C1E] text-[#A8A6AE] border border-[#2E2E30]'}">${isYt ? 'YouTube' : 'MP3'}</span>
+        <div class="border border-[#2A2530] bg-[#040405] p-4 rounded space-y-3">
+          <div class="flex items-center justify-between border-b border-[#1F1C22] pb-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-xs font-mono text-white truncate">#${idx + 1}: ${escAttr(track.title || 'Lagu')}</span>
+              <span id="track-source-badge-${idx}" class="rounded px-2 py-0.5 font-mono text-[10px] font-semibold shrink-0 ${isYt ? 'bg-red-900/50 text-red-300 border border-red-500/40' : 'bg-[#110B0E] text-[#CFC9C2] border border-[#2A2530]'}">${isYt ? 'YouTube' : 'MP3'}</span>
             </div>
-            <button type="button" onclick="deletePlaylistItem(${idx})" class="text-xs text-red-400 hover:underline">Hapus</button>
+            <button type="button" onclick="deletePlaylistItem(${idx})" class="text-xs text-red-400 hover:underline shrink-0">Hapus</button>
           </div>
           <div class="grid gap-3 sm:grid-cols-2">
             <div>
               <label class="admin-label">Judul Lagu</label>
-              <input type="text" class="admin-input py-1 text-xs" value="${track.title || ''}" oninput="updatePlaylistItem(${idx}, 'title', this.value)" />
+              <input type="text" class="admin-input py-1 text-xs" value="${escAttr(track.title || '')}" oninput="updatePlaylistItem(${idx}, 'title', this.value)" />
             </div>
             <div>
               <label class="admin-label">Penyanyi / Artis</label>
-              <input type="text" class="admin-input py-1 text-xs" value="${track.artist || ''}" oninput="updatePlaylistItem(${idx}, 'artist', this.value)" />
+              <input type="text" class="admin-input py-1 text-xs" value="${escAttr(track.artist || '')}" oninput="updatePlaylistItem(${idx}, 'artist', this.value)" />
             </div>
           </div>
           <div class="grid gap-3 sm:grid-cols-2">
             <div>
               <label class="admin-label">Tag Genre / Mood</label>
-              <input type="text" class="admin-input py-1 text-xs" value="${track.tag || ''}" oninput="updatePlaylistItem(${idx}, 'tag', this.value)" />
+              <input type="text" class="admin-input py-1 text-xs" value="${escAttr(track.tag || '')}" oninput="updatePlaylistItem(${idx}, 'tag', this.value)" />
             </div>
             <div>
               <label class="admin-label">Kode Singkat Label Vinyl</label>
-              <input type="text" maxlength="4" class="admin-input py-1 text-xs font-mono uppercase" value="${track.coverCode || ''}" oninput="updatePlaylistItem(${idx}, 'coverCode', this.value.toUpperCase())" />
+              <input type="text" maxlength="4" class="admin-input py-1 text-xs font-mono uppercase" value="${escAttr(track.coverCode || '')}" oninput="updatePlaylistItem(${idx}, 'coverCode', this.value.toUpperCase())" />
             </div>
           </div>
           <div>
             <label class="admin-label">Path File Audio (MP3) atau Link YouTube</label>
-            <input type="text" class="admin-input py-1 text-xs font-mono" value="${track.file || ''}"
+            <input type="text" class="admin-input py-1 text-xs font-mono" value="${escAttr(track.file || '')}"
               placeholder="sounds/lagu.mp3 atau https://youtu.be/VIDEO_ID"
               oninput="updatePlaylistSource(${idx}, this.value)" />
             <span class="admin-hint">Mendukung file MP3 lokal, URL MP3 langsung, atau link YouTube (video dengan embed aktif).</span>
@@ -2098,13 +2199,14 @@
       if (!confirm('Ganti seluruh draft saat ini dengan Template Kosong (Starter) untuk pengguna baru? Data asli di server tidak akan terhapus sebelum Anda mengunduh dan mengganti data/content.json.')) {
         return;
       }
+      const preservedAuth = CMS_DATA && CMS_DATA.site && CMS_DATA.site.cmsAuth ? CMS_DATA.site.cmsAuth : undefined;
       CMS_DATA = {
         site: {
           themePreset: 'split-duotone',
           comicFxEnabled: true,
           titleSuffix: 'Portfolio & CV',
           footerNote: 'Personal Portfolio.',
-          accentColor: '#F05252',
+          accentColor: '#D94654',
           watermarkEnabled: false,
           watermarkText: 'YN',
           watermarkSeal: '',
@@ -2234,6 +2336,9 @@
           }
         ]
       };
+      if (preservedAuth) {
+        CMS_DATA.site.cmsAuth = preservedAuth;
+      }
       persistDraft();
       populateForm();
       showToast('Template Kosong (Starter) dimuat', 'amber');
