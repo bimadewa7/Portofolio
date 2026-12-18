@@ -112,14 +112,17 @@
           Skills &amp; Expertise
         </h1>
         <p class="mt-4 text-base sm:text-lg leading-relaxed text-[#8E8891] max-w-2xl">
-          Tap any domain card below to unveil detailed skills, or use Reveal All to inspect everything at once.
+          Scratch the metallic foil on desktop (or tap on mobile) to unveil each skill domain, or use Reveal All to inspect everything at once.
         </p>
       </div>
 
       <!-- Domain Veil Controls -->
       <div class="mt-8 mb-4 flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-3">
-          <span class="font-arcade-score text-[9px] sm:text-[10px] text-[var(--accent)]">❖ TAP CARD TO UNVEIL</span>
+          <span class="font-arcade-score text-[9px] sm:text-[10px] text-[var(--accent)]">
+            <span class="hidden sm:inline">❖ SCRATCH TO UNVEIL</span>
+            <span class="sm:hidden">❖ TAP CARD TO UNVEIL</span>
+          </span>
           <span id="scratchStatus" class="font-mono text-xs text-[#8E8891]">0 / 4 UNVEILED</span>
         </div>
         <div class="flex flex-wrap items-center gap-2">

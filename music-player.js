@@ -1982,6 +1982,10 @@
         }
       ];
 
+      const isDesktopScratcher = () =>
+        window.innerWidth >= 640 &&
+        (!window.matchMedia || window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+
       function updateScratchStatus() {
         const grid = document.getElementById('expertiseScratchGrid') || document.querySelector('[data-cms-list="expertise.domains"]');
         const statusEl = document.getElementById('scratchStatus');
@@ -1989,6 +1993,273 @@
         const cards = grid.querySelectorAll('.veil-card');
         const unveiledCount = grid.querySelectorAll('.veil-card.is-unveiled').length;
         statusEl.textContent = `${unveiledCount} / ${cards.length} UNVEILED`;
+      }
+
+      function paintMetallicFoil(canvas, slotNum, title, skillsCount) {
+        if (!canvas || !canvas.parentElement) return;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
+
+        const w = rect.width;
+        const h = rect.height;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        if (!ctx) return;
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.clearRect(0, 0, w, h);
+
+        // Tarnished pewter metallic foil gradient matching .veil-curtain
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, '#28242E');
+        grad.addColorStop(0.22, '#403A48');
+        grad.addColorStop(0.46, '#1D1A22');
+        grad.addColorStop(0.68, '#36313E');
+        grad.addColorStop(0.86, '#17141B');
+        grad.addColorStop(1, '#2D2834');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Diagonal brushed striations
+        ctx.save();
+        for (let offset = -h; offset < w + h; offset += 12) {
+          ctx.beginPath();
+          ctx.moveTo(offset, 0);
+          ctx.lineTo(offset + h, h);
+          ctx.strokeStyle = 'rgba(207, 201, 194, 0.08)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(offset + 6, 0);
+          ctx.lineTo(offset + 6 + h, h);
+          ctx.strokeStyle = 'rgba(4, 4, 5, 0.22)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Deterministic metallic micro-specks
+        const speckCount = 140;
+        for (let i = 0; i < speckCount; i++) {
+          const sx = ((i * 73 + slotNum * 37) % 997) / 997 * w;
+          const sy = ((i * 151 + slotNum * 59) % 991) / 991 * h;
+          const alpha = i % 3 === 0 ? 0.14 : 0.07;
+          ctx.fillStyle = i % 2 === 0 ? `rgba(228, 223, 217, ${alpha})` : `rgba(4, 4, 5, ${alpha + 0.08})`;
+          ctx.fillRect(sx, sy, 1.5, 1.5);
+        }
+
+        // Inner etched gothic border
+        ctx.strokeStyle = 'rgba(4, 4, 5, 0.72)';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(2.5, 2.5, w - 5, h - 5);
+
+        const isOdd = slotNum % 2 === 1;
+        ctx.strokeStyle = isOdd ? 'rgba(217, 70, 84, 0.42)' : 'rgba(207, 201, 194, 0.36)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(5.5, 5.5, w - 11, h - 11);
+
+        const padX = 20;
+        const numStr = String(slotNum).padStart(2, '0');
+
+        // Top header row
+        ctx.textBaseline = 'middle';
+        ctx.font = '600 10px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#E4DFD9';
+        ctx.textAlign = 'left';
+        ctx.fillText(`DOMAIN ${numStr}`, padX, 28);
+
+        ctx.font = '13px sans-serif';
+        ctx.fillStyle = isOdd ? '#D94654' : '#CFC9C2';
+        ctx.textAlign = 'right';
+        ctx.fillText('❖', w - padX, 28);
+
+        // Centered Domain Title wrapped across up to 2 lines
+        ctx.font = '700 19px "Cinzel", Georgia, serif';
+        ctx.fillStyle = '#E4DFD9';
+        ctx.textAlign = 'center';
+        const maxTextW = w - padX * 2 - 12;
+        const words = String(title || 'Domain').split(/\s+/).filter(Boolean);
+        const lines = [];
+        let curLine = '';
+        words.forEach((word) => {
+          const testLine = curLine ? `${curLine} ${word}` : word;
+          if (ctx.measureText(testLine).width > maxTextW && curLine) {
+            lines.push(curLine);
+            curLine = word;
+          } else {
+            curLine = testLine;
+          }
+        });
+        if (curLine) lines.push(curLine);
+
+        const lineHeight = 25;
+        const centerY = h / 2 - 16;
+        const startY = centerY - ((lines.length - 1) * lineHeight) / 2;
+        lines.slice(0, 3).forEach((ln, idx) => {
+          ctx.fillText(ln, w / 2, startY + idx * lineHeight);
+        });
+
+        // Pill badge: SCRATCH TO UNVEIL
+        const pillText = '✦ SCRATCH TO UNVEIL';
+        ctx.font = '9px "Press Start 2P", monospace';
+        const pillMetrics = ctx.measureText(pillText);
+        const pillW = Math.min(w - padX * 2, pillMetrics.width + 26);
+        const pillH = 26;
+        const pillX = (w - pillW) / 2;
+        const pillY = startY + (Math.min(lines.length, 3) - 1) * lineHeight + 24;
+
+        ctx.fillStyle = '#040405';
+        ctx.fillRect(pillX + 3, pillY + 3, pillW, pillH);
+        ctx.fillStyle = 'rgba(8, 7, 11, 0.94)';
+        ctx.fillRect(pillX, pillY, pillW, pillH);
+        ctx.strokeStyle = '#D94654';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(pillX, pillY, pillW, pillH);
+
+        ctx.fillStyle = '#E4DFD9';
+        ctx.textAlign = 'center';
+        ctx.fillText(pillText, w / 2, pillY + pillH / 2 + 1);
+
+        // Bottom footer row
+        ctx.font = '600 9px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#CFC9C2';
+        ctx.textAlign = 'left';
+        ctx.fillText(`${skillsCount} SKILLS`, padX, h - 20);
+        ctx.textAlign = 'right';
+        ctx.fillText('RUB WITH CURSOR', w - padX, h - 20);
+      }
+
+      function bindDesktopScratch(cardEl, canvas, slotNum, rawTitle, skillsCount) {
+        if (!cardEl || !canvas) return;
+        cardEl._hasScratchProgress = false;
+        cardEl._foilWidth = 0;
+        cardEl._foilHeight = 0;
+        cardEl._repaintFoil = (force) => {
+          const rect = cardEl.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0) return;
+          const sizeChanged = Math.abs(rect.width - cardEl._foilWidth) > 2 || Math.abs(rect.height - cardEl._foilHeight) > 2;
+          if (!force && !sizeChanged && cardEl._foilWidth > 0) return;
+          if (!force && cardEl._hasScratchProgress && !sizeChanged) return;
+          cardEl._foilWidth = rect.width;
+          cardEl._foilHeight = rect.height;
+          paintMetallicFoil(canvas, slotNum, rawTitle, skillsCount);
+        };
+
+        let isScratching = false;
+        let lastPoint = null;
+        let moveTick = 0;
+
+        const getLocalPoint = (e) => {
+          const r = canvas.getBoundingClientRect();
+          return {
+            x: e.clientX - r.left,
+            y: e.clientY - r.top
+          };
+        };
+
+        const eraseAt = (pt, prevPt) => {
+          const ctx = canvas.getContext('2d', { willReadFrequently: true });
+          if (!ctx) return;
+          ctx.save();
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.lineWidth = 48;
+          ctx.strokeStyle = 'rgba(0, 0, 0, 1)';
+          ctx.beginPath();
+          if (prevPt) {
+            ctx.moveTo(prevPt.x, prevPt.y);
+            ctx.lineTo(pt.x, pt.y);
+          } else {
+            ctx.moveTo(pt.x, pt.y);
+            ctx.lineTo(pt.x + 0.1, pt.y + 0.1);
+          }
+          ctx.stroke();
+
+          ctx.fillStyle = 'rgba(0, 0, 0, 1)';
+          for (let f = 0; f < 3; f++) {
+            const angle = Math.random() * Math.PI * 2;
+            const dist = 16 + Math.random() * 14;
+            const radius = 3 + Math.random() * 4;
+            ctx.beginPath();
+            ctx.arc(pt.x + Math.cos(angle) * dist, pt.y + Math.sin(angle) * dist, radius, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        };
+
+        const checkClearedRatio = (clientX, clientY) => {
+          if (cardEl.classList.contains('is-unveiled')) return;
+          const ctx = canvas.getContext('2d', { willReadFrequently: true });
+          if (!ctx || canvas.width <= 0 || canvas.height <= 0) return;
+          try {
+            const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+            const step = 6 * 4;
+            let cleared = 0;
+            let total = 0;
+            for (let i = 3; i < data.length; i += step) {
+              total++;
+              if (data[i] < 96) cleared++;
+            }
+            if (total > 0 && cleared / total >= 0.38) {
+              isScratching = false;
+              lastPoint = null;
+              setCardUnveiled(cardEl, true, clientX, clientY, slotNum);
+              updateScratchStatus();
+            }
+          } catch (_err) {
+            // Ignore readback failures
+          }
+        };
+
+        canvas.addEventListener('pointerdown', (e) => {
+          if (!isDesktopScratcher() || cardEl.classList.contains('is-unveiled')) return;
+          if (e.button !== 0 && e.pointerType === 'mouse') return;
+          isScratching = true;
+          cardEl._hasScratchProgress = true;
+          moveTick = 0;
+          lastPoint = getLocalPoint(e);
+          try {
+            canvas.setPointerCapture(e.pointerId);
+          } catch (_err) {
+            // Ignore pointer capture errors
+          }
+          eraseAt(lastPoint, null);
+          checkClearedRatio(e.clientX, e.clientY);
+        });
+
+        canvas.addEventListener('pointermove', (e) => {
+          if (!isScratching || cardEl.classList.contains('is-unveiled')) return;
+          const pt = getLocalPoint(e);
+          eraseAt(pt, lastPoint);
+          lastPoint = pt;
+          moveTick++;
+          if (moveTick % 6 === 0) {
+            checkClearedRatio(e.clientX, e.clientY);
+          }
+        });
+
+        const stopScratch = (e) => {
+          if (!isScratching) return;
+          isScratching = false;
+          lastPoint = null;
+          if (e && canvas.hasPointerCapture && canvas.hasPointerCapture(e.pointerId)) {
+            try {
+              canvas.releasePointerCapture(e.pointerId);
+            } catch (_err) {
+              // Ignore release errors
+            }
+          }
+          if (e) checkClearedRatio(e.clientX, e.clientY);
+        };
+
+        canvas.addEventListener('pointerup', stopScratch);
+        canvas.addEventListener('pointercancel', stopScratch);
       }
 
       function setCardUnveiled(cardEl, isOpen, originX, originY, slotNum) {
@@ -2001,6 +2272,12 @@
           stateTag.textContent = isOpen ? 'UNVEILED' : 'SEALED';
           stateTag.classList.toggle('text-[var(--accent-alt)]', isOpen);
           stateTag.classList.toggle('text-[#8E8891]', !isOpen);
+        }
+        if (!isOpen) {
+          cardEl._hasScratchProgress = false;
+          if (typeof cardEl._repaintFoil === 'function' && isDesktopScratcher()) {
+            cardEl._repaintFoil(true);
+          }
         }
         if (isOpen && !wasOpen && typeof window.triggerComicPop === 'function') {
           let x = originX;
@@ -2122,7 +2399,7 @@
           const glyphColor = slotNum % 2 === 1 ? 'text-[var(--accent)]' : 'text-[#CFC9C2]';
 
           return `
-            <div class="veil-card" tabindex="0" role="button" aria-pressed="false" data-slot="${slotNum}" aria-label="Domain ${numStr}: ${title}. Tap or press Enter to unveil skills.">
+            <div class="veil-card has-scratch-canvas" tabindex="0" role="button" aria-pressed="false" data-slot="${slotNum}" aria-label="Domain ${numStr}: ${title}. Scratch on desktop or tap on mobile to unveil skills.">
               <div class="veil-card-body">
                 <div>
                   <div class="flex items-center justify-between border-b border-[#1F1C22] pb-2.5">
@@ -2152,6 +2429,7 @@
                   <span>SEALED</span>
                 </div>
               </div>
+              <canvas class="veil-scratch-canvas" aria-hidden="true"></canvas>
             </div>
           `;
         }).join('');
@@ -2176,10 +2454,16 @@
         const cards = Array.from(grid.querySelectorAll('.veil-card'));
         cards.forEach((cardEl, idx) => {
           const slotNum = idx + 1;
+          const dom = source[idx] || {};
+          const rawTitle = dom.title || 'Domain';
+          const skillsCount = Array.isArray(dom.skills) ? dom.skills.length : 0;
           const curtain = cardEl.querySelector('.veil-curtain');
+          const canvas = cardEl.querySelector('.veil-scratch-canvas');
+
+          bindDesktopScratch(cardEl, canvas, slotNum, rawTitle, skillsCount);
 
           cardEl.addEventListener('pointermove', (e) => {
-            if (e.pointerType !== 'mouse' || !curtain || cardEl.classList.contains('is-unveiled')) return;
+            if (e.pointerType !== 'mouse' || isDesktopScratcher() || !curtain || cardEl.classList.contains('is-unveiled')) return;
             const rect = curtain.getBoundingClientRect();
             if (rect.width <= 0 || rect.height <= 0) return;
             const xPct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
@@ -2196,6 +2480,7 @@
 
           cardEl.addEventListener('click', (e) => {
             if (Date.now() < suppressSlideClickUntil) return;
+            if (isDesktopScratcher() && cardEl.classList.contains('has-scratch-canvas')) return;
             if (window.innerWidth < 640 && !cardEl.classList.contains('is-slide-active')) {
               window.jumpExpertiseSlide(idx);
               return;
@@ -2214,6 +2499,34 @@
             }
           });
         });
+
+        const repaintSealedFoils = (force) => {
+          if (!isDesktopScratcher()) return;
+          cards.forEach((cardEl) => {
+            if (!cardEl.classList.contains('is-unveiled') && typeof cardEl._repaintFoil === 'function') {
+              cardEl._repaintFoil(force);
+            }
+          });
+        };
+
+        if (typeof ResizeObserver !== 'undefined') {
+          window._expertiseResizeObserver = new ResizeObserver(() => {
+            repaintSealedFoils(false);
+          });
+          cards.forEach((cardEl) => window._expertiseResizeObserver.observe(cardEl));
+        }
+
+        requestAnimationFrame(() => repaintSealedFoils(true));
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => {
+            if (!isDesktopScratcher()) return;
+            cards.forEach((cardEl) => {
+              if (!cardEl.classList.contains('is-unveiled') && !cardEl._hasScratchProgress && typeof cardEl._repaintFoil === 'function') {
+                cardEl._repaintFoil(true);
+              }
+            });
+          });
+        }
 
         bindMobileCarouselSwipe(grid);
         syncMobileCarousel();
