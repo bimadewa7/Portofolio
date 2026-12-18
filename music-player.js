@@ -1464,6 +1464,7 @@
       href.startsWith('tel:') ||
       href.startsWith('javascript:') ||
       href.includes('admin.html') ||
+      href.includes('cv.html') ||
       link.getAttribute('target') === '_blank'
     ) {
       return null;

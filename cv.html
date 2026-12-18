@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV - Bima Arya Dewa</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    :root {
+      --ink: #16151A;
+      --ink-muted: #524E5B;
+      --rule: #DCD7DF;
+      --crimson: #8A1622;
+      --paper: #FFFFFF;
+      --backdrop: #09080C;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--backdrop);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #040405;
+      border-bottom: 1px solid #2A2530;
+      color: #CFC9C2;
+      padding: 0.75rem 1.25rem;
+    }
+
+    .toolbar-inner {
+      max-width: 210mm;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .toolbar-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 40px;
+      padding: 0.45rem 0.9rem;
+      border-radius: 2px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .toolbar-btn-back {
+      border: 1px solid #46404D;
+      background: #0A0A0D;
+      color: #CFC9C2;
+    }
+
+    .toolbar-btn-back:hover {
+      border-color: #CFC9C2;
+      color: #FFFFFF;
+    }
+
+    .toolbar-btn-print {
+      border: 1px solid #D94654;
+      background: #5C0A12;
+      color: #FFFFFF;
+    }
+
+    .toolbar-btn-print:hover {
+      background: #78101A;
+    }
+
+    .toolbar-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #9E97A6;
+    }
+
+    .sheet-wrap {
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    .cv-sheet {
+      max-width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      background: var(--paper);
+      padding: 14mm 16mm;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .cv-header {
+      border-bottom: 2px solid var(--crimson);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .cv-name {
+      margin: 0;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #0D0C10;
+      line-height: 1.15;
+    }
+
+    .cv-role-row {
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cv-role {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--crimson);
+    }
+
+    .cv-status-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--crimson);
+      border: 1px solid rgba(138, 22, 34, 0.35);
+      background: #FDF4F5;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .cv-contact-bar {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .cv-contact-bar a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .cv-section {
+      margin-top: 13px;
+      break-inside: avoid-page;
+    }
+
+    .cv-section-title {
+      margin: 0 0 7px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--rule);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--crimson);
+    }
+
+    .cv-summary {
+      margin: 0;
+      font-size: 12.8px;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .edu-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .edu-school {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0D0C10;
+    }
+
+    .edu-period {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .edu-meta {
+      margin-top: 2px;
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+
+    .course-list {
+      margin: 6px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 3px 16px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .course-list li strong {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--crimson);
+      margin-right: 6px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 18px;
+    }
+
+    .skill-domain-title {
+      margin: 0 0 3px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0D0C10;
+    }
+
+    .skill-bullets {
+      margin: 0;
+      padding-left: 15px;
+      font-size: 11.8px;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .prof-strip {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--rule);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .prof-strip strong {
+      color: var(--ink);
+    }
+
+    .ach-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ach-item {
+      break-inside: avoid;
+    }
+
+    .ach-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .ach-title {
+      font-size: 12.6px;
+      font-weight: 700;
+      color: #0D0C10;
+    }
+
+    .ach-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--crimson);
+    }
+
+    .ach-org {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+
+    .ach-desc {
+      margin: 2px 0 0;
+      font-size: 11.8px;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .intern-note {
+      margin-top: 8px;
+      padding: 6px 10px;
+      border-left: 2.5px solid var(--crimson);
+      background: #FAF8FB;
+      font-size: 11.8px;
+      color: var(--ink);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 18px;
+    }
+
+    .compact-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 12px;
+      color: var(--ink);
+    }
+
+    .compact-list li + li {
+      margin-top: 4px;
+    }
+
+    .compact-sub {
+      color: var(--ink-muted);
+      font-size: 11.2px;
+    }
+
+    @media (max-width: 640px) {
+      .cv-sheet {
+        padding: 18px 16px;
+        min-height: auto;
+      }
+      .course-list,
+      .skills-grid,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @page {
+      size: A4;
+      margin: 12mm 14mm;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .sheet-wrap {
+        padding: 0;
+      }
+      .cv-sheet {
+        max-width: none;
+        min-height: auto;
+        padding: 0;
+        box-shadow: none;
+      }
+      .cv-section {
+        break-inside: auto;
+      }
+      .ach-item,
+      .skills-grid > div {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-inner">
+      <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+        <a href="bio.html" class="toolbar-btn toolbar-btn-back">&larr; Back to Portfolio</a>
+        <span id="cvDataSource" class="toolbar-badge">Loading data...</span>
+      </div>
+      <button type="button" onclick="window.print()" class="toolbar-btn toolbar-btn-print">
+        Save / Print PDF (A4)
+      </button>
+    </div>
+  </div>
+
+  <main class="sheet-wrap">
+    <article id="cvSheet" class="cv-sheet" aria-label="Curriculum Vitae">
+      <p style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#524E5B;">Loading curriculum vitae...</p>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const DRAFT_KEY = 'cms_draft_content';
+      const DATA_URL = 'data/content.json';
+
+      function escHtml(value) {
+        if (value === undefined || value === null) return '';
+        return String(value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function renderCv(data, sourceLabel) {
+        const sheet = document.getElementById('cvSheet');
+        const sourceEl = document.getElementById('cvDataSource');
+        if (sourceEl) sourceEl.textContent = sourceLabel;
+        if (!sheet || !data) return;
+
+        const profile = data.profile || {};
+        const edu = data.education || {};
+        const exp = data.expertise || {};
+        const ach = data.achievements || {};
+        const contact = data.contact || {};
+
+        const name = escHtml(profile.name || 'Bima Arya Dewa');
+        const role = escHtml(profile.role || 'Computerized Accounting Student');
+        const statusBadge = escHtml(profile.statusBadge || '');
+        const about = escHtml(profile.about || profile.shortBio || '');
+
+        document.title = `CV - ${profile.name || 'Portfolio'}`;
+
+        const contactItems = [];
+        if (contact.email) {
+          const mailHref = escHtml(contact.emailMailto || `mailto:${contact.email}`);
+          contactItems.push(`<a href="${mailHref}">${escHtml(contact.email)}</a>`);
+        }
+        if (contact.phone) {
+          const telHref = escHtml(contact.phoneTel || `tel:${contact.phone}`);
+          contactItems.push(`<a href="${telHref}">${escHtml(contact.phone)}</a>`);
+        }
+        if (contact.locationCopy || contact.location || profile.location) {
+          contactItems.push(`<span>${escHtml(contact.locationCopy || contact.location || profile.location)}</span>`);
+        }
+        if (contact.github) {
+          const ghLabel = String(contact.github).replace(/^https?:\/\//i, '');
+          contactItems.push(`<a href="${escHtml(contact.github)}" target="_blank" rel="noopener noreferrer">${escHtml(ghLabel)}</a>`);
+        }
+
+        const coursework = Array.isArray(edu.coursework) ? edu.coursework : [];
+        const courseworkHtml = coursework.map((c, idx) => {
+          const id = escHtml(c.id || String(idx + 1).padStart(2, '0'));
+          return `<li><strong>A${id}</strong>${escHtml(c.name || '')}</li>`;
+        }).join('');
+
+        const domains = Array.isArray(exp.domains) ? exp.domains : [];
+        const domainsHtml = domains.map((d) => {
+          const skills = Array.isArray(d.skills) ? d.skills : [];
+          return `
+            <div>
+              <h3 class="skill-domain-title">${escHtml(d.title || '')}</h3>
+              <ul class="skill-bullets">
+                ${skills.map((sk) => `<li>${escHtml(sk)}</li>`).join('')}
+              </ul>
+            </div>
+          `;
+        }).join('');
+
+        const techProf = Array.isArray(exp.technicalProficiency) ? exp.technicalProficiency : [];
+        const profStripText = techProf.map((t) => `${escHtml(t.name || '')} (${escHtml(t.percent)}%)`).join(' · ');
+
+        const achItems = Array.isArray(ach.items) ? ach.items : [];
+        const achHtml = achItems.map((item) => `
+          <div class="ach-item">
+            <div class="ach-top">
+              <span class="ach-title">${escHtml(item.title || '')}</span>
+              <span class="ach-badge">${escHtml(item.badge || '')}${item.period ? ' · ' + escHtml(item.period) : ''}</span>
+            </div>
+            <div class="ach-org">${escHtml(item.organizer || '')}${item.category ? ' · ' + escHtml(item.category) : ''}</div>
+            ${item.description ? `<p class="ach-desc">${escHtml(item.description)}</p>` : ''}
+          </div>
+        `).join('');
+
+        const intern = ach.internship || {};
+        const internHtml = intern.description
+          ? `<div class="intern-note"><strong>${escHtml(intern.title || 'Availability')}:</strong> ${escHtml(intern.description)}</div>`
+          : '';
+
+        const certs = Array.isArray(exp.certifications) ? exp.certifications : [];
+        const certsHtml = certs.map((c) => `
+          <li>
+            <strong>${escHtml(c.title || '')}</strong>
+            <div class="compact-sub">${escHtml(c.issuer || '')}${c.score ? ' · ' + escHtml(c.score) : ''}</div>
+          </li>
+        `).join('');
+
+        const langs = Array.isArray(exp.languages) ? exp.languages : [];
+        const langsHtml = langs.map((l) => `
+          <li>
+            <strong>${escHtml(l.name || '')}</strong>
+            <span class="compact-sub"> (${escHtml(l.level || '')})</span>
+          </li>
+        `).join('');
+
+        const eduBadges = [
+          edu.program || profile.field,
+          edu.semesterBadge || (profile.semester ? `Semester ${profile.semester}` : ''),
+          edu.gpaBadge || (profile.gpa ? `GPA ${profile.gpa}` : '')
+        ].filter(Boolean).map(escHtml).join(' · ');
+
+        sheet.innerHTML = `
+          <header class="cv-header">
+            <h1 class="cv-name">${name}</h1>
+            <div class="cv-role-row">
+              <span class="cv-role">${role}</span>
+              ${statusBadge ? `<span class="cv-status-pill">${statusBadge}</span>` : ''}
+            </div>
+            <div class="cv-contact-bar">${contactItems.join('')}</div>
+          </header>
+
+          ${about ? `
+            <section class="cv-section">
+              <h2 class="cv-section-title">Profile Summary</h2>
+              <p class="cv-summary">${about}</p>
+            </section>
+          ` : ''}
+
+          <section class="cv-section">
+            <h2 class="cv-section-title">Education &amp; Relevant Coursework</h2>
+            <div class="edu-head">
+              <span class="edu-school">${escHtml(edu.institution || 'Politeknik Negeri Semarang')}</span>
+              ${edu.periodBadge ? `<span class="edu-period">${escHtml(edu.periodBadge)}</span>` : ''}
+            </div>
+            <div class="edu-meta">${eduBadges}</div>
+            ${courseworkHtml ? `<ul class="course-list">${courseworkHtml}</ul>` : ''}
+          </section>
+
+          <section class="cv-section">
+            <h2 class="cv-section-title">Skills &amp; Expertise</h2>
+            <div class="skills-grid">${domainsHtml}</div>
+            ${profStripText ? `<div class="prof-strip"><strong>Proficiency:</strong> ${profStripText}</div>` : ''}
+          </section>
+
+          <section class="cv-section">
+            <h2 class="cv-section-title">Achievements &amp; Track Record</h2>
+            <div class="ach-list">${achHtml}</div>
+            ${internHtml}
+          </section>
+
+          <section class="cv-section">
+            <h2 class="cv-section-title">Certifications &amp; Languages</h2>
+            <div class="two-col">
+              <div>
+                <ul class="compact-list">${certsHtml}</ul>
+              </div>
+              <div>
+                <ul class="compact-list">${langsHtml}</ul>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      async function initCv() {
+        let data = null;
+        let sourceLabel = 'Live: data/content.json';
+
+        try {
+          const draft = localStorage.getItem(DRAFT_KEY);
+          if (draft) {
+            data = JSON.parse(draft);
+            sourceLabel = 'Preview: CMS Draft';
+          }
+        } catch (_err) {
+          data = null;
+        }
+
+        if (!data) {
+          try {
+            const res = await fetch(DATA_URL + '?t=' + Date.now());
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            data = await res.json();
+          } catch (err) {
+            const sheet = document.getElementById('cvSheet');
+            if (sheet) {
+              sheet.innerHTML = `<p style="color:#8A1622;font-family:'JetBrains Mono',monospace;">Failed to load data/content.json: ${escHtml(err.message)}</p>`;
+            }
+            return;
+          }
+        }
+
+        renderCv(data, sourceLabel);
+
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('print') === '1') {
+          const triggerPrint = () => setTimeout(() => window.print(), 250);
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(triggerPrint).catch(triggerPrint);
+          } else {
+            triggerPrint();
+          }
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initCv);
+      } else {
+        initCv();
+      }
+    })();
+  </script>
+</body>
+
+</html>

@@ -138,12 +138,9 @@
         const name = escapeHtml(c.name);
         const isLast = index === data.education.coursework.length - 1;
         return `
-          <li class="flex items-baseline justify-between gap-4 border-b border-[#1F1C22] py-3.5 ${isLast ? 'border-b-0 pb-0' : ''}">
-            <div class="flex items-baseline gap-4 min-w-0">
-              <span class="font-mono text-xs font-semibold text-[var(--accent)] shrink-0">A${id}</span>
-              <span class="text-[#CFC9C2] font-medium truncate">${name}</span>
-            </div>
-            <span class="font-mono text-[11px] text-[#8E8891] shrink-0">CORE</span>
+          <li class="flex items-baseline gap-4 border-b border-[#1F1C22] py-3.5 ${isLast ? 'border-b-0 pb-0' : ''}">
+            <span class="font-mono text-xs font-semibold text-[var(--accent)] shrink-0">A${id}</span>
+            <span class="text-[#CFC9C2] font-medium truncate">${name}</span>
           </li>
         `;
       }).join('');
