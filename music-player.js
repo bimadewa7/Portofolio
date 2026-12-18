@@ -1689,19 +1689,171 @@
     const mobileLinks = document.querySelectorAll('#mobileDrawer nav a');
     mobileLinks.forEach(a => {
       const href = a.getAttribute('href');
-      if (!href) return;
-      if (a.classList.contains('mobile-cta')) {
-        return;
-      }
+      if (!href || a.classList.contains('mobile-cta')) return;
       const linkTarget = getCurrentPageTarget(href);
       const isTarget = linkTarget === currentTarget;
 
+      a.classList.toggle('is-active', isTarget);
       if (isTarget) {
-        a.className = 'min-h-[44px] flex items-center rounded-none px-3 py-2.5 text-base font-semibold bg-[#110B0E] text-[#CFC9C2] border-2 border-[var(--accent)]';
+        a.setAttribute('aria-current', 'page');
       } else {
-        a.className = 'min-h-[44px] flex items-center rounded-none border-2 border-transparent px-3 py-2.5 text-base text-[#8E8891] hover:bg-[#0A0A0D] hover:text-[#CFC9C2]';
+        a.removeAttribute('aria-current');
+      }
+      const marker = a.querySelector('.nocturne-nav-marker');
+      if (marker) {
+        marker.textContent = isTarget ? '❖' : '→';
       }
     });
+  }
+
+  function ensureNocturneDrawer() {
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    if (!mobileDrawer) return null;
+
+    if (mobileDrawer.parentElement !== document.body) {
+      document.body.appendChild(mobileDrawer);
+    }
+
+    mobileDrawer.classList.remove(
+      'overflow-hidden',
+      'border-t',
+      'border-[#1F1C22]',
+      'bg-[#040405]',
+      'transition-all',
+      'duration-300',
+      'max-h-0',
+      'max-h-[30rem]',
+      'opacity-0',
+      'opacity-100'
+    );
+    mobileDrawer.classList.add('nocturne-drawer', 'lg:hidden');
+
+    if (!mobileDrawer._nocturneBuilt) {
+      mobileDrawer._nocturneBuilt = true;
+      const items = [
+        { href: 'bio.html', num: '01', title: 'Bio', sub: 'Nocturne I · Profile' },
+        { href: 'expertise.html', num: '02', title: 'Expertise', sub: 'Nocturne II · Ledger' },
+        { href: 'achievements.html', num: '03', title: 'Track Record', sub: 'Nocturne III · Dossier' },
+        { href: 'gallery.html', num: '04', title: 'Gallery', sub: 'Nocturne IV · Archive' },
+        { href: 'contact.html', num: '05', title: 'Contact', sub: 'Nocturne V · Dispatch' }
+      ];
+
+      mobileDrawer.innerHTML = `
+        <div class="nocturne-drawer-backdrop" aria-hidden="true"></div>
+        <aside class="nocturne-drawer-panel" role="dialog" aria-modal="true" aria-label="Site navigation">
+          <span class="nocturne-drawer-watermark" aria-hidden="true">玄</span>
+          <div>
+            <div class="nocturne-drawer-head">
+              <div>
+                <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">❖ SIDE A // ARCHIVE INDEX</p>
+                <p data-cms="profile.name" class="mt-0.5 font-display text-sm font-bold text-[#E4DFD9]">Bima Arya Dewa</p>
+              </div>
+              <button id="mobileDrawerCloseBtn" type="button" class="nocturne-drawer-close" aria-label="Close navigation menu">
+                <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+            <nav class="nocturne-drawer-nav" aria-label="Mobile navigation">
+              ${items.map((item, idx) => `
+                <a href="${item.href}" class="nocturne-nav-item" style="--i:${idx};">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="nocturne-nav-num">${item.num}</span>
+                    <div class="min-w-0">
+                      <span class="nocturne-nav-title">${item.title}</span>
+                      <span class="nocturne-nav-sub">${item.sub}</span>
+                    </div>
+                  </div>
+                  <span class="nocturne-nav-marker" aria-hidden="true">→</span>
+                </a>
+              `).join('')}
+            </nav>
+          </div>
+          <div class="nocturne-drawer-foot">
+            <a href="contact.html" class="mobile-cta min-h-[44px] flex items-center justify-center rounded-[2px] bg-[var(--accent-solid)] px-4 py-3 text-center text-sm font-semibold text-[var(--accent-fg)]">
+              Send a Message
+            </a>
+            <div class="nocturne-drawer-quick">
+              <a data-cms-href="contact.github" href="https://github.com/bimadewa7" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a data-cms-href="contact.emailMailto" href="mailto:email.bimaaryadewa@gmail.com">Email</a>
+            </div>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-[#8E8891] text-center">
+              SEMARANG, ID · SEM 5 · GPA 3.7
+            </p>
+          </div>
+        </aside>
+      `;
+
+      const backdrop = mobileDrawer.querySelector('.nocturne-drawer-backdrop');
+      const closeBtn = mobileDrawer.querySelector('#mobileDrawerCloseBtn');
+      const panel = mobileDrawer.querySelector('.nocturne-drawer-panel');
+
+      if (backdrop) backdrop.addEventListener('click', closeMobileDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeMobileDrawer);
+
+      if (panel) {
+        let startX = 0;
+        let startY = 0;
+        let trackingSwipe = false;
+
+        panel.addEventListener('pointerdown', (e) => {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          startX = e.clientX;
+          startY = e.clientY;
+          trackingSwipe = true;
+        });
+
+        panel.addEventListener('pointerup', (e) => {
+          if (!trackingSwipe) return;
+          trackingSwipe = false;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          if (dx > 55 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            closeMobileDrawer();
+          }
+        });
+
+        panel.addEventListener('pointercancel', () => {
+          trackingSwipe = false;
+        });
+      }
+
+      if (!window._nocturneDrawerEscBound) {
+        window._nocturneDrawerEscBound = true;
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            const d = document.getElementById('mobileDrawer');
+            if (d && d.dataset.open === 'true') {
+              closeMobileDrawer();
+            }
+          }
+        });
+      }
+    }
+
+    return mobileDrawer;
+  }
+
+  function openMobileDrawer() {
+    const mobileDrawer = ensureNocturneDrawer();
+    const menuBtn = document.getElementById('menuBtn');
+    const hamburgerIcon = document.getElementById('hamburgerIcon');
+    const closeIcon = document.getElementById('closeIcon');
+    if (!mobileDrawer) return;
+
+    if (state.isExpanded) {
+      state.isExpanded = false;
+      state.playlistOpen = false;
+      updateUI();
+      saveState();
+    }
+
+    mobileDrawer.dataset.open = 'true';
+    document.body.classList.add('drawer-open');
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
+    if (hamburgerIcon) hamburgerIcon.classList.add('hidden');
+    if (closeIcon) closeIcon.classList.remove('hidden');
+    updateActiveNavLinks(window.location.href);
   }
 
   function closeMobileDrawer() {
@@ -1710,10 +1862,9 @@
     const hamburgerIcon = document.getElementById('hamburgerIcon');
     const closeIcon = document.getElementById('closeIcon');
     if (mobileDrawer) {
-      mobileDrawer.classList.add('max-h-0', 'opacity-0');
-      mobileDrawer.classList.remove('max-h-[30rem]', 'opacity-100');
       mobileDrawer.dataset.open = 'false';
     }
+    document.body.classList.remove('drawer-open');
     if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
     if (hamburgerIcon) hamburgerIcon.classList.remove('hidden');
     if (closeIcon) closeIcon.classList.add('hidden');
@@ -1724,27 +1875,16 @@
   // ==========================================
   function initCurrentPageFeatures() {
     // 1. Mobile Menu re-binding
+    ensureNocturneDrawer();
+    updateActiveNavLinks(window.location.href);
     const menuBtn = document.getElementById('menuBtn');
     const mobileDrawer = document.getElementById('mobileDrawer');
-    const hamburgerIcon = document.getElementById('hamburgerIcon');
-    const closeIcon = document.getElementById('closeIcon');
     if (menuBtn && mobileDrawer && !menuBtn._hasHandler) {
       menuBtn._hasHandler = true;
       menuBtn.addEventListener('click', () => {
         const isOpen = mobileDrawer.dataset.open === 'true';
         if (!isOpen) {
-          if (state.isExpanded) {
-            state.isExpanded = false;
-            state.playlistOpen = false;
-            updateUI();
-            saveState();
-          }
-          mobileDrawer.classList.remove('max-h-0', 'opacity-0');
-          mobileDrawer.classList.add('max-h-[30rem]', 'opacity-100');
-          mobileDrawer.dataset.open = 'true';
-          menuBtn.setAttribute('aria-expanded', 'true');
-          if (hamburgerIcon) hamburgerIcon.classList.add('hidden');
-          if (closeIcon) closeIcon.classList.remove('hidden');
+          openMobileDrawer();
         } else {
           closeMobileDrawer();
         }

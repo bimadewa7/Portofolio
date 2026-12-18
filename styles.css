@@ -420,16 +420,250 @@ a.nav-link.is-active::after {
   transform: scaleX(1);
 }
 
-#mobileDrawer nav a:not(.mobile-cta) {
-  border-radius: 0;
-  border: 2px solid transparent;
-  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s var(--ease-editorial), box-shadow 0.16s ease;
+body.drawer-open {
+  overflow: hidden;
 }
 
-#mobileDrawer nav a:not(.mobile-cta):hover {
-  border-color: var(--border-interactive);
-  box-shadow: 3px 3px 0 var(--accent-alt-solid);
-  transform: translate3d(-1px, -1px, 0);
+body.drawer-open #musicBoxRoot {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 12px, 0);
+}
+
+#mobileDrawer.nocturne-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+  visibility: hidden;
+  transition: visibility 0s linear 0.32s;
+}
+
+#mobileDrawer.nocturne-drawer[data-open="true"] {
+  pointer-events: auto;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+@media (min-width: 1024px) {
+  #mobileDrawer.nocturne-drawer {
+    display: none !important;
+  }
+}
+
+.nocturne-drawer-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 4, 5, 0.78);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+#mobileDrawer.nocturne-drawer[data-open="true"] .nocturne-drawer-backdrop {
+  opacity: 1;
+}
+
+.nocturne-drawer-panel {
+  position: relative;
+  z-index: 2;
+  width: min(84vw, 320px);
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: linear-gradient(180deg, #0B080D 0%, #050507 100%);
+  border-left: 2px solid #2A161D;
+  box-shadow: inset 1px 0 0 rgba(217, 70, 84, 0.24), -14px 0 36px rgba(0, 0, 0, 0.78);
+  transform: translate3d(100%, 0, 0);
+  transition: transform 0.32s var(--ease-editorial);
+}
+
+#mobileDrawer.nocturne-drawer[data-open="true"] .nocturne-drawer-panel {
+  transform: translate3d(0, 0, 0);
+}
+
+.nocturne-drawer-watermark {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 5.5rem;
+  font-family: 'Ma Shan Zheng', 'KaiTi', 'STKaiti', serif;
+  font-size: 7.5rem;
+  line-height: 1;
+  color: #CFC9C2;
+  opacity: 0.035;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.nocturne-drawer-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.15rem;
+  border-bottom: 1px solid #1F1C22;
+}
+
+.nocturne-drawer-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent) 0%, rgba(217, 70, 84, 0.12) 100%);
+  pointer-events: none;
+}
+
+.nocturne-drawer-close {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #46404D;
+  background: #0A0A0D;
+  color: #CFC9C2;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.nocturne-drawer-close:hover,
+.nocturne-drawer-close:focus-visible {
+  border-color: var(--accent);
+  color: #E4DFD9;
+  background: #110B0E;
+}
+
+.nocturne-drawer-nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem 1rem 0.75rem;
+}
+
+.nocturne-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 54px;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid transparent;
+  border-left: 3px solid transparent;
+  text-decoration: none;
+  opacity: 0;
+  transform: translate3d(14px, 0, 0);
+  transition: opacity 0.26s ease, transform 0.28s var(--ease-editorial), background-color 0.16s ease, border-color 0.16s ease;
+}
+
+#mobileDrawer.nocturne-drawer[data-open="true"] .nocturne-nav-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: calc(var(--i, 0) * 35ms);
+}
+
+.nocturne-nav-item:hover {
+  background: rgba(17, 11, 14, 0.7);
+  border-color: #26212C;
+  border-left-color: #6B2A36;
+}
+
+.nocturne-nav-item.is-active {
+  background: linear-gradient(90deg, rgba(138, 22, 34, 0.26) 0%, rgba(17, 11, 14, 0.88) 100%);
+  border-color: rgba(217, 70, 84, 0.34);
+  border-left: 3px solid var(--accent);
+}
+
+.nocturne-nav-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  width: 1.5rem;
+  flex-shrink: 0;
+}
+
+.nocturne-nav-title {
+  display: block;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #CFC9C2;
+  line-height: 1.2;
+}
+
+.nocturne-nav-item.is-active .nocturne-nav-title {
+  color: #E4DFD9;
+}
+
+.nocturne-nav-sub {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8E8891;
+  margin-top: 2px;
+}
+
+.nocturne-nav-marker {
+  font-size: 11px;
+  color: #8E8891;
+  flex-shrink: 0;
+}
+
+.nocturne-nav-item.is-active .nocturne-nav-marker {
+  color: var(--accent);
+}
+
+.nocturne-drawer-foot {
+  position: relative;
+  z-index: 2;
+  padding: 0.9rem 1.15rem 1.25rem;
+  border-top: 1px solid #1F1C22;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.nocturne-drawer-quick {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.nocturne-drawer-quick a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #2A2530;
+  background: #0A0A0D;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #CFC9C2;
+  text-decoration: none;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.nocturne-drawer-quick a:hover {
+  border-color: var(--accent);
+  color: #E4DFD9;
+  background: #110B0E;
 }
 
 /* Scroll Reveals */
@@ -556,7 +790,7 @@ a.nav-link.is-active::after {
 }
 
 /* Universal Interactive Button Hover Effects */
-button:not(.poker-card):not(.dossier-card):not(.dossier-list-row):not(.veil-carousel-dot):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame):not(#musicBoxRoot button):not(:disabled) {
+button:not(.poker-card):not(.dossier-card):not(.dossier-list-row):not(.veil-carousel-dot):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame):not(.nocturne-drawer-close):not(#musicBoxRoot button):not(:disabled) {
   transition: transform 0.16s var(--ease-editorial), box-shadow 0.16s var(--ease-editorial), border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
 }
 
@@ -578,7 +812,7 @@ button:not(.poker-card):not(.dossier-card):not(.dossier-list-row):not(.veil-caro
     transform: translate3d(280%, 0, 0) skewX(-22deg);
   }
 
-  button:not(.poker-card):not(.dossier-card):not(.dossier-list-row):not(.veil-carousel-dot):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame):not(#musicBoxRoot button):not(:disabled):hover {
+  button:not(.poker-card):not(.dossier-card):not(.dossier-list-row):not(.veil-carousel-dot):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame):not(.nocturne-drawer-close):not(#musicBoxRoot button):not(:disabled):hover {
     transform: translate3d(-1px, -2px, 0);
     border-color: #CFC9C2;
     box-shadow: 3px 3px 0 var(--accent-solid);
@@ -589,7 +823,7 @@ button:not(.poker-card):not(.dossier-card):not(.dossier-list-row):not(.veil-caro
     box-shadow: 4px 4px 0 var(--accent-alt-solid);
   }
 
-  button:not(.poker-card):not(.dossier-card):not(.dossier-list-row):not(.veil-carousel-dot):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame):not(#musicBoxRoot button):not(:disabled):active {
+  button:not(.poker-card):not(.dossier-card):not(.dossier-list-row):not(.veil-carousel-dot):not(.arcana-tile):not(.rogue-direct-btn):not(.film-frame):not(.nocturne-drawer-close):not(#musicBoxRoot button):not(:disabled):active {
     transform: translate3d(1px, 1px, 0);
     box-shadow: 1px 1px 0 var(--accent-solid);
   }
@@ -1829,6 +2063,9 @@ footer a:hover {
   .veil-card,
   .veil-curtain,
   .veil-card-body,
+  .nocturne-drawer-backdrop,
+  .nocturne-drawer-panel,
+  .nocturne-nav-item,
   .dossier-card,
   .dossier-list-row,
   .poker-card,
